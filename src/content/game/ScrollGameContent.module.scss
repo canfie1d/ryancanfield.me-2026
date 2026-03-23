@@ -1,0 +1,90 @@
+.nameBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit-half);
+  justify-content: center;
+  margin-bottom: var(--spacing-unit-double);
+  flex-wrap: wrap;
+}
+
+.nameLabel {
+  font-size: var(--font-small);
+  color: var(--unremarkable-opaque-gray);
+  font-style: italic;
+}
+
+.nameName {
+  font-size: var(--font-medium);
+  font-weight: var(--weight-bold);
+  color: var(--unremarkable-darker-gray);
+  letter-spacing: 0.04em;
+}
+
+.wrapper {
+  position: relative;
+  max-width: 52ch;
+  margin: 0 auto;
+}
+
+.infoButton {
+  position: absolute;
+  top: calc(-1 * var(--spacing-unit-double));
+  right: 0;
+  padding: var(--spacing-unit-half);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity var(--transition-duration-quick) var(--animation-timing);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.paragraph {
+  text-align: center;
+
+  &:not(:last-child) {
+    margin-bottom: 1em;
+  }
+}
+
+.modalInstructions {
+  position: relative;
+
+  p {
+    margin: 0 0 1em;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.modalClose {
+  position: absolute;
+  top: calc(-1 * var(--spacing-unit-half));
+  right: calc(-1 * var(--spacing-unit-half));
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #6b4f2a;
+  font-size: 1.25rem;
+  line-height: 1;
+  border-radius: var(--border-radius-small);
+  opacity: 0.6;
+  transition: opacity var(--transition-duration-quick) var(--animation-timing);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}

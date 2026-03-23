@@ -1,0 +1,63 @@
+---
+description: API route conventions for TanStack Start server handlers
+globs: src/routes/api/**/*.ts
+alwaysApply: false
+---
+
+# API Routes
+
+API routes live in `src/routes/api/` and use TanStack Start's server handler pattern.
+They are **not** regular page routes – they must not render components or return JSX.
+
+## Structure
+
+```ts
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/api/your-endpoint")({
+  server: {
+    handlers: {
+      POST: async ({ request }: { request: Request }) => {
+        // handler body
+      },
+      GET: async ({ request }: { request: Request }) => {
+        // handler body
+      },
+    },
+  },
+});
+```
+
+## Response Pattern
+
+Always return `Response.json(...)` – never return raw objects.
+Always include the shared `headers` object for CORS:
+
+```ts
+const headers = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "Origin, X-Requested-With, Content-Type, Accept",
+  "Content-Type": "application/json",
+  "Access-Control-Allow-Methods": "*",
+};
+```
+
+## Error Handling
+
+- Validate all required fields from the request body before using them.
+- Return `400` for missing/invalid input, `500` for internal errors.
+- Wrap handler bodies in try/catch and log errors with `console.error`.
+- Never throw unhandled errors – always return a `Response.json` with an appropriate status.
+
+## Netlify Blobs
+
+- Persistence uses `@netlify/blobs` via `getStore({ name: '...' })`.
+- Always `.catch(() => null)` on blob reads – the key may not exist yet.
+- Store names match the domain: `'achievements'`, etc. Check existing routes before adding a new store name.
+- Do not use Netlify Blobs for ephemeral or session data – it is a persistent key-value store.
+
+## Rules
+
+- API routes are server-only. Do not import client-side hooks, stores, or browser APIs into them.
+- Do not access `process.env` values that are not prefixed with `VITE_` or explicitly server-safe.
+- Keep handler logic minimal – move business logic to a helper in `src/lib/` if it grows beyond ~30 lines.

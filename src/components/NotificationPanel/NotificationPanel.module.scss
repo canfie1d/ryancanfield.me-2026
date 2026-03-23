@@ -1,0 +1,22 @@
+.panel {
+  position: absolute;
+  top: auto;
+  bottom: var(--spacing-unit);
+  right: var(--spacing-unit-half);
+  left: auto;
+  z-index: 1001;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: var(--spacing-unit-quarter);
+  pointer-events: none;
+
+  @media (orientation: landscape) {
+    top: auto;
+    bottom: var(--spacing-unit);
+    left: auto;
+    right: var(--spacing-unit-half);
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}

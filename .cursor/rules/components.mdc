@@ -1,0 +1,83 @@
+---
+description: Component and Framer Motion patterns for ryancanfield.me-2026
+globs: src/components/**/*.tsx, src/pages/**/*.tsx, src/content/**/*.tsx
+alwaysApply: false
+---
+
+# Components
+
+## File Structure
+
+Major components live in their own folder under `src/components/` with this layout:
+
+```
+src/components/MyComponent/
+  MyComponent.tsx        # Implementation
+  MyComponent.module.scss
+  MyComponent.stories.tsx
+  index.tsx              # Re-exports MyComponent as named export
+```
+
+Simple single-file components (no stories, no SCSS module needed) may live flat in `src/components/`.
+
+## Prop Conventions
+
+- Define a `type` for props immediately above the component.
+- Destructure props in the function signature.
+- Boolean props use `is*` prefix and default to `false`.
+- Do not use `React.FC` – just type the props and write a plain function.
+
+```tsx
+type CardProps = {
+  title: string
+  isLoading?: boolean
+}
+
+export function Card({ title, isLoading = false }: CardProps) { ... }
+```
+
+## Game Mode Content
+
+Pages have two content variants: `*Content.tsx` (normal) and `*GameContent.tsx` (game mode).
+Both live in `src/content/`. When editing one, check whether the other needs the same change.
+Do not merge them – the dual pattern is intentional.
+
+## Framer Motion
+
+- Import from `motion/react` (this project uses the `motion` package, not `framer-motion`).
+- Define `variants` objects outside the component body – they must be stable references.
+- Always set `initial`, `animate`, and `exit` explicitly.
+- Use `<LayoutGroup>` at the `_app.tsx` level (already in place) – do not add nested LayoutGroups
+  unless the layout isolation is intentional and documented.
+- Check `useReducedMotion()` for decorative animations.
+
+```tsx
+import { motion, useReducedMotion } from "motion/react";
+
+const fadeVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0 },
+  exit: { opacity: 0 },
+};
+
+export function FadeIn({ children }: { children: React.ReactNode }) {
+  const prefersReduced = useReducedMotion();
+  return (
+    <motion.div
+      variants={prefersReduced ? undefined : fadeVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+    >
+      {children}
+    </motion.div>
+  );
+}
+```
+
+## Do Not
+
+- Do not use class components.
+- Do not use `React.memo` preemptively.
+- Do not use inline `style={{}}` for theming – use CSS custom properties via SCSS.
+- Do not import from `framer-motion` – the package used here is `motion`.

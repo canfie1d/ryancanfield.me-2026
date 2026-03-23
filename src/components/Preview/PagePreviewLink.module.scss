@@ -1,0 +1,122 @@
+.pagePreviewLink {
+  position: absolute;
+  inset: 0;
+  z-index: 2; /* Above ScreenVineFrame (z-index: 1) so clicks reach Link for cut-then-navigate */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--spacing-unit-half);
+  box-shadow: none;
+  border: 2px solid transparent;
+  border-radius: var(--spacing-unit);
+  background-color: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-duration-quick) var(--animation-timing);
+  animation: fadeIn var(--transition-duration-slow) var(--animation-timing) 350ms;
+  animation-fill-mode: forwards;
+  opacity: 0;
+
+  @media (orientation: landscape) {
+    padding: var(--spacing-unit);
+    width: inherit;
+    justify-content: flex-end;
+  }
+
+  :global(.layoutScrolled) & {
+    padding: 0 2px;
+
+    @media (orientation: landscape) {
+      padding: 2px 0;
+    }
+  }
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border: 2px solid var(--unremarkable-semi-opaque-dark-gray);
+  }
+}
+
+.previewContent {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: inherit;
+  font-weight: var(--weight-bold);
+  font-size: var(--font-medium);
+  margin: 0;
+
+  @media (orientation: landscape) {
+    justify-content: end;
+    flex-direction: column;
+  }
+}
+
+.previewContentBody {
+  opacity: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  :global(.layoutScrolled) & {
+    height: var(--page-inactive-strip-scrolled);
+
+    @media (orientation: landscape) {
+      height: unset;
+      width: var(--page-inactive-strip-scrolled);
+    }
+  }
+
+  // icon
+  div {
+    opacity: 1;
+    transition: all var(--transition-duration-quick) var(--animation-timing);
+  }
+
+  // title
+  p {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    transition: all var(--transition-duration-quick) var(--animation-timing);
+  }
+
+  :global(.layoutScrolled) & {
+    div {
+      opacity: 0;
+      height: 0;
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    p {
+      top: -5px;
+    }
+
+    @media (orientation: landscape) {
+      p {
+        transform: rotate(-90deg);
+        top: -30px;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

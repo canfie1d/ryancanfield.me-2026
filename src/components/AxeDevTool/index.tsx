@@ -1,0 +1,1 @@
+export { AxeDevTool } from "./AxeDevTool";

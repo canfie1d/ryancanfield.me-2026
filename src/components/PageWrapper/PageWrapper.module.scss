@@ -1,0 +1,47 @@
+// lots of !important in here to combat js generated styles
+.pageWrapper {
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--box-shadow);
+  overflow: auto;
+  // Avoid transitioning flex/width/height — motion/react animates those; `transition: all` fights it and caused width jank between columns.
+  transition:
+    box-shadow var(--transition-duration) var(--animation-timing),
+    border-radius var(--transition-duration) var(--animation-timing);
+
+  &.pageWrapperCurrent {
+    overflow: hidden;
+  }
+
+  @media (orientation: portrait) {
+    width: 100% !important;
+    min-height: 100px;
+
+    &:not(.pageWrapperCurrent):not(.pageWrapperHome) {
+      height: 100px !important;
+    }
+
+    // applies to all non-active pages
+    :global(.layoutScrolled) & {
+      &:not(.pageWrapperCurrent):not(.pageWrapperHome) {
+        min-height: var(--page-inactive-strip-scrolled);
+        height: var(--page-inactive-strip-scrolled) !important;
+      }
+    }
+  }
+
+  @media (orientation: landscape) {
+    min-width: 100px;
+    height: 100% !important;
+
+    &:not(.pageWrapperCurrent):not(.pageWrapperHome) {
+      width: 100px !important;
+    }
+
+    :global(.layoutScrolled) & {
+      &:not(.pageWrapperCurrent) {
+        min-width: var(--page-inactive-strip-scrolled);
+        width: var(--page-inactive-strip-scrolled) !important;
+      }
+    }
+  }
+}

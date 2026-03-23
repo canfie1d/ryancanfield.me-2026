@@ -1,0 +1,53 @@
+---
+description: Sanity CMS conventions – queries, client usage, and schema
+globs: src/sanity/**/*.ts, src/sanity/**/*.tsx, sanity/schemaTypes/**/*.ts
+alwaysApply: false
+---
+
+# Sanity
+
+## Queries
+
+All GROQ queries are centralized in `src/sanity/queries.ts` as the `queries` object.
+Do not write inline GROQ strings in components or hooks.
+
+```ts
+// Good – add to the queries object in src/sanity/queries.ts
+pageContent: (pageSlug: string) => `
+  *[_type == "pageContent" && pageSlug == "${pageSlug}"][0] {
+    _id, pageSlug, title, sections
+  }
+`,
+```
+
+- Use the shared `imageFields` helper (`{ ..., asset-> }`) for any image projection.
+- Always project only the fields you need – do not fetch entire documents with `{ ... }`.
+- Order results explicitly with `| order(field asc)` when order matters.
+
+## Client
+
+The Sanity client is initialized in `src/sanity/client.ts`.
+Import it from there – do not create additional client instances.
+
+Image URL building uses `src/sanity/image.ts` – use that builder, never construct CDN URLs manually.
+
+## Data Fetching
+
+Content is fetched via `src/hooks/useSanityContent.ts`.
+Use that hook for component-level Sanity reads.
+
+For route-level data that must be available before render, use a TanStack Router loader
+and call the Sanity client directly.
+
+## Schema
+
+Application-side schema types live in `src/sanity/schemas/`.
+The Sanity Studio schema types live in `sanity/schemaTypes/`.
+These are separate – do not mix them. Changes to Studio schema types require a `pnpm deploy-sanity` run.
+
+## Rules
+
+- Never hardcode Sanity project IDs or dataset names in component files – use the client config.
+- Treat all Sanity data as potentially `null` or `undefined` – always handle the empty/loading case.
+- Do not call the Sanity client inside Zustand stores – stores hold local/persisted UI state,
+  not CMS data.

@@ -1,0 +1,59 @@
+.colorMenu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  outline: 2px solid transparent;
+  border-radius: var(--border-radius-large);
+  transition: all var(--transition-duration) var(--animation-timing);
+  padding: var(--spacing-unit-half) 0 var(--spacing-unit-half);
+
+  &.colorMenuLocked {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    border: 0;
+    opacity: 0.85;
+  }
+
+  :global(.layoutScrolled) &,
+  &.colorMenuHidden {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  @media (orientation: landscape) {
+    flex-direction: column;
+  }
+
+  .colorMenuLabel {
+    margin: 0;
+    color: inherit;
+    padding: var(--spacing-unit-quarter);
+    text-align: center;
+    font-size: var(--font-x-small);
+    transition: all var(--transition-duration) var(--animation-timing);
+
+    &.colorMenuLabelHidden {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      padding: 0;
+    }
+  }
+}
+
+.previewColorPicker {
+  position: absolute;
+  display: none;
+  opacity: 0;
+  z-index: 1000;
+  transition: opacity var(--transition-duration) var(--animation-timing);
+
+  &.previewColorPickerActive {
+    display: block;
+    opacity: 1;
+  }
+}

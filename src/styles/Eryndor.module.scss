@@ -1,0 +1,156 @@
+.loreReward {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-unit-half);
+  margin-top: var(--spacing-unit-double);
+}
+
+.interactables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+  justify-content: center;
+  margin-top: var(--spacing-unit-double);
+}
+
+.bookButton,
+.chestButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-unit);
+  background: transparent;
+  border: none;
+  border-radius: var(--border-radius-medium);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--unremarkable-dark-gray);
+    outline-offset: 2px;
+  }
+}
+
+.loreContent {
+  margin-top: var(--spacing-unit-double);
+  padding-top: var(--spacing-unit-double);
+  border-top: 1px solid var(--unremarkable-medium-gray);
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// ─── Page item sockets ───────────────────────────────────────────────────────
+
+.socketsSection {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-unit);
+  margin-top: var(--spacing-unit-double);
+  padding-top: var(--spacing-unit-double);
+  border-top: 1px solid rgba(139, 90, 43, 0.2);
+}
+
+.socket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.socketFilled .socketNode {
+    background: rgba(34, 139, 34, 0.15);
+    border-color: rgba(34, 139, 34, 0.45);
+  }
+
+  &.socketAvailable .socketNode {
+    border-style: dashed;
+    border-color: rgba(34, 139, 34, 0.5);
+    animation: socketPulse 2s ease-in-out infinite;
+  }
+
+  &.socketOff {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.socketButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+
+  &:hover:not(:disabled) .socketNode {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(139, 90, 43, 0.6);
+    outline-offset: 2px;
+    border-radius: var(--border-radius-small);
+  }
+}
+
+.socketNode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: rgba(54, 54, 54, 0.1);
+  border: 2px solid rgba(139, 90, 43, 0.35);
+  border-radius: var(--border-radius-medium);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.socketItemBg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  background: rgba(54, 54, 54, 0.1);
+  border-radius: var(--border-radius-small);
+}
+
+.socketEmptySlot {
+  font-size: 1.25rem;
+  color: rgba(42, 31, 20, 0.4);
+  line-height: 1;
+}
+
+.socketLabel {
+  font-size: var(--font-x-small);
+  font-weight: 600;
+  color: #2a1f14;
+}
+
+@keyframes socketPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}

@@ -1,0 +1,53 @@
+---
+description: Zustand store conventions for ryancanfield.me-2026
+globs: src/stores/**/*.ts, src/stores/**/*.tsx
+alwaysApply: false
+---
+
+# Zustand Stores
+
+## Structure
+
+Every store file exports a single `use*Store` hook created with `create<StateType>()`.
+Stores that need persistence use `persist` middleware with `createJSONStorage(getSSRSafeStorage)`.
+
+```ts
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
+import { getSSRSafeStorage } from "~/lib/ssrStorage";
+
+type MyStateTypes = {
+  value: string;
+  setValue: (v: string) => void;
+};
+
+export const useMyStore = create<MyStateTypes>()(
+  persist(
+    (set) => ({
+      value: "",
+      setValue: (v) => set({ value: v }),
+    }),
+    {
+      name: "my-storage",
+      storage: createJSONStorage(getSSRSafeStorage),
+    },
+  ),
+);
+```
+
+## Rules
+
+- One domain per store file. Do not combine unrelated state into a single store.
+- Derive computed values inside the selector call at the usage site, not as stored properties.
+- Actions that call `fetch` must handle errors gracefully – fail silently to local state
+  if the network call fails (pattern established in `achievements.ts` and `user.ts`).
+- Never call one store's hook inside another store's action. Use `getState()` for cross-store
+  reads (e.g., `useUserStore.getState().username`).
+- Do not store non-serializable values (class instances, functions, DOM refs) in persisted stores.
+- The `name` key in persist config must be unique across all stores – check existing stores before adding.
+
+## SSR Safety
+
+- Always use `getSSRSafeStorage` – never use `localStorage` directly.
+  The site renders on the server and `localStorage` is not available there.
+- Do not access `window` or `document` at store initialization time.

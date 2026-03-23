@@ -1,0 +1,55 @@
+.submitMessage {
+  max-width: 320px;
+  margin: auto;
+  text-align: center;
+  padding-bottom: 100px;
+}
+
+.error {
+  color: var(--unremarkable-dark-gray);
+  font-size: var(--font-small);
+  margin-top: var(--spacing-unit);
+}
+
+/* Game mode forms: script/handwriting font + theme background */
+.formGame {
+  font-family: "Segoe Script", "Apple Chancery", "Brush Script MT", "Lucida Handwriting", cursive;
+
+  label,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  input,
+  textarea {
+    background-color: var(--game-theme-bg, #f5e8c0);
+  }
+}
+
+form.codeForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: var(--spacing-unit);
+  margin: var(--spacing-unit) auto;
+  padding-inline: 3rem;
+
+  input {
+    width: 3rem;
+    height: 3rem;
+    margin-inline: auto;
+    text-align: center;
+    min-width: 0;
+    padding-inline: var(--spacing-unit-half);
+    font-size: var(--font-x-large);
+    font-weight: var(--weight-bold);
+    border-radius: 50%;
+    border: 4px solid var(--off-black);
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--unremarkable-dark-gray);
+    }
+  }
+}

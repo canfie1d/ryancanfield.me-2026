@@ -1,0 +1,48 @@
+---
+description: Agentic task behavior – planning, verification, and safe edits
+globs:
+alwaysApply: true
+---
+
+# Agentic Behavior
+
+Rules for how the agent should plan, execute, and verify multi-step tasks in this repo.
+
+## Before Starting a Task
+
+- Read any file you intend to edit before making changes. Do not assume content from filename alone.
+- For tasks that touch more than 2 files, state the plan before acting: list files to change and why.
+- If a task requires creating a new component, check `src/components/` for an existing similar one first.
+- If a task touches Sanity data, check `src/sanity/queries.ts` before writing new GROQ queries.
+- If a task touches state, check `src/stores/` for the relevant store before reaching for context or local state.
+
+## Terminal Commands
+
+- Always provide a clear, concise description (5–10 words) for every shell or command-line request.
+- Describe what the command does before or when running it (e.g. "Run type-check", "Install dependencies").
+
+## During a Task
+
+- Make one logical change at a time. Do not batch unrelated edits into a single step.
+- After editing a file, re-read the changed section to verify the result looks correct before moving on.
+- If a TypeScript error appears mid-task, fix it before continuing – do not leave broken intermediate states.
+- If you discover scope creep (the task requires more changes than expected), pause and summarize
+  what you've found before proceeding.
+
+## After a Task
+
+- Run `pnpm type-check` mentally: verify all changed files would pass `tsc --noEmit`.
+- Confirm that no imports were left unused and no types were silently widened to `any`.
+- If you added a new file, confirm it follows the folder conventions in `base.mdc`.
+- Do not create migration scripts, seed scripts, or build config changes unless explicitly asked.
+
+## What Requires Explicit Confirmation
+
+Ask before doing any of the following – do not assume approval from context:
+
+- Adding a new Zustand store
+- Adding a new Sanity schema type or modifying `sanity/schemaTypes/`
+- Adding a new route file under `src/routes/`
+- Modifying `vite.config.ts`, `tsconfig.json`, or `netlify.toml`
+- Changing the `__root.tsx` provider tree
+- Touching `src/routeTree.gen.ts` (this is auto-generated – never hand-edit it)

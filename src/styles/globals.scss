@@ -1,0 +1,154 @@
+@use "./a11yreset";
+@use "./variables";
+@use "./typography";
+@use "./inputs";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--heading-font);
+  background-color: var(--unremarkable-light-gray);
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    transition:
+      background-color 0.4s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.h-full {
+  height: 100%;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  border-radius: var(--border-radius-medium);
+}
+
+.fallingText {
+  display: inline-block;
+}
+
+@for $i from 1 through 10 {
+  .fallingText-#{$i + 1} {
+    transform: rotate(#{3deg * $i + 1}) translate(#{(1px * $i) * $i + 1});
+  }
+}
+
+// Elder Key cursor – active outside Eryndor mode when tarnished-key-2 is in inventory.
+.tarnishedKey2CursorActive,
+.tarnishedKey2CursorActive * {
+  cursor:
+    url("/icons/tarnished-key-2.png?v=2") 4 4,
+    auto !important;
+}
+
+// Key cursor when key is in inventory (before unlocking scroll)
+.keyCursorActive,
+.keyCursorActive * {
+  cursor:
+    url("/icons/tarnished-key-1.png?v=2") 4 4,
+    auto !important;
+}
+
+// Torn page cursor when code snippet is available (before using on book)
+.codeSnippetCursorActive,
+.codeSnippetCursorActive * {
+  cursor:
+    url("/icons/torn-page.png") 12 24,
+    text !important;
+}
+
+// Eryndor theme – fantasy typography for content titles
+.eryndorThemeActive {
+  --content-title-font: "Cinzel", var(--heading-font);
+  --content-title-weight: 600;
+  --content-title-spacing: 0.08em;
+}
+
+// Sword cursor when sword is in inventory and Eryndor theme is active (32px, hotspot at tip)
+// !important ensures it applies to every element, overriding pointer/default/etc.
+.swordCursorActive,
+.swordCursorActive * {
+  cursor:
+    url("/icons/curved-blade-sword.png") 2 1,
+    auto !important;
+}
+
+// Sword with gem – when sword-gem is in inventory (adorned blade)
+.swordGemCursorActive,
+.swordGemCursorActive * {
+  cursor:
+    url("/icons/gem-sword.png") 1 1,
+    url("/icons/curved-blade-sword.png") 2 1,
+    auto !important;
+}
+
+// Game mode view transitions (/about ↔ /the-scroll, etc.)
+// Reduced-motion users get an instant swap via the paused fallback.
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: ease;
+}
+
+::view-transition-old(root) {
+  animation-name: vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: vt-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0ms;
+  }
+}
+
+.contentBody {
+  margin-inline: auto;
+  max-width: 760px;
+  padding: 0 var(--spacing-unit) var(--spacing-unit-double);
+
+  .contentBodyHeader {
+    display: flex;
+    gap: var(--spacing-unit-half);
+    margin-bottom: var(--spacing-unit);
+
+    > div {
+      flex: 1 1 calc(33% - var(--spacing-unit));
+    }
+  }
+}

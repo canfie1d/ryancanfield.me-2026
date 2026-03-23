@@ -1,0 +1,32 @@
+.pagePreview {
+  position: relative;
+  border-radius: var(--border-radius-large);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  transition: all var(--transition-duration) var(--animation-timing);
+
+  > div {
+    padding-right: var(--spacing-unit);
+  }
+
+  > a {
+    padding-left: var(--spacing-unit);
+  }
+
+  @media (orientation: landscape) {
+    flex-direction: column;
+
+    > div {
+      padding-right: 0;
+      padding-top: var(--spacing-unit);
+    }
+
+    > a {
+      padding-left: 0;
+      padding-right: 0;
+      padding-bottom: var(--spacing-unit);
+    }
+  }
+}

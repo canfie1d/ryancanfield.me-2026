@@ -1,0 +1,95 @@
+.frame {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: visible;
+
+  &.frameContained {
+    position: absolute;
+    z-index: 1;
+  }
+}
+
+.foliage {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.foliageTopLeft {
+  top: -40px;
+  left: -40px;
+}
+
+.foliageTopRight {
+  top: -40px;
+  right: -40px;
+}
+
+.foliageBottomLeft {
+  bottom: -40px;
+  left: -40px;
+}
+
+.foliageBottomRight {
+  bottom: -40px;
+  right: -40px;
+}
+
+.cutZone {
+  position: absolute;
+  pointer-events: auto;
+  cursor: inherit;
+  z-index: 1;
+}
+
+.cutZoneTopLeft {
+  top: 0;
+  left: 0;
+  width: 140px;
+  height: 140px;
+}
+
+.cutZoneTopRight {
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+}
+
+.cutZoneBottomLeft {
+  bottom: 0;
+  left: 0;
+  width: 140px;
+  height: 140px;
+}
+
+.cutZoneBottomRight {
+  bottom: 0;
+  right: 0;
+  width: 140px;
+  height: 140px;
+}
+
+@media (orientation: portrait) {
+  .foliage {
+    width: 180px;
+    height: 180px;
+  }
+
+  .foliageTopRight {
+    right: -26px;
+  }
+
+  .foliageBottomLeft {
+    bottom: -26px;
+  }
+
+  .foliageBottomRight {
+    right: -26px;
+    bottom: -26px;
+  }
+}

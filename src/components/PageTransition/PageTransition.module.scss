@@ -1,0 +1,135 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-large);
+  pointer-events: none;
+}
+
+// Mirrors PageContent (.contentMeta + .contentHeader) + globals .contentBody (760px column, optional 3-up header)
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: var(--spacing-unit) var(--spacing-unit) var(--spacing-unit-double);
+}
+
+%skeleton-shimmer {
+  border-radius: var(--border-radius-small);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer var(--transition-duration-slow) ease-in-out infinite;
+}
+
+.skeletonMeta {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.skeletonMetaMark {
+  @extend %skeleton-shimmer;
+  width: 2.75rem;
+  height: 1.375rem;
+}
+
+.skeletonHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-unit-half);
+  padding: var(--spacing-unit) 0 var(--spacing-unit-half);
+}
+
+.skeletonIcon {
+  @extend %skeleton-shimmer;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+}
+
+.skeletonTitle {
+  @extend %skeleton-shimmer;
+  width: min(72%, 18rem);
+  height: 2.125rem;
+}
+
+.skeletonSubtitle {
+  @extend %skeleton-shimmer;
+  width: min(48%, 13rem);
+  height: 1.25rem;
+}
+
+.skeletonBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-unit-half);
+  margin-top: var(--spacing-unit-half);
+}
+
+.skeletonBodyHeader {
+  display: flex;
+  gap: var(--spacing-unit-half);
+  margin-bottom: var(--spacing-unit-half);
+}
+
+.skeletonBodyHeaderBlock {
+  @extend %skeleton-shimmer;
+  flex: 1 1 calc(33.333% - var(--spacing-unit-half));
+  min-width: 0;
+  min-height: 3.75rem;
+}
+
+.skeletonLine {
+  @extend %skeleton-shimmer;
+  height: 1.125rem;
+  align-self: flex-start;
+}
+
+.skeletonBody > .skeletonLine:nth-child(2) {
+  width: 94%;
+}
+
+.skeletonBody > .skeletonLine:nth-child(3) {
+  width: 100%;
+}
+
+.skeletonBody > .skeletonLine:nth-child(4) {
+  width: 88%;
+}
+
+.skeletonBody > .skeletonLine:nth-child(5) {
+  width: 58%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonMetaMark,
+  .skeletonIcon,
+  .skeletonTitle,
+  .skeletonSubtitle,
+  .skeletonBodyHeaderBlock,
+  .skeletonLine {
+    animation: none;
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
