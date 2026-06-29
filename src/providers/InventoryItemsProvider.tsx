@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 import { useInventoryItems } from "~/hooks/useSanityContent";
 import { setInventoryItemsLookup } from "~/lib/inventoryItemsOverride";
-import type { InventoryItemId } from "~/data/inventory";
+import { INVENTORY_DISPLAY_ORDER, type InventoryItemId } from "~/data/inventory";
+
+const SANITY_INVENTORY_IDS = new Set<InventoryItemId>(INVENTORY_DISPLAY_ORDER);
 
 /** Syncs Sanity inventory items to the module-level override used by the inventory store. */
 export function InventoryItemsProvider({ children }: { children: React.ReactNode }) {
@@ -20,22 +22,7 @@ export function InventoryItemsProvider({ children }: { children: React.ReactNode
         }
       >;
       for (const item of sanityItems) {
-        if (
-          item?.id &&
-          [
-            "note",
-            "key",
-            "code",
-            "wayfarers-compass",
-            "book-page",
-            "scroll",
-            "shovel",
-            "quill",
-            "signet",
-            "sword",
-            "sword-gem",
-          ].includes(item.id)
-        ) {
+        if (item?.id && SANITY_INVENTORY_IDS.has(item.id as InventoryItemId)) {
           lookup[item.id as InventoryItemId] = {
             name: item.name ?? "",
             description: item.description ?? "",
