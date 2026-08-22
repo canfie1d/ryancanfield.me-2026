@@ -1,10 +1,14 @@
 import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
-import React, { useEffect, useLayoutEffect, type ReactNode } from "react";
+import React, { useLayoutEffect, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useAchievementStore } from "~/stores/achievements";
+import { useContentDiscoveryStore } from "~/stores/content-discovery";
 import { useGameStore } from "~/stores/game";
+import { useInventoryStore } from "~/stores/inventory";
+import { usePageSocketStore } from "~/stores/page-sockets";
 import { useUserStore } from "~/stores/user";
 import { loadUserState } from "~/lib/syncUserState";
+import { syncGameModeFromPlacedItems } from "~/lib/sync-game-mode";
 import { IdentityProvider } from "~/contexts/IdentityContext";
 import { AchievementLookupProvider } from "~/providers/AchievementLookupProvider";
 import { InventoryItemsProvider } from "~/providers/InventoryItemsProvider";
@@ -17,6 +21,27 @@ import { AxeDevTool } from "~/components/AxeDevTool";
 import "~/styles/globals.scss";
 
 const queryClient = new QueryClient();
+let progressRestorePromise: Promise<void> | null = null;
+
+function restoreProgress(): Promise<void> {
+  progressRestorePromise ??= (async () => {
+    await Promise.all([
+      useUserStore.persist.rehydrate(),
+      useInventoryStore.persist.rehydrate(),
+      useGameStore.persist.rehydrate(),
+      usePageSocketStore.persist.rehydrate(),
+      useAchievementStore.persist.rehydrate(),
+      useContentDiscoveryStore.persist.rehydrate(),
+    ]);
+    await Promise.all([
+      useAchievementStore.getState().loadAchievements(),
+      loadUserState(),
+    ]);
+    syncGameModeFromPlacedItems(usePageSocketStore.getState().placedItems);
+  })();
+
+  return progressRestorePromise;
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -56,19 +81,17 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
-  const loadAchievements = useAchievementStore((store) => store.loadAchievements);
-
-  useEffect(() => {
-    loadAchievements();
-    loadUserState();
-  }, [loadAchievements]);
+  const [isReady, setIsReady] = useState(false);
 
   useLayoutEffect(() => {
-    if (typeof window !== "undefined") {
-      useGameStore.persist.rehydrate();
-      useAchievementStore.persist.rehydrate();
-      useUserStore.persist.rehydrate();
-    }
+    let isCancelled = false;
+
+    void restoreProgress().then(() => {
+      if (!isCancelled) setIsReady(true);
+    });
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   return (
@@ -77,22 +100,24 @@ function RootComponent() {
         {process.env.NODE_ENV !== "production" ?
           <AxeDevTool />
         : null}
-        <QueryClientProvider client={queryClient}>
-          <ErrorBoundary>
-            <IdentityProvider>
-              <AchievementLookupProvider>
-                <InventoryItemsProvider>
-                  <ThemeSync />
-                  <SiteMetaUpdater />
-                  <Layout>
-                    <PageTitle />
-                    <Outlet />
-                  </Layout>
-                </InventoryItemsProvider>
-              </AchievementLookupProvider>
-            </IdentityProvider>
-          </ErrorBoundary>
-        </QueryClientProvider>
+        {isReady ?
+          <QueryClientProvider client={queryClient}>
+            <ErrorBoundary>
+              <IdentityProvider>
+                <AchievementLookupProvider>
+                  <InventoryItemsProvider>
+                    <ThemeSync />
+                    <SiteMetaUpdater />
+                    <Layout>
+                      <PageTitle />
+                      <Outlet />
+                    </Layout>
+                  </InventoryItemsProvider>
+                </AchievementLookupProvider>
+              </IdentityProvider>
+            </ErrorBoundary>
+          </QueryClientProvider>
+        : null}
       </React.StrictMode>
     </RootDocument>
   );

@@ -16,7 +16,15 @@ export const Route = createFileRoute("/api/save-user-state")({
       POST: async ({ request }: { request: Request }) => {
         try {
           const body = (await request.json()) as { username: string } & UserStateBlob;
-          const { username, inventory, gameProgress, placedItems, signetMessage } = body;
+          const {
+            username,
+            inventory,
+            gameProgress,
+            placedItems,
+            signetMessage,
+            journeyAbandoned,
+            contentDiscovery,
+          } = body;
 
           if (!username || !inventory || !gameProgress) {
             return Response.json(
@@ -30,6 +38,11 @@ export const Route = createFileRoute("/api/save-user-state")({
             gameProgress,
             placedItems: placedItems ?? {},
             signetMessage: signetMessage ?? "",
+            journeyAbandoned: journeyAbandoned ?? false,
+            contentDiscovery: contentDiscovery ?? {
+              viewedCaseStudyIds: [],
+              viewedArticleIds: [],
+            },
           };
 
           const userStateStore = getStore({ name: "user-state" });

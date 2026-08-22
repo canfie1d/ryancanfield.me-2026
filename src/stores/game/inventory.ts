@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { getSSRSafeStorage } from "~/lib/ssrStorage";
+import { scheduleUserStateSync } from "~/lib/userStateSyncScheduler";
 import {
   type InventoryItemId,
   INVENTORY_ITEMS,
@@ -29,19 +30,19 @@ export const useInventoryStore = create<InventoryState>()(
       addItem: (id: InventoryItemId) => {
         if (get().hasItem(id)) return;
         set((state) => ({ items: [...state.items, id] }));
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
 
       removeItem: (id: InventoryItemId) => {
         set((state) => ({
           items: state.items.filter((i) => i !== id),
         }));
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
 
       setCodeObtainedWithoutCodeParam: (value: boolean) => {
         set({ codeObtainedWithoutCodeParam: value });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
 
       hasItem: (id: InventoryItemId) => {
@@ -57,7 +58,7 @@ export const useInventoryStore = create<InventoryState>()(
 
       resetInventory: () => {
         set({ items: [], codeObtainedWithoutCodeParam: false });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
 
       setItemsDev: (items: InventoryItemId[]) => {
@@ -69,7 +70,7 @@ export const useInventoryStore = create<InventoryState>()(
           deduped.push(id);
         }
         set({ items: deduped });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
     }),
     {
@@ -79,6 +80,7 @@ export const useInventoryStore = create<InventoryState>()(
         items: state.items,
         codeObtainedWithoutCodeParam: state.codeObtainedWithoutCodeParam,
       }),
+      skipHydration: true,
     }
   )
 );

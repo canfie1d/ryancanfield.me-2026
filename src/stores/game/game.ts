@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { getSSRSafeStorage } from "~/lib/ssrStorage";
+import { scheduleUserStateSync } from "~/lib/userStateSyncScheduler";
 import { pageNames } from "~/data/themeConfig";
 
 // ─── Types ─────────────────────────────────────────────────────────────────
@@ -8,9 +9,13 @@ import { pageNames } from "~/data/themeConfig";
 export const VINE_AREAS = ["layout", ...pageNames] as const;
 export type VineArea = (typeof VINE_AREAS)[number];
 
-const DEFAULT_VINE_CUT: Record<VineArea, boolean> = Object.fromEntries(
-  VINE_AREAS.map((a) => [a, false]),
-) as Record<VineArea, boolean>;
+export function createDefaultVineCut(): Record<VineArea, boolean> {
+  return Object.fromEntries(
+    VINE_AREAS.map((area) => [area, false]),
+  ) as Record<VineArea, boolean>;
+}
+
+const DEFAULT_VINE_CUT = createDefaultVineCut();
 
 // ─── Store state & actions ─────────────────────────────────────────────────
 
@@ -45,7 +50,7 @@ export const useGameStore = create<GameStoreState>()(
             vineCut: { ...state.vineCut, [area]: true },
           };
         });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       isVineCut: (area: VineArea) => get().vineCut[area] ?? false,
       setVineCutDev: (next: Record<VineArea, boolean>) => {
@@ -53,11 +58,11 @@ export const useGameStore = create<GameStoreState>()(
           VINE_AREAS.map((a) => [a, Boolean(next[a])]),
         ) as Record<VineArea, boolean>;
         set({ vineCut });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       setHadVinesCutBeforeSwitch: (hadVinesCutBeforeSwitch: boolean) => {
         set({ hadVinesCutBeforeSwitch });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       setShowVineReturnModal: (v: boolean) => set({ showVineReturnModal: v }),
       handleThemeSwitchFromEryndor: () => {
@@ -67,7 +72,7 @@ export const useGameStore = create<GameStoreState>()(
           hadVinesCutBeforeSwitch: hadVinesCut,
           vineCut: { ...DEFAULT_VINE_CUT },
         });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       handleThemeSwitchToEryndor: () => {
         const { hadVinesCutBeforeSwitch } = get();
@@ -78,7 +83,7 @@ export const useGameStore = create<GameStoreState>()(
           });
         }
         set({ vineCut: { ...DEFAULT_VINE_CUT } });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
     }),
     {
@@ -89,19 +94,6 @@ export const useGameStore = create<GameStoreState>()(
         hadVinesCutBeforeSwitch: state.hadVinesCutBeforeSwitch,
       }),
       skipHydration: true,
-      onRehydrateStorage: () => () => {
-        if (typeof window === "undefined") return;
-        import("~/stores/game/page-sockets").then((mod) => {
-          const store = mod.usePageSocketStore;
-          if (!store?.getState) return;
-          setTimeout(() => {
-            const placedItems = store.getState().placedItems;
-            import("~/lib/sync-game-mode").then((syncMod) => {
-              syncMod.syncGameModeFromPlacedItems(placedItems);
-            });
-          }, 0);
-        });
-      },
     }
   )
 );
