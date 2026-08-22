@@ -1,6 +1,5 @@
 import { ACHIEVEMENTS } from "~/data/achievements";
 import { AchievementType, useAchievementStore } from "~/stores/achievements";
-import { useAchievements } from "~/hooks/useSanityContent";
 
 import GameContentBody from "~/components/GameContentBody/GameContentBody";
 import Card from "~/components/Card";
@@ -9,8 +8,8 @@ import Text from "~/components/Text";
 
 const GuildGameContent = () => {
   const hasAchievement = useAchievementStore((store) => store.hasAchievement);
-  const { data: sanityAchievements } = useAchievements();
-  const achievements = (sanityAchievements ?? ACHIEVEMENTS) as AchievementType[];
+  const achievementsLookup = useAchievementStore((store) => store.achievementsLookup);
+  const achievements = (achievementsLookup ?? ACHIEVEMENTS) as AchievementType[];
 
   return (
     <GameContentBody>

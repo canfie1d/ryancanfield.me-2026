@@ -1,9 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { useAchievementStore } from "~/stores/achievements";
 import { useInventoryStore } from "~/stores/inventory";
 import { useContentDiscoveryStore } from "~/stores/content-discovery";
 import { INVENTORY_ITEMS } from "~/data/inventory";
-import { useIntersectionObserver } from "~/hooks/useIntersectionObserver";
 import { useArticleLinks, usePageContent } from "~/hooks/useSanityContent";
 import Card from "~/components/Card/Card";
 import Tag from "~/components/Tag";
@@ -12,9 +11,6 @@ import { useGetColorsFromTheme } from "~/helpers/getColorsFromTheme";
 import { urlFor, urlForOptimized } from "~/sanity/image";
 
 const WritingContent = () => {
-  const viewed = useRef<boolean>(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useIntersectionObserver(ref?.current);
   const { textColor, backgroundColor } = useGetColorsFromTheme("writing");
   const hasAchievement = useAchievementStore((store) => store.hasAchievement);
   const addAchievement = useAchievementStore((store) => store.addAchievement);
@@ -26,12 +22,6 @@ const WritingContent = () => {
 
   const { data: articleLinks } = useArticleLinks();
   const { data: pageContent } = usePageContent("writing");
-
-  useEffect(() => {
-    if (!hasAchievement("writers_block") && inView && !viewed.current) {
-      addAchievement("writers_block");
-    }
-  }, [inView, addAchievement, hasAchievement]);
 
   useEffect(() => {
     if (
@@ -97,7 +87,6 @@ const WritingContent = () => {
           </Card>
         ))}
       </Card.Wrapper>
-      <div ref={ref} />
     </div>
   );
 };

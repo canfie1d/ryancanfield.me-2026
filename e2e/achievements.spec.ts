@@ -198,6 +198,20 @@ test.describe("Achievement collection", () => {
       await expectAchievementCollected(page, "gatherer");
     });
 
+    test("picky_picky - inspecting an inventory item", async ({ page }) => {
+      await seedUserWithInventoryAccess(page);
+      await page.goto("/");
+      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await waitForAnimations(page);
+      await page.getByRole("button", { name: /satchel|inventory/i }).click();
+      await page
+        .getByRole("dialog")
+        .locator('[class*="itemSocketButton"]:not(:disabled)')
+        .first()
+        .click();
+      await expectAchievementCollected(page, "picky_picky");
+    });
+
     test("octocat_abides - clicking GitHub link", async ({ page }) => {
       await page.goto("/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });

@@ -1,7 +1,5 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
-import { useAchievementStore } from "~/stores/achievements";
+import { lazy, Suspense } from "react";
 import { useProjects, useOpenSource, usePageContent, useUiStrings } from "~/hooks/useSanityContent";
-import { useIntersectionObserver } from "~/hooks/useIntersectionObserver";
 
 const GithubContributions = lazy(() => import("~/components/GithubContributions"));
 import Card from "~/components/Card/Card";
@@ -12,23 +10,12 @@ import { useGetColorsFromTheme } from "~/helpers/getColorsFromTheme";
 import { urlFor, urlForOptimized } from "~/sanity/image";
 
 const WorkContent = () => {
-  const viewed = useRef<boolean>(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useIntersectionObserver(ref?.current);
   const { textColor, backgroundColor } = useGetColorsFromTheme("work");
-  const hasAchievement = useAchievementStore((store) => store.hasAchievement);
-  const addAchievement = useAchievementStore((store) => store.addAchievement);
 
   const { data: projects } = useProjects();
   const { data: openSource } = useOpenSource();
   const { data: pageContent } = usePageContent("work");
   const { data: ui } = useUiStrings();
-
-  useEffect(() => {
-    if (!hasAchievement("writers_block") && inView && !viewed.current) {
-      addAchievement("writers_block");
-    }
-  }, [inView, addAchievement, hasAchievement]);
 
   const introText = pageContent?.introText ?? "";
   const introParagraphs = introText.split(/\n\n+/).filter(Boolean) as string[];
@@ -115,7 +102,6 @@ const WorkContent = () => {
       <Suspense fallback={null}>
         <GithubContributions />
       </Suspense>
-      <div ref={ref} />
     </div>
   );
 };
