@@ -44,7 +44,7 @@ const PageHeader = () => {
   }, []);
 
   const hasTarnishedKey2 = hasItem("tarnished-key-2");
-  const eryndorUnlocked = hasMounted ? hasAchievement("reward_determination") : false;
+  const eryndorUnlocked = hasMounted ? hasAchievement("eryndor_mode") : false;
   const effectiveThemeName = hasMounted ? themeName : themeConfig[0].name;
   /** Elder Key cursor is active when outside Eryndor, eryndor is unlocked, and key is in inventory */
   const elderKeyCursorActive =

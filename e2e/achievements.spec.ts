@@ -145,13 +145,6 @@ test.describe("Achievement collection", () => {
     test("copy_pasta - copying color hex", async ({ page }) => {
       // Ensure normal mode so ColorMenu is visible (hidden when game mode active)
       await page.addInitScript(() => {
-        localStorage.setItem(
-          "game-mode-storage",
-          JSON.stringify({
-            state: { allGameModesActive: false, activeGameModes: { about: false, work: false, writing: false, contact: false }, cursor: "default" },
-            version: 1,
-          })
-        );
         localStorage.setItem("page-sockets-storage", JSON.stringify({ state: { placedItems: {} }, version: 1 }));
       });
       await page.goto("/about");
@@ -191,18 +184,6 @@ test.describe("Achievement collection", () => {
       const themeOption = page.getByRole("dialog").locator("button").filter({ hasText: /./ }).first();
       await themeOption.click();
       await expectAchievementCollected(page, "fresh_coat");
-    });
-
-    test("picky_picky - opening inventory modal", async ({ page }) => {
-      await seedUserWithInventoryAccess(page);
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
-      await waitForAnimations(page);
-      const settingsButton = page.getByTestId("settings-button");
-      await expect(settingsButton).toBeVisible({ timeout: 10000 });
-      await settingsButton.click();
-      await expect(page.getByRole("dialog")).toBeVisible({ timeout: 5000 });
-      await expectAchievementCollected(page, "picky_picky");
     });
 
     test("gatherer - opening inventory", async ({ page }) => {
@@ -292,17 +273,6 @@ test.describe("Achievement collection", () => {
           theme.state.lockedColors = [];
           localStorage.setItem("theme-storage", JSON.stringify(theme));
         }
-        localStorage.setItem(
-          "game-mode-storage",
-          JSON.stringify({
-            state: {
-              allGameModesActive: false,
-              activeGameModes: { about: false, work: false, writing: false, contact: false },
-              cursor: "default",
-            },
-            version: 1,
-          })
-        );
         // Page-sockets is source of truth for game mode; empty so ColorMenu stays visible
         localStorage.setItem("page-sockets-storage", JSON.stringify({ state: { placedItems: {} }, version: 1 }));
       });
@@ -338,16 +308,15 @@ test.describe("Achievement collection", () => {
       await expectAchievementCollected(page, "fully_custom");
     });
 
-    test("chalice - toggling delete progress in settings", async ({ page }) => {
+    test("chalice - toggling delete progress in inventory", async ({ page }) => {
       await seedUserWithInventoryAccess(page);
       await page.goto("/");
       await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
-      const settingsButton = page.getByTestId("settings-button");
-      await expect(settingsButton).toBeVisible({ timeout: 10000 });
-      await settingsButton.click();
-      const deleteToggle = page.getByRole("dialog").locator('label[for="delete-progress"]');
-      await deleteToggle.click();
+      const inventoryButton = page.getByRole("button", { name: /satchel|inventory/i });
+      await expect(inventoryButton).toBeVisible({ timeout: 10000 });
+      await inventoryButton.click();
+      await page.getByRole("dialog").getByText(/abandon the journey/i).click();
       await expectAchievementCollected(page, "chalice");
     });
 

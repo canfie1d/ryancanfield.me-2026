@@ -185,9 +185,6 @@ const Eryndor = () => {
 
   const handleChestClick = () => {
     if (canOpenChest) {
-      if (!hasAchievement("reward_determination")) {
-        addAchievement("reward_determination");
-      }
       if (!hasAchievement("eryndor_mode")) {
         addAchievement("eryndor_mode");
       }
