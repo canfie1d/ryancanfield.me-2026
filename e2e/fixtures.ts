@@ -70,5 +70,12 @@ export async function seedUserWithInventoryAccess(page: Page) {
       "page-sockets-storage",
       JSON.stringify({ state: { placedItems: { about: "scroll" } }, version: 0 }),
     );
+    localStorage.setItem(
+      "inventory-storage",
+      JSON.stringify({
+        state: { items: ["note"], codeObtainedWithoutCodeParam: false },
+        version: 0,
+      }),
+    );
   }, THE_JOURNEY_BEGINS_ACHIEVEMENT);
 }
