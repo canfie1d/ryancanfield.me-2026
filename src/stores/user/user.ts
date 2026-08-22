@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { getSSRSafeStorage } from "~/lib/ssrStorage";
 import { generateFantasyUsername } from "~/helpers/generateFantasyUsername";
+import { scheduleUserStateSync } from "~/lib/userStateSyncScheduler";
 
 type UserState = {
   username: string;
@@ -21,10 +22,13 @@ export const useUserStore = create<UserState>()(
       signetMessage: "",
       setSignetMessage: (message: string) => {
         set({ signetMessage: message });
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       journeyAbandoned: false,
-      setJourneyAbandoned: (abandoned: boolean) => set({ journeyAbandoned: abandoned }),
+      setJourneyAbandoned: (abandoned: boolean) => {
+        set({ journeyAbandoned: abandoned });
+        scheduleUserStateSync();
+      },
     }),
     {
       name: "user-storage",
@@ -34,6 +38,7 @@ export const useUserStore = create<UserState>()(
         signetMessage: state.signetMessage,
         journeyAbandoned: state.journeyAbandoned,
       }),
+      skipHydration: true,
     }
   )
 );

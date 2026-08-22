@@ -8,8 +8,8 @@ import Toggle from "~/components/Toggle";
 import { useInventoryStore } from "~/stores/inventory";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useAchievementStore } from "~/stores/achievements";
-import { useContentDiscoveryStore } from "~/stores/content-discovery";
 import { useUserStore } from "~/stores/user";
+import { resetGameProgress } from "~/lib/resetGameProgress";
 import { useUiStrings } from "~/hooks/useSanityContent";
 import {
   type InventoryItemId,
@@ -22,8 +22,6 @@ import {
   SCROLL_PARCHMENT_COLOR,
 } from "~/data/inventory";
 import { useGetColorsFromTheme } from "~/helpers/getColorsFromTheme";
-import { useThemeStore } from "~/stores/ui/theme";
-import { themeConfig } from "~/data/themeConfig";
 import styles from "./InventoryModal.module.scss";
 
 const ItemIcon = ({ icon, itemId }: { icon: string; itemId: InventoryItemId }) => {
@@ -60,18 +58,13 @@ const InventoryModal = ({
 }) => {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const setTheme = useThemeStore((s) => s.setTheme);
-  const { items, getItem, resetInventory } = useInventoryStore();
+  const { items, getItem } = useInventoryStore();
   const codeObtainedWithoutCodeParam = useInventoryStore((s) => s.codeObtainedWithoutCodeParam);
   const placedItems = usePageSocketStore((s) => s.placedItems);
-  const resetPageSockets = usePageSocketStore((s) => s.resetPageSockets);
   const hasAchievement = useAchievementStore((s) => s.hasAchievement);
   const addAchievement = useAchievementStore((s) => s.addAchievement);
-  const resetAchievements = useAchievementStore((s) => s.resetAchievements);
-  const resetContentDiscovery = useContentDiscoveryStore((s) => s.reset);
   const [deletePending, setDeletePending] = useState(false);
   const signetMessage = useUserStore((s) => s.signetMessage);
-  const setJourneyAbandoned = useUserStore((s) => s.setJourneyAbandoned);
   const { data: ui } = useUiStrings();
   const [inspectingItem, setInspectingItem] = useState<InventoryItemId | null>(null);
 
@@ -101,16 +94,11 @@ const InventoryModal = ({
   };
 
   const handleDeleteProgress = async () => {
-    resetPageSockets();
-    resetContentDiscovery();
-    await resetAchievements();
-    resetInventory();
-    setJourneyAbandoned(true);
+    await resetGameProgress();
     setDeletePending(false);
     setInspectingItem(null);
     handleCloseClick();
     if (pathname === "/eryndor") {
-      setTheme(themeConfig[0]);
       navigate({ to: "/" });
     } else if (pathname === "/6374" || pathname === "/⓺⓷⓻⓸") {
       navigate({ to: "/" });
