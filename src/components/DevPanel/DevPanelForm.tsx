@@ -21,7 +21,6 @@ import { useInventoryStore } from "~/stores/inventory";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useAchievementStore } from "~/stores/achievements";
 import { useNotificationStore } from "~/stores/notification";
-import { useLockedItemsStore } from "~/stores/locked-items";
 import { useCursorStore } from "~/stores/cursor";
 import { useContentDiscoveryStore } from "~/stores/content-discovery";
 import { useUserStore } from "~/stores/user";
@@ -78,11 +77,6 @@ const DevPanelForm = () => {
   const addNotification = useNotificationStore((s) => s.addNotification);
   const removeNotification = useNotificationStore((s) => s.removeNotification);
   const clearNotifications = useNotificationStore((s) => s.clearNotifications);
-
-  const locked = useLockedItemsStore((s) => s.locked);
-  const setLockedDev = useLockedItemsStore((s) => s.setLockedDev);
-  const journeySatchelSeen = useLockedItemsStore((s) => s.journeySatchelSeen);
-  const setJourneySatchelSeen = useLockedItemsStore((s) => s.setJourneySatchelSeen);
 
   const codeSnippetCursorActive = useCursorStore((s) => s.codeSnippetCursorActive);
   const setCodeSnippetCursorActive = useCursorStore((s) => s.setCodeSnippetCursorActive);
@@ -157,15 +151,6 @@ const DevPanelForm = () => {
       ]);
     } else {
       replaceAchievementsDev(achievements.filter((a) => a.id !== id));
-    }
-  };
-
-  const toggleLocked = (id: PageItemId, checked: boolean) => {
-    if (checked) {
-      if (locked.includes(id)) return;
-      setLockedDev([...locked, id]);
-    } else {
-      setLockedDev(locked.filter((i) => i !== id));
     }
   };
 
@@ -372,32 +357,6 @@ const DevPanelForm = () => {
             ))}
           </ul>
         )}
-      </Section>
-
-      <Section title="Locks">
-        <div className={styles.checkboxGrid}>
-          {PAGE_ITEM_IDS.map((id) => (
-            <label
-              key={id}
-              className={styles.checkLabel}
-            >
-              <input
-                type="checkbox"
-                checked={locked.includes(id)}
-                onChange={(e) => toggleLocked(id, e.target.checked)}
-              />
-              {id}
-            </label>
-          ))}
-        </div>
-        <label className={styles.field}>
-          <span className={styles.fieldLabel}>journey satchel seen</span>
-          <input
-            type="checkbox"
-            checked={journeySatchelSeen}
-            onChange={(e) => setJourneySatchelSeen(e.target.checked)}
-          />
-        </label>
       </Section>
 
       <Section title="Cursor">

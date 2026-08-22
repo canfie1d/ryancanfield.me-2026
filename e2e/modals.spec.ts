@@ -91,6 +91,23 @@ test.describe("Inventory modal", () => {
     await expect(dialog).not.toBeVisible();
   });
 
+  test("shows an item's description when inspecting it", async ({ page }) => {
+    await page.getByRole("button", { name: /inventory|satchel/i }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.locator('[class*="itemSocketButton"]:not(:disabled)').first().click();
+
+    const description = dialog.locator('[class*="inspectingDescription"]');
+    await expect(description).toBeVisible();
+    await expect(description).not.toHaveText("");
+  });
+
+  test("identifies empty slots as undiscovered items", async ({ page }) => {
+    await page.getByRole("button", { name: /inventory|satchel/i }).click();
+    await expect(
+      page.getByRole("dialog").getByRole("img", { name: "Undiscovered item" }).first(),
+    ).toBeVisible();
+  });
+
   test("contains the delete-progress control", async ({ page }) => {
     await page.getByRole("button", { name: /inventory|satchel/i }).click();
     const dialog = page.getByRole("dialog");

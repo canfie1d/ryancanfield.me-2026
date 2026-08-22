@@ -174,6 +174,7 @@ const InventoryModal = ({
                 </span>
                 <h3 className={styles.inspectingTitle}>{item.name}</h3>
               </div>
+              <p className={styles.inspectingDescription}>{item.description}</p>
               <pre className={styles.useContent}>{item.useContent}</pre>
               <Button
                 variant="secondary"
@@ -209,8 +210,14 @@ const InventoryModal = ({
                     >
                       <span
                         className={styles.itemSocketEmpty}
-                        aria-hidden
-                      />
+                        role="img"
+                        aria-label="Undiscovered item"
+                      >
+                        <Icon
+                          name="lock-question"
+                          size="x-small"
+                        />
+                      </span>
                     </li>
                   );
                 }
