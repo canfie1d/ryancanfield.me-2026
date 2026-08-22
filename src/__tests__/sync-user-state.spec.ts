@@ -8,7 +8,6 @@ import { useContentDiscoveryStore } from "~/stores/content-discovery";
 import { useCursorStore } from "~/stores/cursor";
 import { createDefaultVineCut, useGameStore } from "~/stores/game";
 import { useInventoryStore } from "~/stores/inventory";
-import { useLockedItemsStore } from "~/stores/locked-items";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useThemeStore } from "~/stores/theme";
 import { useUserStore } from "~/stores/user";
@@ -121,7 +120,6 @@ describe("user-state synchronization", () => {
     usePageSocketStore.setState({ placedItems: { about: "scroll" } });
     useContentDiscoveryStore.setState({ viewedArticleIds: ["article"] });
     useCursorStore.setState({ codeSnippetCursorActive: true });
-    useLockedItemsStore.setState({ locked: ["scroll"], journeySatchelSeen: true });
     useAchievementStore.setState({
       achievements: [
         {
@@ -142,7 +140,6 @@ describe("user-state synchronization", () => {
     expect(usePageSocketStore.getState().placedItems).toEqual({});
     expect(useContentDiscoveryStore.getState().viewedArticleIds).toEqual([]);
     expect(useCursorStore.getState().codeSnippetCursorActive).toBe(false);
-    expect(useLockedItemsStore.getState().locked).toEqual([]);
     expect(useAchievementStore.getState().achievements).toEqual([]);
     expect(useUserStore.getState().journeyAbandoned).toBe(true);
     expect(useThemeStore.getState().name).toBe(themeConfig[0].name);

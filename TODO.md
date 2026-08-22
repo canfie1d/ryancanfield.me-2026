@@ -17,15 +17,12 @@ Canonical behavior is defined in [`GAMEPLAY.md`](GAMEPLAY.md).
 ### Wired and working
 
 - **Store:** `src/stores/game/inventory.ts` — persisted items, `codeObtainedWithoutCodeParam`, server sync via `syncUserState`.
-- **Modal:** `InventoryModal` in the header satchel icon (`PageHeader`) — grid, inspect view, delete-progress toggle.
+- **Satchel / inventory:** `InventoryModal` is the single inventory UI, opened from the header satchel icon (`PageHeader`) — grid, inspect view, delete-progress toggle.
 - **Acquisition:** Items unlock via lore flow, Eryndor book/chest, portfolio pages, secret route (`wayfarers-compass`), achievements (`tarnished-key-2` at 75%), and page-socket placement (sword).
 - **Sanity override:** `InventoryItemsProvider` syncs CMS `inventoryItem` docs into `getInventoryItemsLookup()` (allowlist now matches `INVENTORY_DISPLAY_ORDER` in `src/data/inventory.ts`).
 - **Tests:** `src/__tests__/inventory.spec.ts`, `e2e/unlock-flows.spec.ts`, `e2e/modals.spec.ts`.
 
 ### Not yet implemented
 
-- **Remove duplicate satchel code** — `InventoryModal` is the canonical satchel/inventory UI. Remove the orphaned `src/components/JourneySatchel/` implementation during the inventory consolidation pass.
-- **Resolve locked page-item state** — `useLockedItemsStore` (`addLocked`, `removeLocked`, `journeySatchelSeen`) is only touched by `DevPanel`. Represent any intentional locked presentation in `InventoryModal`; otherwise remove the unused store.
 - **`inventoryButtonUse` unused** — Fetched from Sanity (`ui.inventoryButtonUse`, seeded as `"Inspect"`) but `InventoryModal` uses tap-to-inspect with no button; only `inventoryButtonBack` is used.
-- **Locked items not in user-state blob** — `UserStateBlob` / `save-user-state` persist inventory, sockets, and vines but not `locked-items-storage`. If the satchel lock flow ships, decide whether locks sync server-side.
 - **Sanity seed for inventory items** — `scripts/seed-sanity-content.ts` seeds UI strings but not `inventoryItem` documents; static fallbacks in `src/data/inventory.ts` are the source of truth until CMS docs exist.

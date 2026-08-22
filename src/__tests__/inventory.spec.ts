@@ -3,7 +3,6 @@ import { useInventoryStore } from "~/stores/inventory";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useAchievementStore } from "~/stores/achievements";
 import { useNotificationStore } from "~/stores/notification";
-import { useLockedItemsStore } from "~/stores/locked-items";
 import { useCursorStore } from "~/stores/cursor";
 import {
   INVENTORY_DISPLAY_ORDER,
@@ -14,10 +13,6 @@ import {
 /** Reset all game-related stores before each test */
 function resetAllStores() {
   useInventoryStore.getState().resetInventory();
-  useLockedItemsStore.setState({
-    locked: [],
-    journeySatchelSeen: false,
-  });
   useCursorStore.setState({ codeSnippetCursorActive: false });
   usePageSocketStore.setState({ placedItems: {} });
   useAchievementStore.setState({

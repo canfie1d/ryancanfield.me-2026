@@ -3,7 +3,6 @@ import { useInventoryStore } from "~/stores/inventory";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useAchievementStore } from "~/stores/achievements";
 import { useCursorStore } from "~/stores/cursor";
-import { useLockedItemsStore } from "~/stores/locked-items";
 import {
   SOCKET_PAGES,
   PAGE_ITEM_FOR_SOCKET,
@@ -15,7 +14,6 @@ import {
 function resetAllStores() {
   useInventoryStore.getState().resetInventory();
   useCursorStore.setState({ codeSnippetCursorActive: false });
-  useLockedItemsStore.setState({ locked: [], journeySatchelSeen: false });
   usePageSocketStore.setState({ placedItems: {} });
   useAchievementStore.setState({
     achievements: [],

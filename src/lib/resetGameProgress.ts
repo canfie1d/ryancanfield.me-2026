@@ -5,7 +5,6 @@ import { useContentDiscoveryStore } from "~/stores/content-discovery";
 import { useCursorStore } from "~/stores/cursor";
 import { createDefaultVineCut, useGameStore } from "~/stores/game";
 import { useInventoryStore } from "~/stores/inventory";
-import { useLockedItemsStore } from "~/stores/locked-items";
 import { useNotificationStore } from "~/stores/notification";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useThemeStore } from "~/stores/theme";
@@ -29,10 +28,6 @@ export async function resetGameProgress(): Promise<void> {
     viewedArticleIds: [],
   });
   useCursorStore.setState({ codeSnippetCursorActive: false });
-  useLockedItemsStore.setState({
-    locked: [],
-    journeySatchelSeen: false,
-  });
   useUserStore.setState({
     signetMessage: "",
     journeyAbandoned: true,
