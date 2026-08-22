@@ -23,7 +23,7 @@ export function AchievementLookupProvider({ children }: { children: ReactNode })
             description: sanityAchievement?.description ?? fallback.description,
             icon: sanityAchievement?.icon ?? fallback.icon,
           };
-        })),
+        }),
       );
     } else {
       setAchievementsLookup(null);
