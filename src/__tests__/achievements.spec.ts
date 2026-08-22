@@ -1,7 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { useAchievementStore } from "~/stores/achievements";
 import { useNotificationStore } from "~/stores/notification";
-import { ACHIEVEMENTS } from "~/data/achievements";
+import {
+  ACHIEVEMENTS,
+  ACHIEVEMENT_MILESTONES,
+  getReachedAchievementMilestones,
+} from "~/data/achievements";
 import type { AchievementType } from "~/stores/achievements";
 
 /** Reset achievement and notification stores before each test */
@@ -104,5 +108,31 @@ describe("Achievement acquisition", () => {
       expect(a.description).toBeDefined();
       expect(a.icon).toBeDefined();
     }
+  });
+
+  it("calculates milestones without counting milestone awards as progress", () => {
+    const milestoneIds = new Set<string>(ACHIEVEMENT_MILESTONES.map(({ id }) => id));
+    const progressIds = ACHIEVEMENTS
+      .map(({ id }) => id)
+      .filter((id) => !milestoneIds.has(id));
+    const quarter = progressIds.slice(0, Math.ceil(progressIds.length * 0.25));
+    const half = progressIds.slice(0, Math.ceil(progressIds.length * 0.5));
+
+    expect(getReachedAchievementMilestones([])).toEqual([]);
+    expect(getReachedAchievementMilestones(quarter)).toContain("twenty_five");
+    expect(getReachedAchievementMilestones(half)).toEqual(
+      expect.arrayContaining(["twenty_five", "fifty_percent"]),
+    );
+    expect(getReachedAchievementMilestones(progressIds)).toEqual(
+      ACHIEVEMENT_MILESTONES.map(({ id }) => id),
+    );
+  });
+
+  it("does not include achievements for unimplemented features", () => {
+    const ids = new Set(ACHIEVEMENTS.map(({ id }) => id));
+
+    expect(ids.has("brand_spankin")).toBe(false);
+    expect(ids.has("every_nook_and_cranny")).toBe(false);
+    expect(ids.has("big_reader")).toBe(false);
   });
 });

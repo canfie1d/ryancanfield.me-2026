@@ -84,17 +84,6 @@ const AboutContent = () => {
     window.wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
   }, [hasAchievement, addAchievement, addItem, setToast, about, journeyAbandoned]);
 
-  // the_journey_begins now comes only from yes() in the lore flow
-
-  useEffect(() => {
-    const id = setTimeout(() => {
-      if (!hasAchievement("about_face")) {
-        addAchievement("about_face");
-      }
-    }, 0);
-    return () => clearTimeout(id);
-  }, [addAchievement, hasAchievement]);
-
   // scroll (Rolled Scroll) is now unlocked via code form on the journey page, not here
 
   const options = [

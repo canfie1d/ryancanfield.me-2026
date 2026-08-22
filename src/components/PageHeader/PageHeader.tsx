@@ -12,7 +12,7 @@ import NotificationPanel from "~/components/NotificationPanel";
 import InventoryModal from "~/components/InventoryModal";
 import SiteLogo from "~/components/SiteLogo";
 import { useInventoryStore } from "~/stores/inventory";
-import { ACHIEVEMENTS } from "~/data/achievements";
+import { getReachedAchievementMilestones } from "~/data/achievements";
 import { elvishTheme, themeConfig } from "~/data/themeConfig";
 import styles from "./PageHeader.module.scss";
 
@@ -34,7 +34,7 @@ const PageHeader = () => {
 
   const lockedColors = useThemeStore((store) => store.lockedColors);
   const themeName = useThemeStore((store) => store.name);
-  const hasItem = useInventoryStore((store) => store.hasItem);
+  const inventoryItems = useInventoryStore((store) => store.items);
   const addItem = useInventoryStore((store) => store.addItem);
   const setTheme = useThemeStore((store) => store.setTheme);
   const achievements = useAchievementStore((store) => store.achievements);
@@ -43,7 +43,8 @@ const PageHeader = () => {
     setHasMounted(true);
   }, []);
 
-  const hasTarnishedKey2 = hasItem("tarnished-key-2");
+  const hasTarnishedKey2 = inventoryItems.includes("tarnished-key-2");
+  const hasSwordGem = inventoryItems.includes("sword-gem");
   const eryndorUnlocked = hasMounted ? hasAchievement("eryndor_mode") : false;
   const effectiveThemeName = hasMounted ? themeName : themeConfig[0].name;
   /** Elder Key cursor is active when outside Eryndor, eryndor is unlocked, and key is in inventory */
@@ -53,30 +54,38 @@ const PageHeader = () => {
     eryndorUnlocked &&
     hasTarnishedKey2;
 
-  // Award the 75% milestone achievement and Elder Key item when threshold is crossed.
-  const totalAchievements = ACHIEVEMENTS.length;
   useEffect(() => {
     if (loadingAchievements) return;
-    if (!eryndorUnlocked) return;
-    if (hasAchievement("seventy_five")) return;
-    const earned = achievements.filter((a) => a.collectedDate !== null).length;
-    if (earned / totalAchievements >= 0.75) {
-      addAchievement("seventy_five");
+    const earnedIds = achievements
+      .filter((achievement) => achievement.collectedDate !== null)
+      .map((achievement) => achievement.id);
+    const reachedMilestones = getReachedAchievementMilestones(earnedIds);
+
+    for (const milestoneId of reachedMilestones) {
+      if (!hasAchievement(milestoneId)) {
+        addAchievement(milestoneId);
+      }
+    }
+    if (
+      eryndorUnlocked &&
+      reachedMilestones.includes("seventy_five") &&
+      !hasTarnishedKey2
+    ) {
       addItem("tarnished-key-2");
     }
   }, [
     loadingAchievements,
     achievements,
-    totalAchievements,
     eryndorUnlocked,
     hasAchievement,
+    hasTarnishedKey2,
     addAchievement,
     addItem,
   ]);
 
   const showMapAndSatchel =
     hasMounted &&
-    (hasItem("sword-gem") ?
+    (hasSwordGem ?
       effectiveThemeName === "eryndor"
     : hasAchievement("the_journey_begins") || anyItemPlaced || effectiveThemeName === "eryndor");
 
@@ -94,7 +103,21 @@ const PageHeader = () => {
     if (!hasAchievement("fully_custom") && lockedColors?.length >= 4) {
       addAchievement("fully_custom");
     }
-  }, [lockedColors, addAchievement, hasAchievement, loadingAchievements]);
+    if (
+      !hasAchievement("thorough_investigator") &&
+      hasSwordGem &&
+      hasTarnishedKey2
+    ) {
+      addAchievement("thorough_investigator");
+    }
+  }, [
+    lockedColors,
+    addAchievement,
+    hasAchievement,
+    hasSwordGem,
+    hasTarnishedKey2,
+    loadingAchievements,
+  ]);
 
   const handleLogoClick = () => {
     if (!elderKeyCursorActive) return;
@@ -118,6 +141,12 @@ const PageHeader = () => {
         onClick: () => {
           if (!hasAchievement("octocat_abides")) {
             addAchievement("octocat_abides");
+          }
+          if (
+            hasAchievement("lore_discovered") &&
+            !hasAchievement("source_curious")
+          ) {
+            addAchievement("source_curious");
           }
         },
       },

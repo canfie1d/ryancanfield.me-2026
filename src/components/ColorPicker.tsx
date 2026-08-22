@@ -32,6 +32,11 @@ const ColorPicker = ({ active, onClose, location, backgroundColor }: ColorPicker
     if (!hasAchievement("custom")) {
       addAchievement("custom");
     }
+    const textColor = getTextColor(value);
+    const modeAchievement = textColor === "#ebebeb" ? "dark_mode" : "light_mode";
+    if (!hasAchievement(modeAchievement)) {
+      addAchievement(modeAchievement);
+    }
     const indexToReplace = backgroundColors.indexOf(backgroundColor);
 
     replaceLockedColor(
@@ -43,7 +48,7 @@ const ColorPicker = ({ active, onClose, location, backgroundColor }: ColorPicker
     newBgColors.splice(indexToReplace, 1, value);
 
     const newTextColors = [...textColors];
-    newTextColors.splice(indexToReplace, 1, getTextColor(value));
+    newTextColors.splice(indexToReplace, 1, textColor);
 
     const newTheme: ThemeType = {
       name: "custom",

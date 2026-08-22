@@ -106,6 +106,9 @@ const InventoryModal = ({
   };
 
   const handleUse = (id: InventoryItemId) => {
+    if (!hasAchievement("picky_picky")) {
+      addAchievement("picky_picky");
+    }
     setInspectingItem(id);
   };
 

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { ACHIEVEMENTS } from "~/data/achievements";
+import { ACHIEVEMENTS, isAchievementId } from "~/data/achievements";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { getSSRSafeStorage } from "~/lib/ssrStorage";
 import { useUserStore } from "~/stores/user";
@@ -113,13 +113,17 @@ export const useAchievementStore = create<AchievementStateTypes>()(
           }
           const data = await response.json();
           if (data.achievements) {
+            const serverAchievements = (data.achievements as AchievementType[]).filter(
+              (achievement) => isAchievementId(achievement.id),
+            );
             const serverIds = new Set(
-              data.achievements.map((a: AchievementType) => a.id)
+              serverAchievements.map((achievement) => achievement.id),
             );
             const localOnly = get().achievements.filter(
-              (a) => !serverIds.has(a.id)
+              (achievement) =>
+                isAchievementId(achievement.id) && !serverIds.has(achievement.id),
             );
-            const merged = [...data.achievements, ...localOnly];
+            const merged = [...serverAchievements, ...localOnly];
             set({ achievements: merged, loadingAchievements: false });
           } else {
             set({ loadingAchievements: false });

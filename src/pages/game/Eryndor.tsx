@@ -126,7 +126,7 @@ const Eryndor = () => {
     if (hasJourneyBegun && !hasItem("code") && !codeSnippetCursorActive) {
       setCodeSnippetCursorActive(true);
     }
-    if (!hasAchievement("no_code_needed")) {
+    if (!hasCodeParam && !hasAchievement("no_code_needed")) {
       addAchievement("no_code_needed");
     }
     if (hasCodeParam && !hasAchievement("wanderer")) {

@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { ACHIEVEMENTS } from "~/data/achievements";
 import { useAchievements } from "~/hooks/useSanityContent";
 import { useAchievementStore } from "~/stores/achievements";
 
@@ -12,12 +13,16 @@ export function AchievementLookupProvider({ children }: { children: ReactNode })
 
   useEffect(() => {
     if (sanityAchievements && Array.isArray(sanityAchievements)) {
+      const sanityById = new Map(sanityAchievements.map((achievement) => [achievement.id, achievement]));
       setAchievementsLookup(
-        sanityAchievements.map((a) => ({
-          id: a.id ?? "",
-          title: a.title ?? "",
-          description: a.description ?? "",
-          icon: a.icon ?? "",
+        ACHIEVEMENTS.map((fallback) => {
+          const sanityAchievement = sanityById.get(fallback.id);
+          return {
+            id: fallback.id,
+            title: sanityAchievement?.title ?? fallback.title,
+            description: sanityAchievement?.description ?? fallback.description,
+            icon: sanityAchievement?.icon ?? fallback.icon,
+          };
         })),
       );
     } else {
