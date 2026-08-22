@@ -53,14 +53,14 @@ export const ACHIEVEMENTS: AchievementType[] = [
   {
     id: "reward_determination", // ✔️
     title: "Determination is Rewarded",
-    description: "Unlock Eryndor",
+    description: "Enter the journey code",
     collectedDate: null,
     icon: "ribbon",
   },
   {
     id: "eryndor_mode", // ✔️
     title: "Eryndor Mode",
-    description: "Switch to Eryndor for the first time",
+    description: "Open the chest and unlock Eryndor",
     collectedDate: null,
     icon: "switch",
   },
@@ -292,7 +292,7 @@ export const ACHIEVEMENTS: AchievementType[] = [
   {
     id: "wield",
     title: "Wield",
-    description: "Activate all game modes",
+    description: "Fill all four sockets and earn the Blade of Eryndor",
     collectedDate: null,
     icon: "satchel",
   },

@@ -12,6 +12,8 @@ Login is **Netlify Identity** (GoTrue) against `/.netlify/identity` on the deplo
 
 ## Inventory
 
+Canonical behavior is defined in [`GAMEPLAY.md`](GAMEPLAY.md).
+
 ### Wired and working
 
 - **Store:** `src/stores/game/inventory.ts` — persisted items, `codeObtainedWithoutCodeParam`, server sync via `syncUserState`.
@@ -22,8 +24,8 @@ Login is **Netlify Identity** (GoTrue) against `/.netlify/identity` on the deplo
 
 ### Not yet implemented
 
-- **`JourneySatchel` is orphaned** — `src/components/JourneySatchel/` exists but is never imported or rendered. Intended for the journey page when the user has a valid code; shows locked page items alongside collected items.
-- **Locked page-item flow** — `useLockedItemsStore` (`addLocked`, `removeLocked`, `journeySatchelSeen`) is only touched by `DevPanel`. No production code calls `addLocked` or unlocks a locked item with the key. `JourneySatchel` hardcodes `"Locked. Use the key to unlock."` instead of a `uiStrings` field.
+- **Remove duplicate satchel code** — `InventoryModal` is the canonical satchel/inventory UI. Remove the orphaned `src/components/JourneySatchel/` implementation during the inventory consolidation pass.
+- **Resolve locked page-item state** — `useLockedItemsStore` (`addLocked`, `removeLocked`, `journeySatchelSeen`) is only touched by `DevPanel`. Represent any intentional locked presentation in `InventoryModal`; otherwise remove the unused store.
 - **`inventoryButtonUse` unused** — Fetched from Sanity (`ui.inventoryButtonUse`, seeded as `"Inspect"`) but `InventoryModal` uses tap-to-inspect with no button; only `inventoryButtonBack` is used.
 - **Locked items not in user-state blob** — `UserStateBlob` / `save-user-state` persist inventory, sockets, and vines but not `locked-items-storage`. If the satchel lock flow ships, decide whether locks sync server-side.
 - **Sanity seed for inventory items** — `scripts/seed-sanity-content.ts` seeds UI strings but not `inventoryItem` documents; static fallbacks in `src/data/inventory.ts` are the source of truth until CMS docs exist.

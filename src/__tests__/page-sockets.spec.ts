@@ -179,6 +179,25 @@ describe("Page sockets (Map modal toggles)", () => {
   });
 
   describe("all four sockets together", () => {
+    it("keeps the earned sword and wield achievement after a socket is emptied", async () => {
+      const { addItem } = useInventoryStore.getState();
+      const { placeItem, removeItem } = usePageSocketStore.getState();
+
+      for (const page of SOCKET_PAGES) {
+        addItem(PAGE_ITEM_FOR_SOCKET[page]);
+        placeItem(page);
+      }
+      await vi.waitFor(() => {
+        expect(useAchievementStore.getState().hasAchievement("wield")).toBe(true);
+      });
+      expect(useInventoryStore.getState().hasItem("sword")).toBe(true);
+
+      removeItem("about");
+
+      expect(useAchievementStore.getState().hasAchievement("wield")).toBe(true);
+      expect(useInventoryStore.getState().hasItem("sword")).toBe(true);
+    });
+
     it("can place and remove each socket independently", () => {
       const { addItem } = useInventoryStore.getState();
       const { placeItem, removeItem, isItemPlaced } = usePageSocketStore.getState();

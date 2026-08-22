@@ -133,7 +133,7 @@ const ThemeMenu = ({ showHeader }: { showHeader: boolean }) => {
       );
     });
 
-    if (hasAchievement("reward_determination")) {
+    if (hasAchievement("eryndor_mode")) {
       themeOptions.push(
         <li key="eryndor">
           <Button
