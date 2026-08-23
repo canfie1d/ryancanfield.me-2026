@@ -15,13 +15,13 @@ function getVineCutFromStorage(page: Page) {
   });
 }
 
-test.describe("Page preview vine cut", () => {
+test.describe("Screen vine cut", () => {
   test.describe.serial("requires Sanity content", () => {
     test("Sanity content is loading", async ({ page }) => {
       await assertSanityContentLoaded(page);
     });
 
-    test("cutting preview vines preserves normal navigation", async ({
+    test("cutting layout vines preserves normal navigation", async ({
       page,
     }) => {
       await page.route("**/api/get-achievements*", async (route) => {
@@ -52,15 +52,14 @@ test.describe("Page preview vine cut", () => {
       await page.getByRole("button", { name: "Close debug panel" }).click();
 
       const vineCutBefore = await getVineCutFromStorage(page);
-      expect(vineCutBefore?.work).toBe(false);
+      expect(vineCutBefore?.layout).toBe(false);
 
-      const workPreview = page.locator('aside[data-page="work"]');
       const workPreviewLink = page.locator('aside[data-page="work"] a[href="/work"]');
       await expect(workPreviewLink).toBeVisible({ timeout: 5000 });
-      await workPreview.locator('[class*="cutZone"]').first().click();
+      await page.locator('[class*="cutZone"]').first().click();
 
       const vineCutAfterFirstClick = await getVineCutFromStorage(page);
-      expect(vineCutAfterFirstClick?.work).toBe(true);
+      expect(vineCutAfterFirstClick?.layout).toBe(true);
 
       await workPreviewLink.click();
       await waitForAnimations(page, 500);
