@@ -20,9 +20,5 @@ Canonical behavior is defined in [`GAMEPLAY.md`](GAMEPLAY.md).
 - **Satchel / inventory:** `InventoryModal` is the single inventory UI, opened from the header satchel icon (`PageHeader`) — grid, inspect view, delete-progress toggle.
 - **Acquisition:** Items unlock via lore flow, Eryndor book/chest, portfolio pages, secret route (`wayfarers-compass`), achievements (`tarnished-key-2` at 75%), and page-socket placement (sword).
 - **Sanity override:** `InventoryItemsProvider` syncs CMS `inventoryItem` docs into `getInventoryItemsLookup()` (allowlist now matches `INVENTORY_DISPLAY_ORDER` in `src/data/inventory.ts`).
+- **Sanity seed:** `seedInventoryItems()` derives every CMS item document from `INVENTORY_DISPLAY_ORDER` and `INVENTORY_ITEMS`.
 - **Tests:** `src/__tests__/inventory.spec.ts`, `e2e/unlock-flows.spec.ts`, `e2e/modals.spec.ts`.
-
-### Not yet implemented
-
-- **`inventoryButtonUse` unused** — Fetched from Sanity (`ui.inventoryButtonUse`, seeded as `"Inspect"`) but `InventoryModal` uses tap-to-inspect with no button; only `inventoryButtonBack` is used.
-- **Sanity seed for inventory items** — `scripts/seed-sanity-content.ts` seeds UI strings but not `inventoryItem` documents; static fallbacks in `src/data/inventory.ts` are the source of truth until CMS docs exist.

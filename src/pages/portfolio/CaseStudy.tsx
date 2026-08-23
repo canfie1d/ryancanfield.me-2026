@@ -47,7 +47,7 @@ const CaseStudy = ({ id }: { id: string }) => {
       ))}
       {study.problem?.images?.map((img, i) => (
         <img
-          key={`image-${i}`}
+          key={img._key ?? `problem-image-${i}`}
           src={img.src ?? ""}
           alt={img.caption ?? ""}
           loading="lazy"
@@ -60,7 +60,7 @@ const CaseStudy = ({ id }: { id: string }) => {
       ))}
       {study.solution?.images?.map((img, i) => (
         <img
-          key={`image-${i}`}
+          key={img._key ?? `solution-image-${i}`}
           src={img.src ?? ""}
           alt={img.caption ?? ""}
           loading="lazy"
@@ -73,7 +73,7 @@ const CaseStudy = ({ id }: { id: string }) => {
       ))}
       {study.result?.images?.map((img, i) => (
         <img
-          key={`image-${i}`}
+          key={img._key ?? `result-image-${i}`}
           src={img.src ?? ""}
           alt={img.caption ?? ""}
           loading="lazy"

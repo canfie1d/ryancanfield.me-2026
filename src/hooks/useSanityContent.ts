@@ -80,7 +80,7 @@ export type OpenSourceResult = {
   description?: string
 }
 
-export type CaseStudyImage = { src?: string; caption?: string }
+export type CaseStudyImage = { _key?: string; src?: string; caption?: string }
 
 export type CaseStudyResult = {
   id?: string
@@ -126,10 +126,10 @@ export const useRecommendations = () => useSanityQuery('recommendations', querie
 export const useContactPoints = () => useSanityQuery('contactPoints', queries.contactPoints)
 export const useClients = () => useSanityQuery('clients', queries.clients)
 export const useAbout = () => useSanityQuery('about', queries.about)
-export const useScroll = () => useSanityQuery('scroll', queries.pageContent('the-scroll'))
-export const useSignet = () => useSanityQuery('signet', queries.pageContent('the-signet'))
-export const useCodex = () => useSanityQuery('codex', queries.pageContent('the-codex'))
-export const useGuild = () => useSanityQuery('guild', queries.pageContent('the-guild'))
+export const useScroll = () => usePageContent('the-scroll')
+export const useSignet = () => usePageContent('the-signet')
+export const useCodex = () => usePageContent('the-codex')
+export const useGuild = () => usePageContent('the-guild')
 export const useAchievements = () => useSanityQuery('achievements', queries.achievements)
 export const useSiteSettings = () => useSanityQuery('siteSettings', queries.siteSettings)
 export const useInventoryItems = () => useSanityQuery<InventoryItemResult[]>('inventoryItems', queries.inventoryItems)
@@ -142,6 +142,6 @@ export const useSecretRouteContent = () =>
 export const usePageContent = (pageSlug: string) =>
   useQuery({
     queryKey: ['pageContent', pageSlug],
-    queryFn: () => sanityClient.fetch(queries.pageContent(pageSlug)),
+    queryFn: () => sanityClient.fetch(queries.pageContent, { pageSlug }),
     staleTime: STALE_TIME,
   })

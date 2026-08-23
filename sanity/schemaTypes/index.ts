@@ -2,6 +2,8 @@ import { project } from './project'
 import { article } from './article'
 import { openSourceProject } from './openSourceProject'
 import { caseStudy } from './caseStudy'
+import { caseStudyImage } from './caseStudyImage'
+import { caseStudySection } from './caseStudySection'
 import { pageContent } from './pageContent'
 import { demo } from './demo'
 import { recommendation } from './recommendation'
@@ -17,6 +19,8 @@ import { eryndorContent } from './eryndorContent'
 import { secretRoute } from './secretRoute'
 
 export const schemaTypes = [
+  caseStudyImage,
+  caseStudySection,
   project,
   article,
   openSourceProject,

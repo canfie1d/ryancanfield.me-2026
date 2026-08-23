@@ -1,4 +1,4 @@
-import { defineType, defineField, defineArrayMember } from 'sanity'
+import { defineArrayMember, defineField, defineType } from 'sanity'
 
 export const caseStudy = defineType({
   name: 'caseStudy',
@@ -28,88 +28,23 @@ export const caseStudy = defineType({
     }),
     defineField({
       name: 'problem',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'content',
-          type: 'array',
-          of: [{ type: 'string' }],
-        }),
-        defineField({
-          name: 'images',
-          type: 'array',
-          of: [
-            defineArrayMember({
-              type: 'object',
-              fields: [
-                { name: 'src', type: 'url', title: 'Image URL' },
-                { name: 'caption', type: 'string' },
-              ],
-            }),
-          ],
-        }),
-      ],
+      title: 'Problem',
+      type: 'caseStudySection',
     }),
     defineField({
       name: 'solution',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'content',
-          type: 'array',
-          of: [{ type: 'string' }],
-        }),
-        defineField({
-          name: 'images',
-          type: 'array',
-          of: [
-            defineArrayMember({
-              type: 'object',
-              fields: [
-                { name: 'src', type: 'url', title: 'Image URL' },
-                { name: 'caption', type: 'string' },
-              ],
-            }),
-          ],
-        }),
-      ],
+      title: 'Solution',
+      type: 'caseStudySection',
     }),
     defineField({
       name: 'result',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'content',
-          type: 'array',
-          of: [{ type: 'string' }],
-        }),
-        defineField({
-          name: 'images',
-          type: 'array',
-          of: [
-            defineArrayMember({
-              type: 'object',
-              fields: [
-                { name: 'src', type: 'url', title: 'Image URL' },
-                { name: 'caption', type: 'string' },
-              ],
-            }),
-          ],
-        }),
-      ],
+      title: 'Result',
+      type: 'caseStudySection',
     }),
     defineField({
       name: 'additionalImages',
       type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'object',
-          fields: [
-            { name: 'src', type: 'url', title: 'Image URL' },
-            { name: 'caption', type: 'string' },
-          ],
-        }),
-      ],
+      of: [defineArrayMember({ type: 'caseStudyImage' })],
     }),
     defineField({
       name: 'videoUrl',
