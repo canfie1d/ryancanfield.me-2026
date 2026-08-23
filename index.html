@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <link
       rel="icon"
-      type="image/png"
-      href="/favicon.png"
+      type="image/svg+xml"
+      href="/guild-logo-rmc.svg"
     />
     <link
       rel="apple-touch-icon"
-      href="/favicon.png"
+      href="/guild-logo-rmc.svg"
     />
     <meta
       name="viewport"
@@ -57,7 +57,7 @@
     />
     <meta
       property="og:image"
-      content="https://ryancanfield.me/og-image.png"
+      content="https://ryancanfield.me/guild-logo-rmc.svg"
     />
     <meta
       property="og:url"
@@ -75,15 +75,26 @@
       name="twitter:description"
       content="Seattle-based software engineering leader at ASMBL, specializing in impactful solutions with a focus on equity, accessibility, and sustainability. Beyond the code, interests include skateboarding, woodworking, and creative tinkering."
     />
-    <meta name="twitter:image" content="https://ryancanfield.me/og-image.png" /> -->
+    <meta name="twitter:image" content="https://ryancanfield.me/guild-logo-rmc.svg" /> -->
   </head>
   <body>
     <form
       name="contact"
-      data-netlify="{true}"
+      method="post"
+      data-netlify="true"
       netlify-honeypot="bot-field"
       hidden
     >
+      <input
+        type="hidden"
+        name="form-name"
+        value="contact"
+      />
+      <input
+        type="text"
+        name="bot-field"
+        aria-hidden="true"
+      />
       <input
         type="text"
         name="name"
