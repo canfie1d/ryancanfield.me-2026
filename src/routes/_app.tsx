@@ -24,6 +24,10 @@ function AppLayout() {
 
   const renderLayout = () => {
     const pageName = pathname.slice(1) as PageNames;
+    if (pathname === "/") {
+      return <Home />;
+    }
+
     if (pageName === "about" || pageName === "the-scroll") {
       return (
         <>
@@ -138,11 +142,7 @@ function AppLayout() {
       );
     }
 
-    if (pageName === "404") {
-      return <Outlet />;
-    }
-
-    return <Home />;
+    return <Outlet />;
   };
 
   return <LayoutGroup>{renderLayout()}</LayoutGroup>;
