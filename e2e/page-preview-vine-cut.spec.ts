@@ -56,7 +56,7 @@ test.describe("Screen vine cut", () => {
 
       const workPreviewLink = page.locator('aside[data-page="work"] a[href="/work"]');
       await expect(workPreviewLink).toBeVisible({ timeout: 5000 });
-      await page.locator('[class*="cutZone"]').first().dispatchEvent("mouseenter");
+      await page.locator('[class*="cutZone"]').first().dispatchEvent("mouseover");
 
       const vineCutAfterFirstClick = await getVineCutFromStorage(page);
       expect(vineCutAfterFirstClick?.layout).toBe(true);
