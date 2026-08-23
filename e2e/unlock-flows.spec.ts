@@ -75,6 +75,10 @@ test.describe("Page item unlock flows", () => {
       await bookButton.click();
       await waitForAnimations(page, 300);
 
+      await page.goto("/eryndor?code=true", { timeout: 60000 });
+      await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
+      await page.getByRole("button", { name: /linking book|select text from the book/i }).click();
+
       const codeInputs = page.locator('main form input[type="text"]:visible');
       await expect(codeInputs).toHaveCount(4, { timeout: 5000 });
       await codeInputs.nth(0).fill("6");

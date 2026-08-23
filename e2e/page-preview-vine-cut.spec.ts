@@ -28,7 +28,7 @@ async function seedSword(page: Page) {
           vineCut,
           hadVinesCutBeforeSwitch: false,
         },
-        version: 1,
+        version: 0,
       })
     );
 
@@ -36,7 +36,7 @@ async function seedSword(page: Page) {
       "inventory-storage",
       JSON.stringify({
         state: { items: ["sword", "sword-gem"] },
-        version: 1,
+        version: 0,
       })
     );
 
@@ -44,7 +44,7 @@ async function seedSword(page: Page) {
       "page-sockets-storage",
       JSON.stringify({
         state: { placedItems: { about: "scroll", work: "shovel", writing: "quill", contact: "signet" } },
-        version: 1,
+        version: 0,
       })
     );
   });
