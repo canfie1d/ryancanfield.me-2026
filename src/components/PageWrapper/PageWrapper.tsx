@@ -3,7 +3,6 @@ import classNames from "classnames";
 import { motion, useReducedMotion } from "motion/react";
 import { useAnimate } from "~/hooks/useAnimate";
 import styles from "./PageWrapper.module.scss";
-// import { useIdentityContext } from "react-netlify-identity";
 
 const PageWrapper = ({
   pageName,
@@ -20,7 +19,6 @@ const PageWrapper = ({
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const { slide } = useAnimate();
-  // const { user, isLoggedIn } = useIdentityContext();
 
   return (
     <motion.div
