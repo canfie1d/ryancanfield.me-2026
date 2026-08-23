@@ -77,6 +77,12 @@ test.describe("Page preview vine cut", () => {
           }),
         });
       });
+      await page.route("**/api/get-user-state*", async (route) => {
+        await route.fulfill({ status: 404 });
+      });
+      await page.route("**/api/save-user-state*", async (route) => {
+        await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+      });
 
       await seedSword(page);
       await page.goto("/about", { timeout: 60000 });
