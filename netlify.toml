@@ -1,6 +1,16 @@
 [build]
-  command = "pnpm run deploy-sanity && pnpm build"
+  command = "pnpm build"
   publish = "dist/client"
+
+# Baseline browser protections. A restrictive CSP is intentionally omitted until
+# all third-party resources and Netlify Identity flows can be tested in previews.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Permissions-Policy = "camera=(), geolocation=(), microphone=()"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
 
 # Cache static assets for 1 year (immutable filenames via content hash)
 [[headers]]
@@ -8,9 +18,15 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Cache static images (favicon, cursors, og-image)
+# Cache static PNG images
 [[headers]]
   for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Cache public SVG images
+[[headers]]
+  for = "/*.svg"
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 

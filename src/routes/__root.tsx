@@ -60,13 +60,16 @@ export const Route = createRootRoute({
         content:
           "Seattle-based software engineering leader at ASMBL, specializing in impactful solutions with a focus on equity, accessibility, and sustainability.",
       },
-      { property: "og:image", content: "https://ryancanfield.me/og-image.png" },
+      {
+        property: "og:image",
+        content: "https://ryancanfield.me/guild-logo-rmc.svg",
+      },
       { property: "og:url", content: "https://ryancanfield.me" },
       { name: "theme-color", content: "#d3d3d3" },
     ],
     links: [
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/guild-logo-rmc.svg" },
+      { rel: "apple-touch-icon", href: "/guild-logo-rmc.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -132,10 +135,21 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <body>
         <form
           name="contact"
-          data-netlify="{true}"
+          method="post"
+          data-netlify="true"
           netlify-honeypot="bot-field"
           hidden
         >
+          <input
+            type="hidden"
+            name="form-name"
+            value="contact"
+          />
+          <input
+            type="text"
+            name="bot-field"
+            aria-hidden="true"
+          />
           <input
             type="text"
             name="name"
