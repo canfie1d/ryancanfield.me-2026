@@ -41,9 +41,8 @@ and call the Sanity client directly.
 
 ## Schema
 
-Application-side schema types live in `src/sanity/schemas/`.
-The Sanity Studio schema types live in `sanity/schemaTypes/`.
-These are separate – do not mix them. Changes to Studio schema types require a `pnpm deploy-sanity` run.
+Sanity Studio schema types live in `sanity/schemaTypes/`. Both the embedded Studio and the
+standalone Studio use this registry. Changes to schema types require a `pnpm deploy-sanity` run.
 
 ## Rules
 
