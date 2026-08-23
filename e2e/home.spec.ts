@@ -20,7 +20,7 @@ test.describe("Home page", () => {
     test("has favicon", async ({ page }) => {
       await page.goto("/");
       const favicon = page.locator('link[rel="icon"]');
-      await expect(favicon).toHaveAttribute("href", /favicon\.png/);
+      await expect(favicon).toHaveAttribute("href", "/guild-logo-rmc.svg");
     });
   });
 });

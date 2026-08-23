@@ -75,8 +75,8 @@ test.describe("Page item unlock flows", () => {
       await bookButton.click();
       await waitForAnimations(page, 300);
 
-      const codeInputs = page.locator('form input[type="text"]');
-      await expect(codeInputs.first()).toBeVisible({ timeout: 5000 });
+      const codeInputs = page.locator('main form input[type="text"]:visible');
+      await expect(codeInputs).toHaveCount(4, { timeout: 5000 });
       await codeInputs.nth(0).fill("6");
       await codeInputs.nth(1).fill("3");
       await codeInputs.nth(2).fill("7");

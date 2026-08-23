@@ -15,15 +15,16 @@ test.describe("Color menu and color picker", () => {
       await expect(colorLabel.first()).toBeVisible({ timeout: 5000 });
     });
 
-    test("clicking color hex copies and shows toast", async ({ page }) => {
+    test("clicking color hex queues copy feedback", async ({ page }) => {
       await page.goto("/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const colorLabel = page.locator("button").filter({ hasText: /^#[0-9a-fA-F]{6}$/ }).first();
+      const notificationItems = page.locator("[data-notification-id]");
+      const notificationCount = await notificationItems.count();
+
       await colorLabel.click();
-      await expect(page.locator('[role="status"], [role="alert"], [class*="toast"]')).toBeVisible({
-        timeout: 3000,
-      });
+      await expect.poll(() => notificationItems.count()).toBe(notificationCount + 1);
     });
 
     test("eyedropper opens color picker", async ({ page }) => {
