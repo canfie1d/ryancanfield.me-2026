@@ -6,50 +6,6 @@ import {
   waitForAnimations,
 } from "./fixtures";
 
-/**
- * Seeds the sword so the current ScreenVineFrame cut flow can be tested.
- * Uses DevPanel (Cmd+Shift+D) to verify vineCut state.
- */
-async function seedSword(page: Page) {
-  await page.addInitScript(() => {
-    const vineCut: Record<string, boolean> = {
-      layout: false,
-      about: false,
-      work: false,
-      writing: false,
-      contact: false,
-      eryndor: false,
-      "404": false,
-    };
-    localStorage.setItem(
-      "game-storage",
-      JSON.stringify({
-        state: {
-          vineCut,
-          hadVinesCutBeforeSwitch: false,
-        },
-        version: 0,
-      })
-    );
-
-    localStorage.setItem(
-      "inventory-storage",
-      JSON.stringify({
-        state: { items: ["sword", "sword-gem"] },
-        version: 0,
-      })
-    );
-
-    localStorage.setItem(
-      "page-sockets-storage",
-      JSON.stringify({
-        state: { placedItems: { about: "scroll", work: "shovel", writing: "quill", contact: "signet" } },
-        version: 0,
-      })
-    );
-  });
-}
-
 function getVineCutFromStorage(page: Page) {
   return page.evaluate(() => {
     const raw = localStorage.getItem("game-storage");
@@ -84,7 +40,6 @@ test.describe("Page preview vine cut", () => {
         await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
       });
 
-      await seedSword(page);
       await page.goto("/about", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
@@ -93,6 +48,7 @@ test.describe("Page preview vine cut", () => {
       await page.keyboard.press("Meta+Shift+D");
       await waitForAnimations(page, 200);
       await page.getByRole("combobox", { name: "preset" }).selectOption("eryndor");
+      await page.getByRole("checkbox", { name: "sword", exact: true }).check();
       await page.getByRole("button", { name: "Close debug panel" }).click();
 
       const vineCutBefore = await getVineCutFromStorage(page);
