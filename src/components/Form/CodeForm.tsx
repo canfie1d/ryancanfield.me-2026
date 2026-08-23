@@ -3,6 +3,7 @@ import { MutableRefObject, useRef } from "react";
 import { useAchievementStore } from "~/stores/achievements";
 import { useInventoryStore } from "~/stores/inventory";
 import { INVENTORY_ITEMS } from "~/data/inventory";
+import { LORE_CODE_HINT } from "~/constants/lore";
 import { useUiStrings } from "~/hooks/useSanityContent";
 import Button from "~/components/Button";
 import styles from "./Form.module.scss";
@@ -37,7 +38,7 @@ const CodeForm = ({ setLoreButtonActive }: { setLoreButtonActive: (arg: boolean)
     };
     const code = formatCode(digit1, digit2, digit3, digit4);
 
-    if (code.toString() === import.meta.env.VITE_LORE_PASSWORD) {
+    if (code.toString() === LORE_CODE_HINT) {
       if (!hasAchievement("reward_determination")) {
         addAchievement("reward_determination");
       }

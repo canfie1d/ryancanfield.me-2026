@@ -138,11 +138,11 @@ function AppLayout() {
       );
     }
 
-    if (pageName === "404") {
-      return <Outlet />;
+    if (pageName === "") {
+      return <Home />;
     }
 
-    return <Home />;
+    return <Outlet />;
   };
 
   return <LayoutGroup>{renderLayout()}</LayoutGroup>;
