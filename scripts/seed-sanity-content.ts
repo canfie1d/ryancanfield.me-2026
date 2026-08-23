@@ -11,7 +11,10 @@
 import "dotenv/config";
 import { createClient } from "@sanity/client";
 import { ACHIEVEMENTS } from "../src/data/achievements";
-import { INVENTORY_ITEMS } from "../src/data/inventory";
+import {
+  INVENTORY_DISPLAY_ORDER,
+  INVENTORY_ITEMS,
+} from "../src/data/inventory";
 import { themeConfig, unlockableThemeConfig } from "../src/data/themeConfig";
 
 const projectId = process.env.VITE_SANITY_PROJECT_ID;
@@ -150,27 +153,11 @@ async function seedAchievements() {
 }
 
 async function seedInventoryItems() {
-  const items = [
-    { id: "note", ...INVENTORY_ITEMS.note, order: 0 },
-    { id: "key", ...INVENTORY_ITEMS.key, order: 1 },
-    { id: "code", ...INVENTORY_ITEMS.code, order: 2 },
-    {
-      id: "wayfarers-compass",
-      ...INVENTORY_ITEMS["wayfarers-compass"],
-      order: 3,
-    },
-    { id: "scroll", ...INVENTORY_ITEMS.scroll, order: 4 },
-    { id: "shovel", ...INVENTORY_ITEMS.shovel, order: 5 },
-    { id: "quill", ...INVENTORY_ITEMS.quill, order: 6 },
-    { id: "signet", ...INVENTORY_ITEMS.signet, order: 7 },
-    { id: "sword", ...INVENTORY_ITEMS.sword, order: 8 },
-    {
-      id: "sword-gem",
-      ...INVENTORY_ITEMS["sword-gem"],
-      addOnFor: "sword" as const,
-      order: 9,
-    },
-  ];
+  const items = INVENTORY_DISPLAY_ORDER.map((id, order) => ({
+    id,
+    ...INVENTORY_ITEMS[id],
+    order,
+  }));
   for (const item of items) {
     const doc = { _type: "inventoryItem", ...item };
     const existing = await client.fetch(
@@ -256,7 +243,6 @@ const UI_STRINGS = {
   inventoryEmptyMessage:
     "Explore the site and the console. Some items await discovery.",
   inventoryButtonBack: "Return",
-  inventoryButtonUse: "Inspect",
   themeModalTitle: "Themes",
   themeLockedTooltip: "There's something hidden here...",
   themeLockMessage:
