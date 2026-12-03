@@ -10,6 +10,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
+    // Node 25+ ships its own localStorage, which hides jsdom's and breaks persisted stores.
+    execArgv: ["--no-experimental-webstorage"],
     include: ["src/**/*.spec.{ts,tsx}"],
     restoreMocks: true,
   },
