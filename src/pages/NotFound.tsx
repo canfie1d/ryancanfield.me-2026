@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "@tanstack/react-router";
+import { PlayLink } from "~/play/routing";
 import { useAchievementStore } from "~/stores/achievements";
 import { useInventoryStore } from "~/stores/inventory";
 import { useUiStrings } from "~/hooks/useSanityContent";
@@ -41,7 +41,7 @@ const NotFound = () => {
         className="contentBody"
       >
         <Text>{ui?.notFoundMessage ?? ""}</Text>
-        <Link to="/">{ui?.notFoundLink ?? ""}</Link>
+        <PlayLink to="/">{ui?.notFoundLink ?? ""}</PlayLink>
       </div>
     </PageContent>
   );

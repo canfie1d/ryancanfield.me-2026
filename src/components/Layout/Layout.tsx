@@ -1,5 +1,5 @@
 import { ReactNode, useEffect } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import classNames from "classnames";
 import { useThemeStore } from "~/stores/theme";
 import { usePageScrollStore } from "~/stores/scroll";
@@ -18,7 +18,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const hasSwordGem = useInventoryStore((store) => store.hasItem("sword-gem"));
   const hasTarnishedKey2 = useInventoryStore((store) => store.hasItem("tarnished-key-2"));
   const codeSnippetCursorActive = useCursorStore((store) => store.codeSnippetCursorActive);
-  const { pathname, search } = useLocation();
+  const { pathname, search } = usePlayLocation();
   const hasCodeParam = new URLSearchParams(search).get("code") === "true";
 
   // Sync cursor classes to body so modals (portaled to body) inherit custom cursors.

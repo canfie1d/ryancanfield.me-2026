@@ -19,7 +19,7 @@ test.describe("Page item unlock flows", () => {
           body: JSON.stringify({ achievements: [] }),
         });
       });
-      await page.goto("/about", { timeout: 60000 });
+      await page.goto("/play/about", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
 
@@ -55,7 +55,7 @@ test.describe("Page item unlock flows", () => {
           body: JSON.stringify({ achievements: [] }),
         });
       });
-      await page.goto("/about", { timeout: 60000 });
+      await page.goto("/play/about", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await page.evaluate(() => {
         if (typeof window.lore === "function") {
@@ -65,7 +65,7 @@ test.describe("Page item unlock flows", () => {
       });
       await waitForAnimations(page, 300);
 
-      await page.goto("/eryndor", { timeout: 60000 });
+      await page.goto("/play/eryndor", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
       const bookButton = page.getByRole("button", {
@@ -75,7 +75,7 @@ test.describe("Page item unlock flows", () => {
       await bookButton.click();
       await waitForAnimations(page, 300);
 
-      await page.goto("/eryndor?code=true", { timeout: 60000 });
+      await page.goto("/play/eryndor?code=true", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await page.getByRole("button", { name: /linking book|select text from the book/i }).click();
 
@@ -125,7 +125,7 @@ test.describe("Page item unlock flows", () => {
           }),
         });
       });
-      await page.goto("/work", { timeout: 60000 });
+      await page.goto("/play/work", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
 
@@ -142,7 +142,7 @@ test.describe("Page item unlock flows", () => {
         { timeout: 10000 }
       );
 
-      await page.goto("/work/e2e-case-study", { timeout: 60000 });
+      await page.goto("/play/work/e2e-case-study", { timeout: 60000 });
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page, 500);
 
@@ -182,7 +182,7 @@ test.describe("Page item unlock flows", () => {
           }),
         });
       });
-      await page.goto("/writing", { timeout: 60000 });
+      await page.goto("/play/writing", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
 
@@ -233,7 +233,7 @@ test.describe("Page item unlock flows", () => {
           await route.continue();
         }
       });
-      await page.goto("/contact", { timeout: 60000 });
+      await page.goto("/play/contact", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
 

@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { PlayLink, usePlayLocation } from "~/play/routing";
 import Loader from "~/components/Loader";
 import Icon from "~/components/Icon";
 import Text from "~/components/Text";
@@ -19,7 +19,7 @@ const PagePreviewLink = ({
   metaData: { title: string; icon: string };
   textColor: string;
 }) => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const vineCut = useGameStore((store) => store.vineCut[pageName as VineArea]);
   const markVineCut = useGameStore((store) => store.markVineCut);
 
@@ -37,7 +37,7 @@ const PagePreviewLink = ({
   const to = (gameModeActive && gameRoute ? gameRoute : `/${pageName}`) as string;
 
   return (
-    <Link
+    <PlayLink
       className={styles.pagePreviewLink}
       to={to}
       viewTransition={gameModeActive && !!gameRoute}
@@ -53,7 +53,7 @@ const PagePreviewLink = ({
           </div>
         }
       </div>
-    </Link>
+    </PlayLink>
   );
 };
 

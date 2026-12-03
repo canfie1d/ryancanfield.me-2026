@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const CaseStudy = lazy(() => import("~/pages/portfolio/CaseStudy"));
 
-export const Route = createFileRoute("/_app/work/$id")({
+export const Route = createFileRoute("/play/work/$id")({
   component: CaseStudyRoute,
 });
 

@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import type { ReactNode } from "react";
 import classNames from "classnames";
 import { pageForGameRoute } from "~/constants/gameRoutes";
@@ -29,7 +29,7 @@ interface GameContentBodyProps {
 }
 
 const GameContentBody = ({ children }: GameContentBodyProps) => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const themeName = useThemeStore((store) => store.name);
   const hasSword = useInventoryStore((store) => store.hasItem("sword"));
   const area = pathnameToVineArea(pathname);

@@ -8,7 +8,7 @@ test.describe("Color menu and color picker", () => {
     });
 
     test("color menu is visible on about page", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const colorLabel = page.locator("button").filter({ hasText: /^#[0-9a-fA-F]{6}$/ });
@@ -16,7 +16,7 @@ test.describe("Color menu and color picker", () => {
     });
 
     test("clicking color hex queues copy feedback", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const colorLabel = page.locator("button").filter({ hasText: /^#[0-9a-fA-F]{6}$/ }).first();
@@ -28,7 +28,7 @@ test.describe("Color menu and color picker", () => {
     });
 
     test("eyedropper opens color picker", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const eyedropperButton = page.getByRole("button", { name: /choose.*color|eyedropper/i });
@@ -38,7 +38,7 @@ test.describe("Color menu and color picker", () => {
     });
 
     test("color picker can be closed by clicking outside", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const eyedropperButton = page.getByRole("button", { name: /choose.*color|eyedropper/i });
@@ -50,7 +50,7 @@ test.describe("Color menu and color picker", () => {
     });
 
     test("color menu lock toggle is interactive", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const lockButton = page.getByRole("button", { name: /lock.*color/i }).first();

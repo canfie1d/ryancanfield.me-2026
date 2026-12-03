@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { useAchievementStore } from "~/stores/achievements";
 import { useThemeStore } from "~/stores/theme";
 import { usePageSocketStore } from "~/stores/page-sockets";
@@ -17,7 +17,7 @@ import { elvishTheme, themeConfig } from "~/data/themeConfig";
 import styles from "./PageHeader.module.scss";
 
 const PageHeader = () => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const orientation = useOrientation();
   const { data: ui } = useUiStrings();
   const isPortrait = orientation === "portrait";

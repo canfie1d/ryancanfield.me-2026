@@ -5,7 +5,7 @@ import {
   seedUserWithInventoryAccess,
   waitForAnimations,
 } from "./fixtures";
-import { ACHIEVEMENTS } from "../src/data/achievements";
+import { ACHIEVEMENTS } from "../../src/data/achievements";
 
 /** Assert that the given achievement ID exists in localStorage achievement-storage */
 async function expectAchievementCollected(
@@ -51,45 +51,45 @@ test.describe("Achievement collection", () => {
     });
 
     test("first_timer - visiting any page", async ({ page }) => {
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await page.goto("/play");
+      await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "first_timer");
     });
 
     test("about_face - visiting about page", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "about_face");
     });
 
     test("all_work_no_play - visiting work page", async ({ page }) => {
-      await page.goto("/work");
+      await page.goto("/play/work");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "all_work_no_play");
     });
 
     test("writers_block - visiting writing page", async ({ page }) => {
-      await page.goto("/writing");
+      await page.goto("/play/writing");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "writers_block");
     });
 
     test("reach_out - visiting contact page", async ({ page }) => {
-      await page.goto("/contact");
+      await page.goto("/play/contact");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "reach_out");
     });
 
     test("so_studious - visiting case study page", async ({ page }) => {
-      await page.goto("/work");
+      await page.goto("/play/work");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
-      const caseStudyLinks = page.locator('a[href^="/work/"]');
+      const caseStudyLinks = page.locator('a[href^="/play/work/"]');
       const count = await caseStudyLinks.count();
       if (count === 0) {
         test.skip(true, "No case study links on work page (seed Sanity with case studies)");
@@ -102,23 +102,23 @@ test.describe("Achievement collection", () => {
     });
 
     test("lost_and_found - visiting 404 page", async ({ page }) => {
-      await page.goto("/nonexistent-page-404");
+      await page.goto("/play/nonexistent-page-404");
       await expect(page).toHaveURL(/nonexistent-page-404/);
       await waitForAnimations(page, 500);
       await expectAchievementCollected(page, "lost_and_found");
     });
 
     test("number_cruncher - visiting /6374", async ({ page }) => {
-      await page.goto("/6374");
-      await expect(page).toHaveURL("/6374");
+      await page.goto("/play/6374");
+      await expect(page).toHaveURL("/play/6374");
       await expect(page.locator("text=traced the numbers")).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "number_cruncher");
     });
 
     test("power_user - using shortcut to navigate", async ({ page }) => {
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await page.goto("/play");
+      await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       await page.keyboard.press("1");
       await expect(page).toHaveURL(/\/about/);
@@ -126,8 +126,8 @@ test.describe("Achievement collection", () => {
     });
 
     test("konami_code - entering Konami code", async ({ page }) => {
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await page.goto("/play");
+      await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       await page.keyboard.press("ArrowUp");
       await page.keyboard.press("ArrowUp");
@@ -147,7 +147,7 @@ test.describe("Achievement collection", () => {
       await page.addInitScript(() => {
         localStorage.setItem("page-sockets-storage", JSON.stringify({ state: { placedItems: {} }, version: 1 }));
       });
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const colorLabel = page.locator("button").filter({ hasText: /^#[0-9a-fA-F]{6}$/ }).first();
@@ -156,7 +156,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("custom - opening color picker and choosing a color", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       const eyedropperButton =
         page.getByTestId("color-picker-trigger").or(
           page.getByRole("button", { name: /choose.*color|eyedropper/i })
@@ -175,7 +175,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("fresh_coat - choosing a theme", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       // Theme button label comes from Sanity (e.g. "Themes")
@@ -188,8 +188,8 @@ test.describe("Achievement collection", () => {
 
     test("gatherer - opening inventory", async ({ page }) => {
       await seedUserWithInventoryAccess(page);
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await page.goto("/play");
+      await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       // Inventory button label comes from Sanity (e.g. "Satchel")
       const inventoryButton = page.getByRole("button", { name: /satchel|inventory/i });
@@ -200,8 +200,8 @@ test.describe("Achievement collection", () => {
 
     test("picky_picky - inspecting an inventory item", async ({ page }) => {
       await seedUserWithInventoryAccess(page);
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await page.goto("/play");
+      await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       await page.getByRole("button", { name: /satchel|inventory/i }).click();
       await page
@@ -213,7 +213,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("octocat_abides - clicking GitHub link", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       // Use href selector: Sanity label may be "The Source" or other, not "GitHub"
@@ -223,7 +223,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("link_up - clicking LinkedIn link", async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       // Use href selector: Sanity label may be "LinkedIn Profile", not "LinkedIn"
@@ -233,7 +233,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("git_good - opening GitHub contributions modal", async ({ page }) => {
-      await page.goto("/work");
+      await page.goto("/play/work");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const githubButton = page.getByRole("button", { name: /github|contributions/i }).first();
@@ -243,7 +243,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("feeding_back - clicking poll option in GitHub modal", async ({ page }) => {
-      await page.goto("/work");
+      await page.goto("/play/work");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const githubButton = page.getByRole("button", { name: /github|contributions/i }).first();
@@ -255,7 +255,7 @@ test.describe("Achievement collection", () => {
     });
 
     test("finders_keepers - hovering hidden button after choosing N", async ({ page }) => {
-      await page.goto("/work");
+      await page.goto("/play/work");
       await expect(page.locator(".contentBody")).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       const githubButton = page.getByRole("button", { name: /github|contributions/i }).first();
@@ -308,7 +308,7 @@ test.describe("Achievement collection", () => {
         });
       });
 
-      await page.goto("/");
+      await page.goto("/play");
       const lockButtons = page.getByRole("button", { name: /lock.*color/i });
       await expect(lockButtons.first()).toBeVisible({ timeout: 10000 });
       await expect(lockButtons).toHaveCount(4);
@@ -324,8 +324,8 @@ test.describe("Achievement collection", () => {
 
     test("chalice - toggling delete progress in inventory", async ({ page }) => {
       await seedUserWithInventoryAccess(page);
-      await page.goto("/");
-      await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+      await page.goto("/play");
+      await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
       await waitForAnimations(page);
       const inventoryButton = page.getByRole("button", { name: /satchel|inventory/i });
       await expect(inventoryButton).toBeVisible({ timeout: 10000 });
@@ -335,8 +335,8 @@ test.describe("Achievement collection", () => {
     });
 
     test("no_code_needed - visiting eryndor without code param", async ({ page }) => {
-      await page.goto("/eryndor");
-      await expect(page).toHaveURL("/eryndor");
+      await page.goto("/play/eryndor");
+      await expect(page).toHaveURL("/play/eryndor");
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
       await expectAchievementCollected(page, "no_code_needed");

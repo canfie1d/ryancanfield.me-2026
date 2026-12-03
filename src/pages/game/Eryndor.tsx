@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { usePlayLocation, usePlayNavigate } from "~/play/routing";
 import { useAchievementStore } from "~/stores/achievements";
 import { useInventoryStore } from "~/stores/inventory";
 import { usePageSocketStore } from "~/stores/page-sockets";
 import { useCursorStore } from "~/stores/cursor";
-import { useLocation } from "@tanstack/react-router";
 import { useUserStore } from "~/stores/user";
 import { loreTheme } from "~/data/themeConfig";
 import { useEryndorContent } from "~/hooks/useSanityContent";
@@ -92,9 +91,9 @@ const PageSocketNode = ({ page }: { page: SocketPage }) => {
 };
 
 const Eryndor = () => {
-  const navigate = useNavigate();
+  const navigate = usePlayNavigate();
   const journeyAbandoned = useUserStore((s) => s.journeyAbandoned);
-  const { search } = useLocation();
+  const { search } = usePlayLocation();
 
   useEffect(() => {
     if (journeyAbandoned) navigate({ to: "/" });

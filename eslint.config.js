@@ -38,4 +38,33 @@ export default tseslint.config(
       "react/no-unknown-property": ["error", { ignore: ["netlify-honeypot"] }],
     },
   },
+  {
+    // Portfolio pages must never load game code. Only /play may.
+    files: ["src/site/**/*.{ts,tsx}", "src/routes/__root.tsx", "src/routes/_site*.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: [
+                "~/stores/*",
+                "~/providers/*",
+                "~/contexts/*",
+                "~/content/*",
+                "~/pages/*",
+                "~/play/*",
+                "!~/play/paths",
+                "~/hooks/*",
+                "~/components/*",
+                "!~/components/AxeDevTool",
+                "~/styles/globals.scss*",
+              ],
+              message: "Game code belongs in /play. Build portfolio pages from src/site.",
+            },
+          ],
+        },
+      ],
+    },
+  },
 );

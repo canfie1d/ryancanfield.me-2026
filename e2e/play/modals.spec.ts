@@ -16,7 +16,7 @@ test.describe("Theme modal", () => {
     }, 90000);
 
     test.beforeEach(async ({ page }) => {
-      await page.goto("/about");
+      await page.goto("/play/about");
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page);
     });
@@ -67,8 +67,8 @@ test.describe("Theme modal", () => {
 test.describe("Inventory modal", () => {
   test.beforeEach(async ({ page }) => {
     await seedUserWithInventoryAccess(page);
-    await page.goto("/");
-    await expect(page.locator('a[href="/about"]')).toBeVisible({ timeout: 10000 });
+    await page.goto("/play");
+    await expect(page.locator('a[href="/play/about"]')).toBeVisible({ timeout: 10000 });
     await waitForAnimations(page);
   });
 

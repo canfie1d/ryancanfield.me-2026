@@ -3,6 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const Work = lazy(() => import("~/pages/portfolio/Work"));
 
-export const Route = createFileRoute("/_app/work")({
+export const Route = createFileRoute("/play/work")({
   component: Work,
 });

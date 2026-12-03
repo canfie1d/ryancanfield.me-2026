@@ -40,7 +40,7 @@ test.describe("Screen vine cut", () => {
         await route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
       });
 
-      await page.goto("/about", { timeout: 60000 });
+      await page.goto("/play/about", { timeout: 60000 });
       await expect(page.locator(contentVisibleSelector)).toBeVisible({ timeout: 15000 });
       await waitForAnimations(page, 500);
 
@@ -54,7 +54,7 @@ test.describe("Screen vine cut", () => {
       const vineCutBefore = await getVineCutFromStorage(page);
       expect(vineCutBefore?.layout).toBe(false);
 
-      const workPreviewLink = page.locator('aside[data-page="work"] a[href="/work"]');
+      const workPreviewLink = page.locator('aside[data-page="work"] a[href="/play/work"]');
       await expect(workPreviewLink).toBeVisible({ timeout: 5000 });
       await page.locator('[class*="cutZone"]').first().dispatchEvent("mouseover");
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
-import { useLocation, useNavigate } from "@tanstack/react-router";
+import { usePlayLocation, usePlayNavigate } from "~/play/routing";
 import Modal from "~/components/Modal";
 import Button from "~/components/Button";
 import Icon from "~/components/Icon";
@@ -56,8 +56,8 @@ const InventoryModal = ({
   open: boolean;
   handleCloseClick: () => void;
 }) => {
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const { pathname } = usePlayLocation();
+  const navigate = usePlayNavigate();
   const { items, getItem } = useInventoryStore();
   const codeObtainedWithoutCodeParam = useInventoryStore((s) => s.codeObtainedWithoutCodeParam);
   const placedItems = usePageSocketStore((s) => s.placedItems);

@@ -1,0 +1,140 @@
+// Portfolio tokens. Phase 3 adds type, spacing, and motion. The playground keeps its own.
+@mixin light {
+  color-scheme: light;
+  --bg: #faf7f2;
+  --text: #1a1815;
+  --muted: #5c564d;
+  --accent: #a63d17;
+  --line: #e0d9cd;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #141210;
+  --text: #f3eee6;
+  --muted: #b3aa9d;
+  --accent: #ff9a6b;
+  --line: #35302a;
+}
+
+:root {
+  @include light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.site-header,
+.site-footer,
+.hero {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 1.5rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-name {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.theme-switch {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.hero {
+  padding-block: clamp(4rem, 14vh, 9rem);
+
+  p {
+    max-width: 40rem;
+  }
+}
+
+.hero-lead {
+  font-family: Georgia, serif;
+  font-size: clamp(1.375rem, 3vw, 2rem);
+  line-height: 1.3;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}

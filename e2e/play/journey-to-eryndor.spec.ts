@@ -8,8 +8,8 @@ test.describe("Journey to Eryndor", () => {
     });
 
     test("eryndor page loads", async ({ page }) => {
-      await page.goto("/eryndor");
-      await expect(page).toHaveURL("/eryndor");
+      await page.goto("/play/eryndor");
+      await expect(page).toHaveURL("/play/eryndor");
       await expect(page).toHaveTitle(/Ryan Canfield/);
     });
   });

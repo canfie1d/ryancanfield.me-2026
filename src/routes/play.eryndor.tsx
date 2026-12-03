@@ -3,6 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 
 const Eryndor = lazy(() => import("~/pages/game/Eryndor"));
 
-export const Route = createFileRoute("/(game)/_app/eryndor")({
+export const Route = createFileRoute("/play/eryndor")({
   component: Eryndor,
 });

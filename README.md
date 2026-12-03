@@ -1,6 +1,6 @@
 # ryancanfield.me
 
-Personal site for Ryan Canfield – Seattle-based software engineering leader.
+Portfolio of Ryan Canfield, an applied AI engineer in Seattle.
 
 ## Tech stack
 

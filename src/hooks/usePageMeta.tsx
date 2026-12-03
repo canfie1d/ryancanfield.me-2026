@@ -1,10 +1,10 @@
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { PageNames } from "~/data/themeConfig";
 import { usePageContent } from "~/hooks/useSanityContent";
 import { GAME_ROUTE_FOR_PAGE, type GamePageName } from "~/constants/gameRoutes";
 
 export const usePageMeta = (pageName: PageNames) => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const gameRoute = GAME_ROUTE_FOR_PAGE[pageName as GamePageName];
   const gameModeActive = gameRoute ? pathname === gameRoute : false;
 

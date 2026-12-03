@@ -12,6 +12,12 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
 
+# Browsers must always check for the newest copy, so the old site's worker is replaced.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # Cache static assets for 1 year (immutable filenames via content hash)
 [[headers]]
   for = "/assets/*"
@@ -34,12 +40,6 @@
 [[redirects]]
   from = "/robots.txt"
   to = "/robots.txt"
-  status = 200
-
-# SPA client-side routing: serve shell for all non-asset routes so direct navigation/bookmarks work
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
   status = 200
 
 [dev]

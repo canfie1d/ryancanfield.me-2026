@@ -9,7 +9,7 @@ export const contentVisibleSelector = '.contentBody, [class*="parchment"]';
  * Keep this as the first test in serial groups that depend on CMS content.
  */
 export async function assertSanityContentLoaded(page: Page) {
-  await page.goto("/about", { timeout: 60000 });
+  await page.goto("/play/about", { timeout: 60000 });
   await expect(
     page.locator(contentVisibleSelector),
     "Sanity content should be visible (check the configured dataset and CORS origins)",

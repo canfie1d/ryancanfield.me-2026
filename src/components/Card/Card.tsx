@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
+import { PlayLink } from "~/play/routing";
 import classNames from "classnames";
 import Button from "~/components/Button";
 import styles from "./Card.module.scss";
@@ -69,14 +69,14 @@ const Card = ({
           >
             {body}
           </a>
-        : <Link
+        : <PlayLink
             to={href as string}
             className={styles.cardContent}
             target="_self"
             onClick={onClick}
           >
             {body}
-          </Link>
+          </PlayLink>
 
       : onClick ?
         <Button
