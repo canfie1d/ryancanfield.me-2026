@@ -1,13 +1,8 @@
-import type { StructureResolver } from 'sanity/structure'
+import type {StructureResolver} from 'sanity/structure'
 
 const newPortfolioTypes = ['clientCaseStudy', 'personalProject', 'role', 'essay'] as const
 
-const portfolioTypes = [
-  'project',
-  'article',
-  'openSourceProject',
-  'caseStudy',
-] as const
+const portfolioTypes = ['project', 'article', 'openSourceProject', 'caseStudy'] as const
 
 const siteContentTypes = [
   'pageContent',

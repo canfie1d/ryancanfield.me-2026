@@ -3,10 +3,7 @@ import { Link } from "@tanstack/react-router";
 export function SiteHeader() {
   return (
     <header className="site-header wrap">
-      <Link
-        to="/"
-        className="site-name"
-      >
+      <Link to="/" className="site-name">
         Ryan Canfield
       </Link>
       <nav aria-label="Main">

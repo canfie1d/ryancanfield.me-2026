@@ -5,7 +5,11 @@ export function AboutPage({ profile }: { profile: Profile | null }) {
   return (
     <div className="wrap section reading">
       <h1>About</h1>
-      {profile?.about?.length ? <Prose value={profile.about} /> : <p className="muted">This page is on its way.</p>}
+      {profile?.about?.length ? (
+        <Prose value={profile.about} />
+      ) : (
+        <p className="muted">This page is on its way.</p>
+      )}
       {profile?.principles && profile.principles.length > 0 && (
         <section className="part">
           <h2>How I work</h2>

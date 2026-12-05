@@ -9,7 +9,10 @@ export const Route = createFileRoute("/_site")({
   head: () => ({
     links: [
       { rel: "stylesheet", href: siteStylesHref },
-      ...["/fonts/inter-latin-wght.woff2", "/fonts/newsreader-latin-opsz.woff2"].map((href) => ({
+      ...[
+        "/fonts/inter-latin-wght.woff2",
+        "/fonts/newsreader-latin-opsz.woff2",
+      ].map((href) => ({
         rel: "preload",
         href,
         as: "font",
@@ -26,17 +29,11 @@ export const Route = createFileRoute("/_site")({
 function SiteLayout() {
   return (
     <>
-      <a
-        className="skip-link"
-        href="#main"
-      >
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
       <SiteHeader />
-      <main
-        id="main"
-        tabIndex={-1}
-      >
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <SiteFooter />

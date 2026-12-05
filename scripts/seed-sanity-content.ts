@@ -110,8 +110,7 @@ While most of my work is either behind a login or under NDA, I do have a few cas
   {
     _type: "pageContent",
     pageSlug: "the-signet",
-    introText:
-      "Leave a note. It'll be saved with your signet.",
+    introText: "Leave a note. It'll be saved with your signet.",
   },
 ];
 
@@ -119,7 +118,7 @@ async function seedPageContent() {
   for (const doc of PAGE_CONTENT) {
     const existing = await client.fetch(
       `*[_type == "pageContent" && pageSlug == $slug][0]._id`,
-      { slug: doc.pageSlug }
+      { slug: doc.pageSlug },
     );
     if (existing) {
       await client.createOrReplace({ ...doc, _id: existing });
@@ -142,7 +141,7 @@ async function seedAchievements() {
     };
     const existing = await client.fetch(
       `*[_type == "achievement" && id == $id][0]._id`,
-      { id: a.id }
+      { id: a.id },
     );
     if (existing) {
       await client.createOrReplace({ ...doc, _id: existing });
@@ -162,7 +161,7 @@ async function seedInventoryItems() {
     const doc = { _type: "inventoryItem", ...item };
     const existing = await client.fetch(
       `*[_type == "inventoryItem" && id == $id][0]._id`,
-      { id: item.id }
+      { id: item.id },
     );
     if (existing) {
       await client.createOrReplace({ ...doc, _id: existing });
@@ -196,7 +195,7 @@ async function seedThemes() {
   for (const theme of themes) {
     const existing = await client.fetch(
       `*[_type == "theme" && id == $id][0]._id`,
-      { id: theme.id }
+      { id: theme.id },
     );
     if (existing) {
       await client.createOrReplace({ ...theme, _id: existing });
@@ -245,8 +244,7 @@ const UI_STRINGS = {
   inventoryButtonBack: "Return",
   themeModalTitle: "Themes",
   themeLockedTooltip: "There's something hidden here...",
-  themeLockMessage:
-    "To change your theme unlock one color at minimum.",
+  themeLockMessage: "To change your theme unlock one color at minimum.",
   linkGithub: "The Source",
   linkLinkedIn: "LinkedIn Profile",
   linkThemes: "Themes",
@@ -401,7 +399,8 @@ const ARTICLE_LINKS = [
   {
     title: "Shopify React Scripts",
     description: "Bespoke Shopify/React Projects in Minutes",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/shopify-react.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/shopify-react.png",
     url: "https://medium.com/helpful-human/shopify-react-scripts-6e717791d7b4",
     length: "2 min read",
     order: 0,
@@ -409,7 +408,8 @@ const ARTICLE_LINKS = [
   {
     title: "Improving Teamwork through Knowledge Sharing",
     description: "Internal meetings for team unity",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/tobythealien.jpg",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/tobythealien.jpg",
     url: "https://medium.com/helpful-human/improving-teamwork-through-knowledge-sharing-e3c6d53e6409",
     length: "3 min read",
     order: 1,
@@ -417,7 +417,8 @@ const ARTICLE_LINKS = [
   {
     title: "SVG icon sets in React with Rollup",
     description: 'Follow up to "Embedded SVG icon sets and Reactjs"',
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/svg-rollup.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/svg-rollup.png",
     url: "https://medium.com/helpful-human/svg-icon-sets-in-react-with-rollup-cd10be8206a5",
     length: "2 min read",
     order: 2,
@@ -426,7 +427,8 @@ const ARTICLE_LINKS = [
     title: "Improving User Consideration in Development",
     description:
       "While web designers consider end users throughout the design process, developers can get caught up in implementation details and lose focus on why they are writing code in the first place – users.",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/user-consideration.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/user-consideration.png",
     url: "https://medium.com/helpful-human/improving-user-consideration-in-development-604a4ddeb6dd",
     length: "4 min read",
     order: 3,
@@ -435,7 +437,8 @@ const ARTICLE_LINKS = [
     title: "Creating a Custom, Maintainable React-Scripts Package",
     description:
       "When Facebook released Create React App, I was excited to be able to harness their knowledge of the build process in my applications.",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/react-scripts.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/react-scripts.png",
     url: "https://medium.com/helpful-human/creating-a-custom-maintainable-react-scripts-package-db6d16501a94",
     length: "4 min read",
     order: 4,
@@ -444,7 +447,8 @@ const ARTICLE_LINKS = [
     title: "Process & Method",
     description:
       "An adaptation from the speech I gave at Phoenix Design Week's Pecha Kucha talks.",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/icons.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/icons.png",
     url: "https://medium.com/@Canfie1d/process-method-bddef9f5e47f",
     length: "6 min read",
     order: 5,
@@ -452,7 +456,8 @@ const ARTICLE_LINKS = [
   {
     title: "Embedded SVG icon sets and Reactjs",
     description: "How I implemented icons at Synapse Studios",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/sketch.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/sketch.png",
     url: "https://medium.com/@Canfie1d/reactjs-and-embedded-svg-icons-1e6eed0dc16a",
     length: "4 min read",
     order: 6,
@@ -461,7 +466,8 @@ const ARTICLE_LINKS = [
     title: "SMACSS/BEM edge case naming convention",
     description:
       "What do you do in cases where BEM methodology fails? What does the fallback naming convention look like?",
-    imageUrl: "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/code.png",
+    imageUrl:
+      "https://s3-us-west-2.amazonaws.com/ryancanfield.me-images/Link+Images/code.png",
     url: "https://medium.com/@Canfie1d/smacss-bem-edge-case-naming-convention-73be902b1d30",
     length: "3 min read",
     order: 7,
@@ -482,7 +488,7 @@ async function seedCaseStudies() {
   const doc = E2E_CASE_STUDY;
   const existing = await client.fetch(
     `*[_type == "caseStudy" && id == $id][0]._id`,
-    { id: doc.id }
+    { id: doc.id },
   );
   if (existing) {
     await client.createOrReplace({ ...doc, _id: existing });
@@ -494,10 +500,12 @@ async function seedCaseStudies() {
 async function seedArticleLinks() {
   for (const article of ARTICLE_LINKS) {
     const doc = { _type: "article", ...article };
-    const existing = await client.fetch<{ _id: string; image?: unknown } | null>(
-      `*[_type == "article" && title == $title][0] { _id, image }`,
-      { title: article.title }
-    );
+    const existing = await client.fetch<{
+      _id: string;
+      image?: unknown;
+    } | null>(`*[_type == "article" && title == $title][0] { _id, image }`, {
+      title: article.title,
+    });
     if (existing) {
       // Preserve existing Sanity image when replacing - don't overwrite migrated images
       const docToReplace = existing.image
@@ -510,8 +518,7 @@ async function seedArticleLinks() {
   }
 }
 
-const LORE_PR_URL =
-  "https://github.com/canfie1d/ryancanfield.me-2026/pull/1";
+const LORE_PR_URL = "https://github.com/canfie1d/ryancanfield.me-2026/pull/1";
 const LORE_YES_CORRECT = `Oh good, I was afraid you'd say no. ${LORE_PR_URL}`;
 
 const LORE_META_TEXT =
@@ -520,13 +527,11 @@ const LORE_META_CODE_HINT = "type `cmd + option + j` if you want to know more";
 
 async function seedAboutLoreFix() {
   const about = await client.fetch<{
-    _id: string
-    loreYes?: string
-    metaText?: string | null
-    metaCodeHint?: string | null
-  }>(
-    `*[_type == "about"][0]{ _id, loreYes, metaText, metaCodeHint }`
-  );
+    _id: string;
+    loreYes?: string;
+    metaText?: string | null;
+    metaCodeHint?: string | null;
+  }>(`*[_type == "about"][0]{ _id, loreYes, metaText, metaCodeHint }`);
   if (!about?._id) return;
 
   const loreYesCurrent = about.loreYes ?? "";
@@ -544,7 +549,8 @@ async function seedAboutLoreFix() {
 
   if (Object.keys(patches).length > 0) {
     await client.patch(about._id).set(patches).commit();
-    if (needsLoreYesFix) console.log("Fixed about.loreYes (broken nhttps link)");
+    if (needsLoreYesFix)
+      console.log("Fixed about.loreYes (broken nhttps link)");
     if (needsMetaText || needsMetaCodeHint)
       console.log("Updated about lore section content");
   }
@@ -562,9 +568,7 @@ async function seedSiteSettings() {
     ogUrl: "https://ryancanfield.me",
     identityUrl: "https://ryancanfield.netlify.app",
   };
-  const existing = await client.fetch(
-    `*[_type == "siteSettings"][0]._id`
-  );
+  const existing = await client.fetch(`*[_type == "siteSettings"][0]._id`);
   if (existing) {
     await client.createOrReplace({ ...doc, _id: existing });
   } else {

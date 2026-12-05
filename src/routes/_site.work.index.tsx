@@ -5,7 +5,10 @@ import { WorkPage } from "~/site/pages/WorkPage";
 
 export const Route = createFileRoute("/_site/work/")({
   loader: async () => {
-    const [caseStudies, projects] = await Promise.all([cms.caseStudies(), cms.projects()]);
+    const [caseStudies, projects] = await Promise.all([
+      cms.caseStudies(),
+      cms.projects(),
+    ]);
     return { caseStudies, projects };
   },
   head: () => pageHead({ title: "Work", path: "/work" }),

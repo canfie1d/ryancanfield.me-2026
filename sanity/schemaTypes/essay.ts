@@ -1,5 +1,5 @@
-import { defineField, defineType } from 'sanity'
-import { slugField } from './portfolioShared'
+import {defineField, defineType} from 'sanity'
+import {slugField} from './portfolioShared'
 
 /** A long-form piece for the Writing page. */
 export const essay = defineType({
@@ -7,10 +7,15 @@ export const essay = defineType({
   title: 'Essay',
   type: 'document',
   fields: [
-    defineField({ name: 'title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
     slugField,
-    defineField({ name: 'dek', type: 'text', rows: 2, description: 'One-line summary under the title' }),
-    defineField({ name: 'publishedAt', type: 'date' }),
+    defineField({
+      name: 'dek',
+      type: 'text',
+      rows: 2,
+      description: 'One-line summary under the title',
+    }),
+    defineField({name: 'publishedAt', type: 'date'}),
     defineField({
       name: 'body',
       type: 'array',
@@ -18,10 +23,10 @@ export const essay = defineType({
         {
           type: 'block',
           styles: [
-            { title: 'Normal', value: 'normal' },
-            { title: 'H2', value: 'h2' },
-            { title: 'H3', value: 'h3' },
-            { title: 'Quote', value: 'blockquote' },
+            {title: 'Normal', value: 'normal'},
+            {title: 'H2', value: 'h2'},
+            {title: 'H3', value: 'h3'},
+            {title: 'Quote', value: 'blockquote'},
           ],
         },
         {
@@ -29,11 +34,15 @@ export const essay = defineType({
           title: 'Code',
           type: 'object',
           fields: [
-            defineField({ name: 'language', type: 'string' }),
-            defineField({ name: 'code', type: 'text', rows: 10 }),
+            defineField({name: 'language', type: 'string'}),
+            defineField({name: 'code', type: 'text', rows: 10}),
           ],
         },
-        { type: 'image', options: { hotspot: true }, fields: [defineField({ name: 'alt', type: 'string' })] },
+        {
+          type: 'image',
+          options: {hotspot: true},
+          fields: [defineField({name: 'alt', type: 'string'})],
+        },
       ],
     }),
   ],

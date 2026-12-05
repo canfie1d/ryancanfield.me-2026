@@ -52,7 +52,14 @@ export function toBlocks(value: string | string[]): Block[] {
       _key: key(),
       style: "normal",
       markDefs: [],
-      children: [{ _type: "span", _key: key(), text: bullet ? line.slice(2) : line, marks: [] }],
+      children: [
+        {
+          _type: "span",
+          _key: key(),
+          text: bullet ? line.slice(2) : line,
+          marks: [],
+        },
+      ],
       ...(bullet ? { listItem: "bullet" as const, level: 1 } : {}),
     };
   });
@@ -62,16 +69,25 @@ type Doc = Record<string, unknown> & { _id: string; _type: string };
 
 /** Prose fields become blocks; arrays of objects get keys. Essays keep a body already in blocks. */
 export function prepare(doc: Doc): Doc {
-  const out: Doc = { ...doc, _id: `drafts.${doc._id.replace(/^drafts\./, "")}` };
+  const out: Doc = {
+    ...doc,
+    _id: `drafts.${doc._id.replace(/^drafts\./, "")}`,
+  };
   for (const [field, value] of Object.entries(doc)) {
-    const isText = typeof value === "string" || (Array.isArray(value) && value.every((v) => typeof v === "string"));
+    const isText =
+      typeof value === "string" ||
+      (Array.isArray(value) && value.every((v) => typeof v === "string"));
     if (PROSE_FIELDS.has(field) && isText && doc._type !== "essay") {
       out[field] = toBlocks(value as string | string[]);
-    } else if (Array.isArray(value) && value.every((v) => v && typeof v === "object")) {
+    } else if (
+      Array.isArray(value) &&
+      value.every((v) => v && typeof v === "object")
+    ) {
       out[field] = value.map((v) => ({ _key: key(), ...(v as object) }));
     }
   }
-  if (typeof doc.slug === "string") out.slug = { _type: "slug", current: doc.slug };
+  if (typeof doc.slug === "string")
+    out.slug = { _type: "slug", current: doc.slug };
   return out;
 }
 
@@ -80,7 +96,9 @@ async function main() {
   const datasetFlag = process.argv.indexOf("--dataset");
   const dataset = datasetFlag > -1 ? process.argv[datasetFlag + 1] : undefined;
   if (!file || !dataset) {
-    console.error("Usage: seed-portfolio-drafts.ts <content.json> --dataset <name>");
+    console.error(
+      "Usage: seed-portfolio-drafts.ts <content.json> --dataset <name>",
+    );
     process.exit(1);
   }
   const token = process.env.SANITY_API_TOKEN;
@@ -99,7 +117,9 @@ async function main() {
   const tx = client.transaction();
   for (const doc of docs) tx.createOrReplace(doc);
   await tx.commit();
-  console.log(`Wrote ${docs.length} drafts to ${dataset}. Nothing was published.`);
+  console.log(
+    `Wrote ${docs.length} drafts to ${dataset}. Nothing was published.`,
+  );
 }
 
 if (process.argv[1]?.endsWith("seed-portfolio-drafts.ts")) {

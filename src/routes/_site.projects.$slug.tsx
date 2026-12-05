@@ -11,7 +11,11 @@ export const Route = createFileRoute("/_site/projects/$slug")({
     return project;
   },
   head: ({ loaderData, params }) =>
-    pageHead({ title: loaderData?.title, description: loaderData?.cardSummary, path: `/projects/${params.slug}` }),
+    pageHead({
+      title: loaderData?.title,
+      description: loaderData?.cardSummary,
+      path: `/projects/${params.slug}`,
+    }),
   notFoundComponent: () => (
     <SiteMessage
       title="Page not found"

@@ -10,7 +10,11 @@ export const SITE = {
 type PageMeta = { title?: string; description?: string; path: string };
 
 /** Title, description, canonical link, and link preview tags for one page. */
-export function pageHead({ title, description = SITE.description, path }: PageMeta) {
+export function pageHead({
+  title,
+  description = SITE.description,
+  path,
+}: PageMeta) {
   const fullTitle = title ? `${title} | ${SITE.name}` : SITE.title;
   const url = `${SITE.url}${path === "/" ? "" : path}`;
   return {

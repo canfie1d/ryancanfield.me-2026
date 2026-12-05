@@ -1,18 +1,33 @@
 import { Link } from "@tanstack/react-router";
 import type { CaseStudyCard, ProjectCard } from "~/site/cms/client";
 
-export function WorkPage({ caseStudies, projects }: { caseStudies: CaseStudyCard[]; projects: ProjectCard[] }) {
+export function WorkPage({
+  caseStudies,
+  projects,
+}: {
+  caseStudies: CaseStudyCard[];
+  projects: ProjectCard[];
+}) {
   return (
     <div className="wrap section">
       <h1>Work</h1>
       <h2 className="kicker">Client work</h2>
-      {caseStudies.length === 0 && <p className="muted">Case studies are on their way.</p>}
+      {caseStudies.length === 0 && (
+        <p className="muted">Case studies are on their way.</p>
+      )}
       <div className="cards">
         {caseStudies.map((study) => (
-          <article className={study.featured ? "card big" : "card"} key={study.slug}>
+          <article
+            className={study.featured ? "card big" : "card"}
+            key={study.slug}
+          >
             {study.tag && <p className="tag">{study.tag}</p>}
             <h3>
-              <Link to="/work/$slug" params={{ slug: study.slug }} className="card-link">
+              <Link
+                to="/work/$slug"
+                params={{ slug: study.slug }}
+                className="card-link"
+              >
                 {study.title}
               </Link>
             </h3>

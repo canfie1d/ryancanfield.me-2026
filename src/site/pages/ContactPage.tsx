@@ -2,15 +2,17 @@
  * A plain HTML form that Netlify Forms receives. It works without JavaScript.
  * Field names must match public/__forms.html, which registers the form at deploy time.
  */
-export const REASONS = ["A role I'm hiring for", "A project", "Something else"] as const;
+export const REASONS = [
+  "A role I'm hiring for",
+  "A project",
+  "Something else",
+] as const;
 
 export function ContactPage({ linkedin }: { linkedin: string }) {
   return (
     <div className="wrap section reading">
       <h1>Get in touch</h1>
-      <p className="lede">
-        Tell me a little about the role or the project.
-      </p>
+      <p className="lede">Tell me a little about the role or the project.</p>
       <form
         className="contact-form"
         name="contact"
@@ -22,7 +24,8 @@ export function ContactPage({ linkedin }: { linkedin: string }) {
         <input type="hidden" name="form-name" value="contact" />
         <p className="visually-hidden">
           <label>
-            Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+            Leave this empty:{" "}
+            <input name="bot-field" tabIndex={-1} autoComplete="off" />
           </label>
         </p>
         <label>

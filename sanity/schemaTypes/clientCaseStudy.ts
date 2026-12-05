@@ -1,5 +1,5 @@
-import { defineArrayMember, defineField, defineType } from 'sanity'
-import { orderField, portfolioImage, prose, slugField } from './portfolioShared'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+import {orderField, portfolioImage, prose, slugField} from './portfolioShared'
 
 /** A full client case study. Clients are never named. */
 export const clientCaseStudy = defineType({
@@ -7,17 +7,22 @@ export const clientCaseStudy = defineType({
   title: 'Client case study',
   type: 'document',
   fields: [
-    defineField({ name: 'title', type: 'string', validation: (rule) => rule.required() }),
+    defineField({name: 'title', type: 'string', validation: (rule) => rule.required()}),
     slugField,
-    defineField({ name: 'tag', type: 'string', description: 'Short label, e.g. "Agentic systems"' }),
-    defineField({ name: 'cardSummary', type: 'text', rows: 3, description: 'One or two sentences for the home page card' }),
-    defineField({ name: 'featured', type: 'boolean', initialValue: false }),
+    defineField({name: 'tag', type: 'string', description: 'Short label, e.g. "Agentic systems"'}),
+    defineField({
+      name: 'cardSummary',
+      type: 'text',
+      rows: 3,
+      description: 'One or two sentences for the home page card',
+    }),
+    defineField({name: 'featured', type: 'boolean', initialValue: false}),
     orderField,
     prose('summary'),
-    defineField({ name: 'role', type: 'string' }),
-    defineField({ name: 'when', type: 'string', description: 'e.g. "2021 to 2024"' }),
-    defineField({ name: 'team', type: 'string' }),
-    defineField({ name: 'stack', type: 'text', rows: 3 }),
+    defineField({name: 'role', type: 'string'}),
+    defineField({name: 'when', type: 'string', description: 'e.g. "2021 to 2024"'}),
+    defineField({name: 'team', type: 'string'}),
+    defineField({name: 'stack', type: 'text', rows: 3}),
     prose('problem'),
     prose('constraints'),
     prose('howItWorked', 'How it worked'),
@@ -29,10 +34,10 @@ export const clientCaseStudy = defineType({
         defineArrayMember({
           type: 'object',
           fields: [
-            defineField({ name: 'decision', type: 'string', validation: (rule) => rule.required() }),
-            defineField({ name: 'cost', type: 'text', rows: 3 }),
+            defineField({name: 'decision', type: 'string', validation: (rule) => rule.required()}),
+            defineField({name: 'cost', type: 'text', rows: 3}),
           ],
-          preview: { select: { title: 'decision', subtitle: 'cost' } },
+          preview: {select: {title: 'decision', subtitle: 'cost'}},
         }),
       ],
     }),
@@ -44,10 +49,14 @@ export const clientCaseStudy = defineType({
         defineArrayMember({
           type: 'object',
           fields: [
-            defineField({ name: 'value', type: 'string' }),
-            defineField({ name: 'label', type: 'string', description: 'Always say what the number measures' }),
+            defineField({name: 'value', type: 'string'}),
+            defineField({
+              name: 'label',
+              type: 'string',
+              description: 'Always say what the number measures',
+            }),
           ],
-          preview: { select: { title: 'value', subtitle: 'label' } },
+          preview: {select: {title: 'value', subtitle: 'label'}},
         }),
       ],
     }),
@@ -58,6 +67,6 @@ export const clientCaseStudy = defineType({
       of: [defineArrayMember(portfolioImage('image'))],
     }),
   ],
-  orderings: [{ title: 'Display order', name: 'orderAsc', by: [{ field: 'order', direction: 'asc' }] }],
-  preview: { select: { title: 'title', subtitle: 'tag' } },
+  orderings: [{title: 'Display order', name: 'orderAsc', by: [{field: 'order', direction: 'asc'}]}],
+  preview: {select: {title: 'title', subtitle: 'tag'}},
 })

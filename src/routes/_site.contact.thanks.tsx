@@ -4,7 +4,10 @@ import { pageHead } from "~/site/meta";
 export const Route = createFileRoute("/_site/contact/thanks")({
   head: () => {
     const head = pageHead({ title: "Message sent", path: "/contact/thanks" });
-    return { ...head, meta: [...head.meta, { name: "robots", content: "noindex" }] };
+    return {
+      ...head,
+      meta: [...head.meta, { name: "robots", content: "noindex" }],
+    };
   },
   component: () => (
     <div className="wrap section reading">

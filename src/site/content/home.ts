@@ -4,12 +4,14 @@
  */
 
 export const hero = {
-  title: "Senior software engineer building agentic systems and the products around them.",
+  title:
+    "Senior software engineer building agentic systems and the products around them.",
   lede: "I started my career as a designer, and I have written React since 2014. I have managed engineers since 2020 while still contributing to multiple codebases, often in parallel.",
   location: "Seattle, or remote in the US.",
   image: {
     src: "/images/ryan-office-1600.jpg",
-    srcSet: "/images/ryan-office-800.jpg 800w, /images/ryan-office-1600.jpg 1600w",
+    srcSet:
+      "/images/ryan-office-800.jpg 800w, /images/ryan-office-1600.jpg 1600w",
     alt: "Ryan standing in a bright office.",
   },
 } as const;
@@ -23,7 +25,10 @@ export const stats: readonly Stat[] = [
       "Faster development with the agentic software development lifecycle (ASDLC) I designed and built. Planning ran about 75% faster.",
   },
   { value: "3 hrs", label: "From a signed SOW to a populated Jira backlog." },
-  { value: "3 days", label: "From sales cycle to a delivered agentic proof of concept." },
+  {
+    value: "3 days",
+    label: "From sales cycle to a delivered agentic proof of concept.",
+  },
   {
     value: "20,000",
     label:
@@ -31,7 +36,12 @@ export const stats: readonly Stat[] = [
   },
 ];
 
-export type WorkCard = { tag: string; title: string; summary: string; featured?: boolean };
+export type WorkCard = {
+  tag: string;
+  title: string;
+  summary: string;
+  featured?: boolean;
+};
 
 export const clientWork: readonly WorkCard[] = [
   {
@@ -57,7 +67,8 @@ export const clientWork: readonly WorkCard[] = [
 
 export const howIWork = {
   title: "How I work with AI",
-  quote: "An agent can tell me the tests pass. Whether it's right is still my call.",
+  quote:
+    "An agent can tell me the tests pass. Whether it's right is still my call.",
   body: "Agents do what you tell them. Everything you leave out, they guess at or skip. So most of my work happens before an agent writes anything.",
   image: {
     src: "/images/ryan-desk-1600.jpg",

@@ -11,25 +11,16 @@ import {
 export function HomePage() {
   return (
     <>
-      <section
-        className="hero wrap"
-        aria-labelledby="hero-title"
-      >
+      <section className="hero wrap" aria-labelledby="hero-title">
         <div className="hero-text">
           <h1 id="hero-title">{hero.title}</h1>
           <p className="lede">{hero.lede}</p>
           <p className="lede">{hero.location}</p>
           <div className="actions">
-            <a
-              className="btn"
-              href="#work"
-            >
+            <a className="btn" href="#work">
               See the work
             </a>
-            <a
-              className="btn ghost"
-              href={closing.contactHref}
-            >
+            <a className="btn ghost" href={closing.contactHref}>
               Get in touch
             </a>
           </div>
@@ -47,30 +38,17 @@ export function HomePage() {
         </figure>
       </section>
 
-      <section
-        className="proof wrap"
-        aria-label="Results"
-      >
+      <section className="proof wrap" aria-label="Results">
         {stats.map((stat) => (
-          <p
-            className="stat reveal"
-            key={stat.value}
-          >
+          <p className="stat reveal" key={stat.value}>
             <b>{stat.value}</b>
             <span>{stat.label}</span>
           </p>
         ))}
       </section>
 
-      <section
-        id="work"
-        className="wrap section"
-        aria-labelledby="work-title"
-      >
-        <h2
-          id="work-title"
-          className="kicker"
-        >
+      <section id="work" className="wrap section" aria-labelledby="work-title">
+        <h2 id="work-title" className="kicker">
           Client work
         </h2>
         <div className="cards">
@@ -80,10 +58,7 @@ export function HomePage() {
               key={card.title}
             >
               {card.featured && (
-                <div
-                  className="gates"
-                  aria-hidden="true"
-                >
+                <div className="gates" aria-hidden="true">
                   <i />
                   <i />
                   <i />
@@ -98,10 +73,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section
-        className="split wrap section"
-        aria-labelledby="ai-title"
-      >
+      <section className="split wrap section" aria-labelledby="ai-title">
         <figure className="reveal">
           <img
             src={howIWork.image.src}
@@ -114,10 +86,7 @@ export function HomePage() {
           />
         </figure>
         <div>
-          <h2
-            id="ai-title"
-            className="kicker"
-          >
+          <h2 id="ai-title" className="kicker">
             {howIWork.title}
           </h2>
           <p className="big-quote">{howIWork.quote}</p>
@@ -130,18 +99,12 @@ export function HomePage() {
         className="wrap section"
         aria-labelledby="projects-title"
       >
-        <h2
-          id="projects-title"
-          className="kicker"
-        >
+        <h2 id="projects-title" className="kicker">
           Personal projects
         </h2>
         <ul className="list">
           {projects.map((project) => (
-            <li
-              className="reveal"
-              key={project.name}
-            >
+            <li className="reveal" key={project.name}>
               <h3>{project.name}</h3>
               <p>{project.summary}</p>
               {project.status && <span className="pill">{project.status}</span>}
@@ -155,10 +118,7 @@ export function HomePage() {
         className="wrap section narrow"
         aria-labelledby="leadership-title"
       >
-        <h2
-          id="leadership-title"
-          className="kicker"
-        >
+        <h2 id="leadership-title" className="kicker">
           {leadership.title}
         </h2>
         {leadership.paragraphs.map((paragraph) => (
@@ -167,16 +127,10 @@ export function HomePage() {
         <p className="muted">{leadership.credentials}</p>
       </section>
 
-      <section
-        className="cta wrap section"
-        aria-labelledby="cta-title"
-      >
+      <section className="cta wrap section" aria-labelledby="cta-title">
         <h2 id="cta-title">{closing.title}</h2>
         <div className="actions">
-          <a
-            className="btn"
-            href={closing.contactHref}
-          >
+          <a className="btn" href={closing.contactHref}>
             Get in touch
           </a>
         </div>

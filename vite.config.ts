@@ -41,7 +41,8 @@ export default defineConfig(({ command, isPreview }) => ({
         crawlLinks: true,
         failOnError: true,
         // Section links (/#work) are the same page, so skip them too.
-        filter: ({ path }) => !path.includes("#") && !/^\/(play|studio|api)(\/|$)/.test(path),
+        filter: ({ path }) =>
+          !path.includes("#") && !/^\/(play|studio|api)(\/|$)/.test(path),
       },
     }),
     // The site has no edge functions. Emulating them needs a recent Deno, and crashes without one.
@@ -55,18 +56,18 @@ export default defineConfig(({ command, isPreview }) => ({
     // mkcert only for dev server – excluded from build/preview/Playwright/Netlify to avoid cert issues
     // (Netlify Dev has no sudo; mkcert -install fails with "Permission denied")
     ...(command === "serve" &&
-      !isPreview &&
-      !process.env.PLAYWRIGHT_TEST &&
-      !process.env.VITEST &&
-      !process.env.NETLIFY
+    !isPreview &&
+    !process.env.PLAYWRIGHT_TEST &&
+    !process.env.VITEST &&
+    !process.env.NETLIFY
       ? [
-        mkcert({
-          savePath: "./certs",
-          force: true,
-          keyFileName: "net-fn-key.pem",
-          certFileName: "net-fn.pem",
-        }),
-      ]
+          mkcert({
+            savePath: "./certs",
+            force: true,
+            keyFileName: "net-fn-key.pem",
+            certFileName: "net-fn.pem",
+          }),
+        ]
       : []),
     eslintPlugin(),
   ],

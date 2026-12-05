@@ -8,9 +8,17 @@ for (const [label, path] of [
 ] as const) {
   test(`the ${label} page opens from the main menu`, async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: label }).click();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: label })
+      .click();
     await expect(page).toHaveURL(new RegExp(`${path}/?$`));
-    await expect(page.getByRole("heading", { level: 1, name: label === "Contact" ? "Get in touch" : label })).toBeVisible();
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: label === "Contact" ? "Get in touch" : label,
+      }),
+    ).toBeVisible();
     await expect(page).toHaveTitle(new RegExp(`^${label} \\| Ryan Canfield`));
   });
 }
@@ -20,11 +28,19 @@ test("an unknown case study shows the not found page", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test("the contact form has labelled fields and posts without JavaScript", async ({ browser }) => {
+test("the contact form has labelled fields and posts without JavaScript", async ({
+  browser,
+}) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto("/contact");
-  for (const name of ["Name", "Email", "Company (optional)", "What’s it about?", "Message"]) {
+  for (const name of [
+    "Name",
+    "Email",
+    "Company (optional)",
+    "What’s it about?",
+    "Message",
+  ]) {
     await expect(page.getByLabel(name)).toBeVisible();
   }
   const form = page.locator('form[name="contact"]');
