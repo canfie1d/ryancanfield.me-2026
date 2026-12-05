@@ -38,9 +38,11 @@ import { Route as SiteExperienceRouteImport } from './routes/_site.experience'
 import { Route as SiteAboutRouteImport } from './routes/_site.about'
 import { Route as PlayWorkIndexRouteImport } from './routes/play.work.index'
 import { Route as SiteWorkIndexRouteImport } from './routes/_site.work.index'
+import { Route as SiteContactIndexRouteImport } from './routes/_site.contact.index'
 import { Route as PlayWorkIdRouteImport } from './routes/play.work.$id'
 import { Route as SiteWorkSlugRouteImport } from './routes/_site.work.$slug'
 import { Route as SiteProjectsSlugRouteImport } from './routes/_site.projects.$slug'
+import { Route as SiteContactThanksRouteImport } from './routes/_site.contact.thanks'
 
 const PlayRoute = PlayRouteImport.update({
   id: '/play',
@@ -187,6 +189,11 @@ const SiteWorkIndexRoute = SiteWorkIndexRouteImport.update({
   path: '/work/',
   getParentRoute: () => SiteRoute,
 } as any)
+const SiteContactIndexRoute = SiteContactIndexRouteImport.update({
+  id: '/contact/',
+  path: '/contact/',
+  getParentRoute: () => SiteRoute,
+} as any)
 const PlayWorkIdRoute = PlayWorkIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -200,6 +207,11 @@ const SiteWorkSlugRoute = SiteWorkSlugRouteImport.update({
 const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
   id: '/projects/$slug',
   path: '/projects/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteContactThanksRoute = SiteContactThanksRouteImport.update({
+  id: '/contact/thanks',
+  path: '/contact/thanks',
   getParentRoute: () => SiteRoute,
 } as any)
 
@@ -230,9 +242,11 @@ export interface FileRoutesByFullPath {
   '/play/⓺⓷⓻⓸': typeof PlayChar9466Char9463Char9467Char9464Route
   '/studio/$': typeof StudioSplatRoute
   '/play/': typeof PlayIndexRoute
+  '/contact/thanks': typeof SiteContactThanksRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/work/$slug': typeof SiteWorkSlugRoute
   '/play/work/$id': typeof PlayWorkIdRoute
+  '/contact/': typeof SiteContactIndexRoute
   '/work/': typeof SiteWorkIndexRoute
   '/play/work/': typeof PlayWorkIndexRoute
 }
@@ -261,9 +275,11 @@ export interface FileRoutesByTo {
   '/studio/$': typeof StudioSplatRoute
   '/': typeof SiteIndexRoute
   '/play': typeof PlayIndexRoute
+  '/contact/thanks': typeof SiteContactThanksRoute
   '/projects/$slug': typeof SiteProjectsSlugRoute
   '/work/$slug': typeof SiteWorkSlugRoute
   '/play/work/$id': typeof PlayWorkIdRoute
+  '/contact': typeof SiteContactIndexRoute
   '/work': typeof SiteWorkIndexRoute
   '/play/work': typeof PlayWorkIndexRoute
 }
@@ -296,9 +312,11 @@ export interface FileRoutesById {
   '/studio/$': typeof StudioSplatRoute
   '/_site/': typeof SiteIndexRoute
   '/play/': typeof PlayIndexRoute
+  '/_site/contact/thanks': typeof SiteContactThanksRoute
   '/_site/projects/$slug': typeof SiteProjectsSlugRoute
   '/_site/work/$slug': typeof SiteWorkSlugRoute
   '/play/work/$id': typeof PlayWorkIdRoute
+  '/_site/contact/': typeof SiteContactIndexRoute
   '/_site/work/': typeof SiteWorkIndexRoute
   '/play/work/': typeof PlayWorkIndexRoute
 }
@@ -331,9 +349,11 @@ export interface FileRouteTypes {
     | '/play/⓺⓷⓻⓸'
     | '/studio/$'
     | '/play/'
+    | '/contact/thanks'
     | '/projects/$slug'
     | '/work/$slug'
     | '/play/work/$id'
+    | '/contact/'
     | '/work/'
     | '/play/work/'
   fileRoutesByTo: FileRoutesByTo
@@ -362,9 +382,11 @@ export interface FileRouteTypes {
     | '/studio/$'
     | '/'
     | '/play'
+    | '/contact/thanks'
     | '/projects/$slug'
     | '/work/$slug'
     | '/play/work/$id'
+    | '/contact'
     | '/work'
     | '/play/work'
   id:
@@ -396,9 +418,11 @@ export interface FileRouteTypes {
     | '/studio/$'
     | '/_site/'
     | '/play/'
+    | '/_site/contact/thanks'
     | '/_site/projects/$slug'
     | '/_site/work/$slug'
     | '/play/work/$id'
+    | '/_site/contact/'
     | '/_site/work/'
     | '/play/work/'
   fileRoutesById: FileRoutesById
@@ -622,6 +646,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteWorkIndexRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/contact/': {
+      id: '/_site/contact/'
+      path: '/contact'
+      fullPath: '/contact/'
+      preLoaderRoute: typeof SiteContactIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/play/work/$id': {
       id: '/play/work/$id'
       path: '/$id'
@@ -643,6 +674,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteProjectsSlugRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/contact/thanks': {
+      id: '/_site/contact/thanks'
+      path: '/contact/thanks'
+      fullPath: '/contact/thanks'
+      preLoaderRoute: typeof SiteContactThanksRouteImport
+      parentRoute: typeof SiteRoute
+    }
   }
 }
 
@@ -650,8 +688,10 @@ interface SiteRouteChildren {
   SiteAboutRoute: typeof SiteAboutRoute
   SiteExperienceRoute: typeof SiteExperienceRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SiteContactThanksRoute: typeof SiteContactThanksRoute
   SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
   SiteWorkSlugRoute: typeof SiteWorkSlugRoute
+  SiteContactIndexRoute: typeof SiteContactIndexRoute
   SiteWorkIndexRoute: typeof SiteWorkIndexRoute
 }
 
@@ -659,8 +699,10 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteAboutRoute: SiteAboutRoute,
   SiteExperienceRoute: SiteExperienceRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SiteContactThanksRoute: SiteContactThanksRoute,
   SiteProjectsSlugRoute: SiteProjectsSlugRoute,
   SiteWorkSlugRoute: SiteWorkSlugRoute,
+  SiteContactIndexRoute: SiteContactIndexRoute,
   SiteWorkIndexRoute: SiteWorkIndexRoute,
 }
 

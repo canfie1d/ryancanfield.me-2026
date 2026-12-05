@@ -555,3 +555,42 @@ figure {
 .card {
   position: relative;
 }
+
+// Contact
+
+.contact-form {
+  display: grid;
+  gap: 1.2rem;
+  margin-block: 2rem;
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 2.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem var(--sans);
+  }
+
+  .btn {
+    justify-self: start;
+    cursor: pointer;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

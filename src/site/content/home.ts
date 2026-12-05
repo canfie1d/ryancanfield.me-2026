@@ -104,5 +104,6 @@ export const leadership = {
 
 export const closing = {
   title: "Hiring for an applied AI or senior engineering role?",
-  contactHref: "https://www.linkedin.com/in/ryanmcanfield",
+  contactHref: "/contact",
+  linkedin: "https://www.linkedin.com/in/ryanmcanfield",
 } as const;
