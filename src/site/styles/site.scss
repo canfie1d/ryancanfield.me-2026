@@ -495,3 +495,63 @@ figure {
     border: 0;
   }
 }
+
+// Long pages: case studies, projects, experience, about
+
+.reading {
+  max-width: 48rem;
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.lede-prose p {
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+.part {
+  margin-top: 3rem;
+}
+
+.section-gap {
+  margin-top: 4rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 2rem 0;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--line);
+
+  dt {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.card-link {
+  text-decoration: none;
+
+  // The whole card is the click target.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.card {
+  position: relative;
+}

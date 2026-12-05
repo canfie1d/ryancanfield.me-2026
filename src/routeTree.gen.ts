@@ -34,8 +34,13 @@ import { Route as ApiGetUserStateRouteImport } from './routes/api/get-user-state
 import { Route as ApiGetAchievementsRouteImport } from './routes/api/get-achievements'
 import { Route as ApiDeleteAchievementsRouteImport } from './routes/api/delete-achievements'
 import { Route as ApiAddAchievementRouteImport } from './routes/api/add-achievement'
+import { Route as SiteExperienceRouteImport } from './routes/_site.experience'
+import { Route as SiteAboutRouteImport } from './routes/_site.about'
 import { Route as PlayWorkIndexRouteImport } from './routes/play.work.index'
+import { Route as SiteWorkIndexRouteImport } from './routes/_site.work.index'
 import { Route as PlayWorkIdRouteImport } from './routes/play.work.$id'
+import { Route as SiteWorkSlugRouteImport } from './routes/_site.work.$slug'
+import { Route as SiteProjectsSlugRouteImport } from './routes/_site.projects.$slug'
 
 const PlayRoute = PlayRouteImport.update({
   id: '/play',
@@ -162,21 +167,48 @@ const ApiAddAchievementRoute = ApiAddAchievementRouteImport.update({
   path: '/api/add-achievement',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SiteExperienceRoute = SiteExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteAboutRoute = SiteAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => SiteRoute,
+} as any)
 const PlayWorkIndexRoute = PlayWorkIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => PlayWorkRoute,
+} as any)
+const SiteWorkIndexRoute = SiteWorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => SiteRoute,
 } as any)
 const PlayWorkIdRoute = PlayWorkIdRouteImport.update({
   id: '/$id',
   path: '/$id',
   getParentRoute: () => PlayWorkRoute,
 } as any)
+const SiteWorkSlugRoute = SiteWorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => SiteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/': typeof SiteIndexRoute
   '/play': typeof PlayRouteWithChildren
+  '/about': typeof SiteAboutRoute
+  '/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
   '/api/get-achievements': typeof ApiGetAchievementsRoute
@@ -198,11 +230,16 @@ export interface FileRoutesByFullPath {
   '/play/⓺⓷⓻⓸': typeof PlayChar9466Char9463Char9467Char9464Route
   '/studio/$': typeof StudioSplatRoute
   '/play/': typeof PlayIndexRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/work/$slug': typeof SiteWorkSlugRoute
   '/play/work/$id': typeof PlayWorkIdRoute
+  '/work/': typeof SiteWorkIndexRoute
   '/play/work/': typeof PlayWorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/$': typeof SplatRoute
+  '/about': typeof SiteAboutRoute
+  '/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
   '/api/get-achievements': typeof ApiGetAchievementsRoute
@@ -224,7 +261,10 @@ export interface FileRoutesByTo {
   '/studio/$': typeof StudioSplatRoute
   '/': typeof SiteIndexRoute
   '/play': typeof PlayIndexRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/work/$slug': typeof SiteWorkSlugRoute
   '/play/work/$id': typeof PlayWorkIdRoute
+  '/work': typeof SiteWorkIndexRoute
   '/play/work': typeof PlayWorkIndexRoute
 }
 export interface FileRoutesById {
@@ -232,6 +272,8 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/_site': typeof SiteRouteWithChildren
   '/play': typeof PlayRouteWithChildren
+  '/_site/about': typeof SiteAboutRoute
+  '/_site/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
   '/api/get-achievements': typeof ApiGetAchievementsRoute
@@ -254,7 +296,10 @@ export interface FileRoutesById {
   '/studio/$': typeof StudioSplatRoute
   '/_site/': typeof SiteIndexRoute
   '/play/': typeof PlayIndexRoute
+  '/_site/projects/$slug': typeof SiteProjectsSlugRoute
+  '/_site/work/$slug': typeof SiteWorkSlugRoute
   '/play/work/$id': typeof PlayWorkIdRoute
+  '/_site/work/': typeof SiteWorkIndexRoute
   '/play/work/': typeof PlayWorkIndexRoute
 }
 export interface FileRouteTypes {
@@ -263,6 +308,8 @@ export interface FileRouteTypes {
     | '/$'
     | '/'
     | '/play'
+    | '/about'
+    | '/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
     | '/api/get-achievements'
@@ -284,11 +331,16 @@ export interface FileRouteTypes {
     | '/play/⓺⓷⓻⓸'
     | '/studio/$'
     | '/play/'
+    | '/projects/$slug'
+    | '/work/$slug'
     | '/play/work/$id'
+    | '/work/'
     | '/play/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$'
+    | '/about'
+    | '/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
     | '/api/get-achievements'
@@ -310,13 +362,18 @@ export interface FileRouteTypes {
     | '/studio/$'
     | '/'
     | '/play'
+    | '/projects/$slug'
+    | '/work/$slug'
     | '/play/work/$id'
+    | '/work'
     | '/play/work'
   id:
     | '__root__'
     | '/$'
     | '/_site'
     | '/play'
+    | '/_site/about'
+    | '/_site/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
     | '/api/get-achievements'
@@ -339,7 +396,10 @@ export interface FileRouteTypes {
     | '/studio/$'
     | '/_site/'
     | '/play/'
+    | '/_site/projects/$slug'
+    | '/_site/work/$slug'
     | '/play/work/$id'
+    | '/_site/work/'
     | '/play/work/'
   fileRoutesById: FileRoutesById
 }
@@ -534,12 +594,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAddAchievementRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_site/experience': {
+      id: '/_site/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof SiteExperienceRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/about': {
+      id: '/_site/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof SiteAboutRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/play/work/': {
       id: '/play/work/'
       path: '/'
       fullPath: '/play/work/'
       preLoaderRoute: typeof PlayWorkIndexRouteImport
       parentRoute: typeof PlayWorkRoute
+    }
+    '/_site/work/': {
+      id: '/_site/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof SiteWorkIndexRouteImport
+      parentRoute: typeof SiteRoute
     }
     '/play/work/$id': {
       id: '/play/work/$id'
@@ -548,15 +629,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlayWorkIdRouteImport
       parentRoute: typeof PlayWorkRoute
     }
+    '/_site/work/$slug': {
+      id: '/_site/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof SiteWorkSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/projects/$slug': {
+      id: '/_site/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof SiteProjectsSlugRouteImport
+      parentRoute: typeof SiteRoute
+    }
   }
 }
 
 interface SiteRouteChildren {
+  SiteAboutRoute: typeof SiteAboutRoute
+  SiteExperienceRoute: typeof SiteExperienceRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
+  SiteWorkSlugRoute: typeof SiteWorkSlugRoute
+  SiteWorkIndexRoute: typeof SiteWorkIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
+  SiteAboutRoute: SiteAboutRoute,
+  SiteExperienceRoute: SiteExperienceRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SiteProjectsSlugRoute: SiteProjectsSlugRoute,
+  SiteWorkSlugRoute: SiteWorkSlugRoute,
+  SiteWorkIndexRoute: SiteWorkIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
