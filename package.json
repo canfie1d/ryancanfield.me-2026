@@ -25,7 +25,9 @@
     "deploy-sanity": "cd sanity && SANITY_AUTH_TOKEN=${SANITY_DEPLOY_TOKEN:-$SANITY_AUTH_TOKEN} pnpm exec sanity schema deploy && cd ..",
     "seed-sanity": "pnpm exec tsx scripts/seed-sanity-content.ts",
     "migrate-article-images": "pnpm exec tsx scripts/migrate-article-images.ts",
-    "migrate-cloudfront": "node scripts/cloudfront-to-sanity-migrate.mjs"
+    "migrate-cloudfront": "node scripts/cloudfront-to-sanity-migrate.mjs",
+    "check-copy": "pnpm exec tsx scripts/check-copy.ts",
+    "test:site": "playwright test e2e/site"
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.1",
@@ -52,8 +54,10 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@axe-core/react": "^4.10.1",
     "@eslint/js": "^9.17.0",
+    "@lhci/cli": "^0.16.1",
     "@nabla/vite-plugin-eslint": "^2.0.6",
     "@netlify/vite-plugin-tanstack-start": "^1.2.12",
     "@playwright/test": "^1.58.2",

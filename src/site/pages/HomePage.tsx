@@ -44,7 +44,7 @@ export function HomePage({
 
       <section className="proof wrap" aria-label="Results">
         {stats.map((stat) => (
-          <p className="stat reveal" key={stat.value}>
+          <p className="stat" key={stat.value}>
             <b>{stat.value}</b>
             <span>{stat.label}</span>
           </p>

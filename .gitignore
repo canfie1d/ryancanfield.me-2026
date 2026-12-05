@@ -26,3 +26,7 @@ NOTES.md
 /playwright/.cache/
 
 /GAME_RULES.md
+
+# Banned words and client names for scripts/check-copy.ts. Never commit.
+copy-rules.local.json
+.lighthouseci/
