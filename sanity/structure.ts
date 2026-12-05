@@ -1,5 +1,7 @@
 import type { StructureResolver } from 'sanity/structure'
 
+const newPortfolioTypes = ['clientCaseStudy', 'personalProject', 'role', 'essay'] as const
+
 const portfolioTypes = [
   'project',
   'article',
@@ -42,7 +44,9 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
-      documentGroup('Portfolio', portfolioTypes, S),
+      S.listItem().title('Profile').child(S.document().schemaType('profile').documentId('profile')),
+      documentGroup('Portfolio (2026)', newPortfolioTypes, S),
+      documentGroup('Portfolio (old)', portfolioTypes, S),
       documentGroup('Site Content', siteContentTypes, S),
       documentGroup('Game', gameTypes, S),
       S.divider(),

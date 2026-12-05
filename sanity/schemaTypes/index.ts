@@ -17,8 +17,18 @@ import { theme } from './theme'
 import { uiStrings } from './uiStrings'
 import { eryndorContent } from './eryndorContent'
 import { secretRoute } from './secretRoute'
+import { clientCaseStudy } from './clientCaseStudy'
+import { personalProject } from './personalProject'
+import { role } from './role'
+import { essay } from './essay'
+import { profile } from './profile'
 
 export const schemaTypes = [
+  profile,
+  clientCaseStudy,
+  personalProject,
+  role,
+  essay,
   caseStudyImage,
   caseStudySection,
   project,
