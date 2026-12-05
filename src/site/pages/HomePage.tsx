@@ -1,14 +1,14 @@
-import {
-  clientWork,
-  closing,
-  hero,
-  howIWork,
-  leadership,
-  projects,
-  stats,
-} from "~/site/content/home";
+import type { HomeContent } from "~/site/cms/home";
 
-export function HomePage() {
+export function HomePage({
+  hero,
+  stats,
+  clientWork,
+  howIWork,
+  projects,
+  leadership,
+  closing,
+}: HomeContent) {
   return (
     <>
       <section className="hero wrap" aria-labelledby="hero-title">
@@ -66,7 +66,15 @@ export function HomePage() {
                 </div>
               )}
               <p className="tag">{card.tag}</p>
-              <h3>{card.title}</h3>
+              <h3>
+                {card.href ? (
+                  <a className="card-link" href={card.href}>
+                    {card.title}
+                  </a>
+                ) : (
+                  card.title
+                )}
+              </h3>
               <p>{card.summary}</p>
             </article>
           ))}
@@ -105,7 +113,13 @@ export function HomePage() {
         <ul className="list">
           {projects.map((project) => (
             <li className="reveal" key={project.name}>
-              <h3>{project.name}</h3>
+              <h3>
+                {project.href ? (
+                  <a href={project.href}>{project.name}</a>
+                ) : (
+                  project.name
+                )}
+              </h3>
               <p>{project.summary}</p>
               {project.status && <span className="pill">{project.status}</span>}
             </li>

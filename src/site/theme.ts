@@ -9,7 +9,9 @@ export const THEME_SCRIPT = `try{var t=localStorage.getItem("${THEME_KEY}");if(t
 export function currentTheme(): Theme {
   const chosen = document.documentElement.dataset.theme;
   if (chosen === "light" || chosen === "dark") return chosen;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 export function setTheme(theme: Theme) {

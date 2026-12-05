@@ -66,6 +66,17 @@ export type Role = {
   titles?: { _key: string; title: string; when?: string }[];
   body: Prose;
 };
+export type HomeProfile = {
+  headline?: string;
+  lede?: string;
+  location?: string;
+  stats?: Stat[];
+  aiQuote?: string;
+  aiBody?: string;
+  leadership?: Prose;
+  credentials?: string;
+  closingTitle?: string;
+};
 export type Profile = {
   about: Prose;
   principles?: { _key: string; title: string; body: string }[];
@@ -92,6 +103,10 @@ export const cms = {
     client.fetch<Project | null>(
       `*[_type == "personalProject" && slug.current == $slug][0] { ..., ${projectCard} }`,
       { slug },
+    ),
+  homeProfile: () =>
+    client.fetch<HomeProfile | null>(
+      `*[_type == "profile"][0] { headline, lede, location, stats[] { _key, value, label }, aiQuote, aiBody, leadership, credentials, closingTitle }`,
     ),
   roles: () => client.fetch<Role[]>(`*[_type == "role"] | order(order asc)`),
   profile: () =>

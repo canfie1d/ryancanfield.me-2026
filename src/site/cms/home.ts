@@ -1,0 +1,64 @@
+import * as fallback from "~/site/content/home";
+import { cms, type HomeProfile, type Prose } from "./client";
+
+const plainParagraphs = (prose: Prose) =>
+  (prose ?? []).map((block) =>
+    (block.children ?? []).map((span) => span.text ?? "").join(""),
+  );
+
+/**
+ * Home copy from published Sanity content. Anything not yet published falls back
+ * to the approved copy in content/home.ts, so the page is never empty.
+ */
+export async function loadHome() {
+  const [profile, caseStudies, projects] = await Promise.all([
+    cms.homeProfile(),
+    cms.caseStudies(),
+    cms.projects(),
+  ]);
+  const p: HomeProfile = profile ?? {};
+  return {
+    hero: {
+      ...fallback.hero,
+      title: p.headline ?? fallback.hero.title,
+      lede: p.lede ?? fallback.hero.lede,
+      location: p.location ?? fallback.hero.location,
+    },
+    stats: p.stats?.length ? p.stats : fallback.stats,
+    clientWork: caseStudies.length
+      ? caseStudies.map((study) => ({
+          tag: study.tag ?? "",
+          title: study.title,
+          summary: study.cardSummary ?? "",
+          featured: study.featured,
+          href: `/work/${study.slug}`,
+        }))
+      : fallback.clientWork.map((card) => ({ ...card, href: undefined })),
+    howIWork: {
+      ...fallback.howIWork,
+      quote: p.aiQuote ?? fallback.howIWork.quote,
+      body: p.aiBody ?? fallback.howIWork.body,
+    },
+    projects: projects.length
+      ? projects.map((project) => ({
+          name: project.title,
+          summary: project.cardSummary ?? "",
+          status: project.status,
+          href: `/projects/${project.slug}`,
+        }))
+      : fallback.projects.map((project) => ({ ...project, href: undefined })),
+    leadership: {
+      title: fallback.leadership.title,
+      paragraphs: p.leadership?.length
+        ? plainParagraphs(p.leadership)
+        : [...fallback.leadership.paragraphs],
+      credentials: p.credentials ?? fallback.leadership.credentials,
+    },
+    closing: {
+      ...fallback.closing,
+      title: p.closingTitle ?? fallback.closing.title,
+    },
+  };
+}
+
+export type HomeContent = Awaited<ReturnType<typeof loadHome>>;

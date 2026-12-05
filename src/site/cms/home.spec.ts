@@ -1,0 +1,55 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import * as fallback from "~/site/content/home";
+import { cms } from "./client";
+import { loadHome } from "./home";
+
+vi.mock("./client", () => ({
+  cms: { homeProfile: vi.fn(), caseStudies: vi.fn(), projects: vi.fn() },
+}));
+
+describe("loadHome", () => {
+  beforeEach(() => {
+    vi.mocked(cms.homeProfile).mockResolvedValue(null);
+    vi.mocked(cms.caseStudies).mockResolvedValue([]);
+    vi.mocked(cms.projects).mockResolvedValue([]);
+  });
+
+  it("uses the approved copy while nothing is published", async () => {
+    const home = await loadHome();
+    expect(home.hero.title).toBe(fallback.hero.title);
+    expect(home.stats).toEqual(fallback.stats);
+    expect(home.clientWork.map((card) => card.title)).toEqual(
+      fallback.clientWork.map((card) => card.title),
+    );
+    expect(home.clientWork.every((card) => card.href === undefined)).toBe(true);
+  });
+
+  it("uses published content and links each card to its page", async () => {
+    vi.mocked(cms.homeProfile).mockResolvedValue({
+      headline: "New headline",
+      leadership: [
+        {
+          _type: "block",
+          _key: "a",
+          children: [{ _type: "span", _key: "b", text: "Led things." }],
+        },
+      ],
+    });
+    vi.mocked(cms.caseStudies).mockResolvedValue([
+      { slug: "asdlc", title: "ASDLC", tag: "Agentic systems" },
+    ]);
+    const home = await loadHome();
+    expect(home.hero.title).toBe("New headline");
+    expect(home.hero.lede).toBe(fallback.hero.lede);
+    expect(home.leadership.paragraphs).toEqual(["Led things."]);
+    expect(home.clientWork).toEqual([
+      {
+        tag: "Agentic systems",
+        title: "ASDLC",
+        summary: "",
+        featured: undefined,
+        href: "/work/asdlc",
+      },
+    ]);
+  });
+});
