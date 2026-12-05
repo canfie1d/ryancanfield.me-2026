@@ -113,6 +113,10 @@ export const leadership = {
   credentials: "Claude Certified Architect (CCA-F). Expert witness, 2024.",
 } as const;
 
+/** The resume PDF in Sanity. Replace the file in the Profile to update it. */
+export const RESUME_URL =
+  "https://cdn.sanity.io/files/8tzt6p0y/production/e444277f01bfbf18b0a5848e1a5a70bd74625227.pdf?dl=Ryan-Canfield-Resume.pdf";
+
 export const closing = {
   title: "Hiring for an applied AI or senior engineering role?",
   contactHref: "/contact",

@@ -1,4 +1,5 @@
 import type { HomeContent } from "~/site/cms/home";
+import { RESUME_URL } from "~/site/content/home";
 
 export function HomePage({
   hero,
@@ -22,6 +23,9 @@ export function HomePage({
             </a>
             <a className="btn ghost" href={closing.contactHref}>
               Get in touch
+            </a>
+            <a className="btn ghost" href={RESUME_URL}>
+              Resume (PDF)
             </a>
           </div>
         </div>

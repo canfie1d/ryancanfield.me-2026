@@ -54,3 +54,11 @@ test("Get in touch goes to the contact page", async ({ page }) => {
   await page.getByRole("link", { name: "Get in touch" }).first().click();
   await expect(page).toHaveURL(/\/contact\/?$/);
 });
+
+test("the resume link points to the PDF", async ({ page }) => {
+  await page.goto("/");
+  const link = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Resume" });
+  await expect(link).toHaveAttribute("href", /cdn\.sanity\.io\/files\/.+\.pdf/);
+});

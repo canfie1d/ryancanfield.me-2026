@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { RESUME_URL } from "~/site/content/home";
 
 export function SiteHeader() {
   return (
@@ -10,6 +11,7 @@ export function SiteHeader() {
         <Link to="/work">Work</Link>
         <Link to="/experience">Experience</Link>
         <Link to="/about">About</Link>
+        <a href={RESUME_URL}>Resume</a>
         <Link to="/contact">Contact</Link>
       </nav>
     </header>
