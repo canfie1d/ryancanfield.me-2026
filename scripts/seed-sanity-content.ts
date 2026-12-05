@@ -553,12 +553,12 @@ async function seedAboutLoreFix() {
 async function seedSiteSettings() {
   const doc = {
     _type: "siteSettings",
-    siteTitle: "Ryan Canfield | Applied AI engineer in Seattle",
+    siteTitle: "Ryan Canfield | Senior software engineer in Seattle",
     metaDescription:
-      "Applied AI engineer building agentic systems and the products around them. Based in Seattle.",
+      "Senior software engineer building agentic systems and the products around them. Based in Seattle.",
     ogTitle: "Ryan Canfield",
     ogDescription:
-      "Applied AI engineer building agentic systems and the products around them. Based in Seattle.",
+      "Senior software engineer building agentic systems and the products around them. Based in Seattle.",
     ogUrl: "https://ryancanfield.me",
     identityUrl: "https://ryancanfield.netlify.app",
   };

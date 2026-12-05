@@ -7,7 +7,16 @@ import siteStylesHref from "~/site/styles/site.scss?url";
 /** Portfolio shell. Must not import game code (enforced in eslint.config.js). */
 export const Route = createFileRoute("/_site")({
   head: () => ({
-    links: [{ rel: "stylesheet", href: siteStylesHref }],
+    links: [
+      { rel: "stylesheet", href: siteStylesHref },
+      ...["/fonts/inter-latin-wght.woff2", "/fonts/newsreader-latin-opsz.woff2"].map((href) => ({
+        rel: "preload",
+        href,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous" as const,
+      })),
+    ],
     // Runs before the first paint, so a saved theme never flashes.
     scripts: [{ children: THEME_SCRIPT }],
   }),

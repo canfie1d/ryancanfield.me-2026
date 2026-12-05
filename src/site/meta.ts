@@ -2,9 +2,9 @@
 export const SITE = {
   url: "https://ryancanfield.me",
   name: "Ryan Canfield",
-  title: "Ryan Canfield | Applied AI engineer in Seattle",
+  title: "Ryan Canfield | Senior software engineer in Seattle",
   description:
-    "Applied AI engineer building agentic systems and the products around them. Based in Seattle.",
+    "Senior software engineer building agentic systems and the products around them. Based in Seattle.",
 } as const;
 
 type PageMeta = { title?: string; description?: string; path: string };

@@ -3,8 +3,11 @@ import { test, expect } from "@playwright/test";
 test.describe("Portfolio shell", () => {
   test("shows who Ryan is, with page metadata", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Ryan Canfield" })).toBeVisible();
-    await expect(page).toHaveTitle(/Applied AI engineer/);
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Senior software engineer building agentic systems/ }),
+    ).toBeVisible();
+    await expect(page.getByRole("banner").getByRole("link", { name: "Ryan Canfield" })).toBeVisible();
+    await expect(page).toHaveTitle(/Senior software engineer/);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       "https://ryancanfield.me",
@@ -42,7 +45,7 @@ test.describe("Portfolio shell", () => {
   test("follows the system theme when nothing is chosen", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
-    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(20, 18, 16)");
+    await expect(page.locator("body")).toHaveCSS("background-color", "rgb(26, 31, 37)");
   });
 
   for (const path of ["/the-scroll", "/the-guild", "/the-codex", "/the-signet", "/eryndor", "/6374"]) {
@@ -64,7 +67,11 @@ test.describe("Portfolio without JavaScript", () => {
 
   test("is fully readable", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1, name: "Ryan Canfield" })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { level: 1, name: /Senior software engineer/ }),
+    ).toBeVisible();
     await expect(page.getByText("Seattle, or remote in the US.")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Client work" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Personal projects" })).toBeVisible();
   });
 });

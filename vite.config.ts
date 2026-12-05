@@ -40,7 +40,8 @@ export default defineConfig(({ command, isPreview }) => ({
         enabled: true,
         crawlLinks: true,
         failOnError: true,
-        filter: ({ path }) => !/^\/(play|studio|api)(\/|$)/.test(path),
+        // Section links (/#work) are the same page, so skip them too.
+        filter: ({ path }) => !path.includes("#") && !/^\/(play|studio|api)(\/|$)/.test(path),
       },
     }),
     // The site has no edge functions. Emulating them needs a recent Deno, and crashes without one.

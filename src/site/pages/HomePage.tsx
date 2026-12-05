@@ -1,19 +1,186 @@
-/** First screen only. The remaining sections arrive with the CMS content. */
+import {
+  clientWork,
+  closing,
+  hero,
+  howIWork,
+  leadership,
+  projects,
+  stats,
+} from "~/site/content/home";
+
 export function HomePage() {
   return (
-    <section
-      className="hero"
-      aria-labelledby="hero-title"
-    >
-      <h1 id="hero-title">Ryan Canfield</h1>
-      <p className="hero-lead">
-        Applied AI engineer building agentic systems and the products around them.
-      </p>
-      <p>
-        I started my career as a designer, and I have written React since 2014. I have managed
-        engineers since 2020 while still contributing to multiple codebases, often in parallel.
-      </p>
-      <p>Seattle, or remote in the US.</p>
-    </section>
+    <>
+      <section
+        className="hero wrap"
+        aria-labelledby="hero-title"
+      >
+        <div className="hero-text">
+          <h1 id="hero-title">{hero.title}</h1>
+          <p className="lede">{hero.lede}</p>
+          <p className="lede">{hero.location}</p>
+          <div className="actions">
+            <a
+              className="btn"
+              href="#work"
+            >
+              See the work
+            </a>
+            <a
+              className="btn ghost"
+              href={closing.contactHref}
+            >
+              Get in touch
+            </a>
+          </div>
+        </div>
+        <figure className="hero-img">
+          <img
+            src={hero.image.src}
+            srcSet={hero.image.srcSet}
+            sizes="(max-width: 820px) 100vw, 40vw"
+            alt={hero.image.alt}
+            width={1600}
+            height={1066}
+            fetchPriority="high"
+          />
+        </figure>
+      </section>
+
+      <section
+        className="proof wrap"
+        aria-label="Results"
+      >
+        {stats.map((stat) => (
+          <p
+            className="stat reveal"
+            key={stat.value}
+          >
+            <b>{stat.value}</b>
+            <span>{stat.label}</span>
+          </p>
+        ))}
+      </section>
+
+      <section
+        id="work"
+        className="wrap section"
+        aria-labelledby="work-title"
+      >
+        <h2
+          id="work-title"
+          className="kicker"
+        >
+          Client work
+        </h2>
+        <div className="cards">
+          {clientWork.map((card) => (
+            <article
+              className={card.featured ? "card big reveal" : "card reveal"}
+              key={card.title}
+            >
+              {card.featured && (
+                <div
+                  className="gates"
+                  aria-hidden="true"
+                >
+                  <i />
+                  <i />
+                  <i />
+                  <i />
+                </div>
+              )}
+              <p className="tag">{card.tag}</p>
+              <h3>{card.title}</h3>
+              <p>{card.summary}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="split wrap section"
+        aria-labelledby="ai-title"
+      >
+        <figure className="reveal">
+          <img
+            src={howIWork.image.src}
+            srcSet={howIWork.image.srcSet}
+            sizes="(max-width: 820px) 100vw, 50vw"
+            alt={howIWork.image.alt}
+            width={1600}
+            height={1066}
+            loading="lazy"
+          />
+        </figure>
+        <div>
+          <h2
+            id="ai-title"
+            className="kicker"
+          >
+            {howIWork.title}
+          </h2>
+          <p className="big-quote">{howIWork.quote}</p>
+          <p>{howIWork.body}</p>
+        </div>
+      </section>
+
+      <section
+        id="projects"
+        className="wrap section"
+        aria-labelledby="projects-title"
+      >
+        <h2
+          id="projects-title"
+          className="kicker"
+        >
+          Personal projects
+        </h2>
+        <ul className="list">
+          {projects.map((project) => (
+            <li
+              className="reveal"
+              key={project.name}
+            >
+              <h3>{project.name}</h3>
+              <p>{project.summary}</p>
+              {project.status && <span className="pill">{project.status}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section
+        id="leadership"
+        className="wrap section narrow"
+        aria-labelledby="leadership-title"
+      >
+        <h2
+          id="leadership-title"
+          className="kicker"
+        >
+          {leadership.title}
+        </h2>
+        {leadership.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        <p className="muted">{leadership.credentials}</p>
+      </section>
+
+      <section
+        className="cta wrap section"
+        aria-labelledby="cta-title"
+      >
+        <h2 id="cta-title">{closing.title}</h2>
+        <div className="actions">
+          <a
+            className="btn"
+            href={closing.contactHref}
+          >
+            Get in touch
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
