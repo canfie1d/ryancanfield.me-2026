@@ -1,12 +1,14 @@
 # Gameplay Contract
 
-This document is the source of truth for the portfolio game's user-visible behavior.
+This document is the source of truth for the playground game's (`/play`) user-visible behavior.
 Code, content, persistence, and tests must agree with it.
 
 ## Identity and progress
 
 - A username is a lookup key for saved progress, not a security boundary.
 - Anyone who knows a username may load that progress. This is acceptable for this application.
+- Only this site may save, add to, or delete progress. Write endpoints refuse other origins,
+  usernames outside `[A-Za-z0-9_-]{1,64}`, and bodies over 16 KB (`src/server/gameWrites.ts`).
 - Local progress remains usable when remote persistence is unavailable.
 - Loading saved progress must not silently replace newer local progress with an older snapshot.
 

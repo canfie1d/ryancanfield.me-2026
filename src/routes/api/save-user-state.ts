@@ -1,60 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getStore } from "@netlify/blobs";
+import { ok, readGameWrite, reject } from "~/server/gameWrites";
 import type { UserStateBlob } from "~/types/userState";
 
-const headers = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "Origin, X-Requested-With, Content-Type, Accept",
-  "Content-Type": "application/json",
-  "Access-Control-Allow-Methods": "*",
-};
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+const stringList = (value: unknown): string[] =>
+  Array.isArray(value) ? value.filter((v): v is string => typeof v === "string").slice(0, 200) : [];
 
 export const Route = createFileRoute("/api/save-user-state")({
   server: {
     handlers: {
       POST: async ({ request }: { request: Request }) => {
         try {
-          const body = (await request.json()) as { username: string } & UserStateBlob;
-          const {
-            username,
-            inventory,
-            gameProgress,
-            placedItems,
-            signetMessage,
-            journeyAbandoned,
-            contentDiscovery,
-          } = body;
+          const result = await readGameWrite(request);
+          if ("error" in result) return result.error;
+          const { username, inventory, gameProgress, placedItems, signetMessage, journeyAbandoned, contentDiscovery } =
+            result.body;
 
-          if (!username || !inventory || !gameProgress) {
-            return Response.json(
-              { msg: "Missing required fields" },
-              { status: 400, headers }
-            );
+          if (!isObject(inventory) || !isObject(gameProgress)) {
+            return reject(400, "Missing required fields");
           }
 
-          const payload: UserStateBlob = {
+          const discovery = isObject(contentDiscovery) ? contentDiscovery : {};
+          const payload = {
             inventory,
             gameProgress,
-            placedItems: placedItems ?? {},
-            signetMessage: signetMessage ?? "",
-            journeyAbandoned: journeyAbandoned ?? false,
-            contentDiscovery: contentDiscovery ?? {
-              viewedCaseStudyIds: [],
-              viewedArticleIds: [],
+            placedItems: isObject(placedItems) ? placedItems : {},
+            signetMessage: typeof signetMessage === "string" ? signetMessage.slice(0, 2000) : "",
+            journeyAbandoned: journeyAbandoned === true,
+            contentDiscovery: {
+              viewedCaseStudyIds: stringList(discovery.viewedCaseStudyIds),
+              viewedArticleIds: stringList(discovery.viewedArticleIds),
             },
-          };
+          } as UserStateBlob;
 
-          const userStateStore = getStore({ name: "user-state" });
-          await userStateStore.setJSON(username, payload);
-
-          return Response.json({ msg: "User state saved" }, { headers });
+          await getStore({ name: "user-state" }).setJSON(username as string, payload);
+          return ok("User state saved");
         } catch (err) {
           console.error(err);
-          return Response.json(
-            { msg: "Internal error" },
-            { status: 500, headers }
-          );
+          return reject(500, "Internal error");
         }
       },
     },

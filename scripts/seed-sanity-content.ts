@@ -553,12 +553,12 @@ async function seedAboutLoreFix() {
 async function seedSiteSettings() {
   const doc = {
     _type: "siteSettings",
-    siteTitle: "Ryan Canfield – Seattle-based software engineering leader",
+    siteTitle: "Ryan Canfield | Applied AI engineer in Seattle",
     metaDescription:
-      "Seattle-based software engineering leader at ASMBL, specializing in impactful solutions with a focus on equity, accessibility, and sustainability. Beyond the code, interests include skateboarding, woodworking, and creative tinkering.",
+      "Applied AI engineer building agentic systems and the products around them. Based in Seattle.",
     ogTitle: "Ryan Canfield",
     ogDescription:
-      "Seattle-based software engineering leader at ASMBL, specializing in impactful solutions with a focus on equity, accessibility, and sustainability.",
+      "Applied AI engineer building agentic systems and the products around them. Based in Seattle.",
     ogUrl: "https://ryancanfield.me",
     identityUrl: "https://ryancanfield.netlify.app",
   };
