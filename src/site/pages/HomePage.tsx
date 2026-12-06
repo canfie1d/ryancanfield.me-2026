@@ -10,18 +10,10 @@ import {
 import { Prose } from "~/site/components/Prose";
 import { broll } from "~/site/content/broll";
 import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
-import { projectMedia } from "~/site/content/projectMedia";
 import { portrait, RESUME_URL } from "~/site/content/home";
 
 const LINKEDIN_RECOMMENDATIONS =
   "https://www.linkedin.com/in/ryanmcanfield/details/recommendations/";
-
-/** One screen from each of three products, for the hero. */
-const heroScreens = [
-  projectMedia.offset?.screens[0],
-  projectMedia.panside?.screens[0],
-  projectMedia["pause-reset"]?.screens[1],
-].filter((screen) => screen !== undefined);
 
 export function HomePage({
   hero,
@@ -53,11 +45,9 @@ export function HomePage({
             <figure className="hero-photo back" aria-hidden="true">
               <img src={broll.team[1]} alt="" loading="lazy" />
             </figure>
-            {heroScreens[0] && (
-              <div className="hero-photo screen-card" aria-hidden="true">
-                <img src={heroScreens[0].src} alt="" loading="lazy" />
-              </div>
-            )}
+            <figure className="hero-photo inset" aria-hidden="true">
+              <img src={broll.speaking} alt="" loading="lazy" />
+            </figure>
           </div>
         }
       >

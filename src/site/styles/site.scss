@@ -2501,3 +2501,32 @@ p.band-lede {
   opacity: 0.8;
   object-position: 70% center;
 }
+
+// Home hero, all photos: the office shot leads, a softened desk photo sits
+// behind, and the talk overlaps the corner.
+.hero-photo.inset {
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  border: 4px solid color-mix(in srgb, var(--p-bg) 70%, #fff);
+  border-radius: 14px;
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 60%);
+  rotate: -3deg;
+  animation-delay: 0.3s;
+
+  img {
+    object-position: center 40%;
+    filter: saturate(0.85);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero-photo.inset img {
+    animation: hero-zoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
