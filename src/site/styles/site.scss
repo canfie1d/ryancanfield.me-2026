@@ -2468,3 +2468,13 @@ p.band-lede {
   width: 30%;
   bottom: 2%;
 }
+
+// Wide cards (no phone frame or app window) read small at phone sizes.
+.collage-item.c0:not(:has(.phone, .window)) {
+  width: 68%;
+}
+
+.collage-item.c1:not(:has(.phone, .window)),
+.collage-item.c2:not(:has(.phone, .window)) {
+  width: 52%;
+}
