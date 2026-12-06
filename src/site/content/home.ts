@@ -128,7 +128,7 @@ export const leadership = {
 
 /** The resume PDF in Sanity. Replace the file in the Profile to update it. */
 export const RESUME_URL =
-  "https://cdn.sanity.io/files/8tzt6p0y/production/6de19495fc20faf5b6f2c6ab66b53b23edc30b72.pdf?dl=Ryan-Canfield-Resume.pdf";
+  "https://cdn.sanity.io/files/8tzt6p0y/production/5e1ba1e4a9b01f318729bc602e42c74fb3da78a8.pdf?dl=Ryan-Canfield-Resume.pdf";
 
 export const closing = {
   title: "Hiring for an applied AI or senior engineering role?",
