@@ -125,7 +125,7 @@ export const leadership = {
   ],
   credentials: [
     "Claude Certified Architect (CCA-F), Anthropic",
-    "Expert witness, 2024",
+    "Expert witness in two software delivery disputes, 2024. I audited each codebase against industry standards and what was promised, and wrote the expert report.",
     "Interface design featured in the CES keynote, 2018",
   ],
 } as const;
@@ -138,7 +138,7 @@ export const education = [
 /** One credential per line in Sanity; older text separated them with periods. */
 export const splitCredentials = (text: string) =>
   text
-    .split(/\n|(?<=\.)\s+/)
+    .split(/\n/)
     .map((line) => line.trim().replace(/\.$/, ""))
     .filter(Boolean);
 
