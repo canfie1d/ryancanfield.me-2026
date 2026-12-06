@@ -30,3 +30,6 @@ NOTES.md
 # Banned words and client names for scripts/check-copy.ts. Never commit.
 copy-rules.local.json
 .lighthouseci/
+
+# Draft content for staging builds (scripts/snapshot-drafts.ts). Never commit.
+src/site/cms/snapshot.json

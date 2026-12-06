@@ -1,6 +1,6 @@
 import { createClient } from "@sanity/client";
 
-/** Published content only. Drafts never reach the site. */
+/** Published content only. Drafts never reach the live site. */
 const client = createClient({
   projectId: "8tzt6p0y",
   dataset: "production",
@@ -8,6 +8,16 @@ const client = createClient({
   useCdn: true,
   perspective: "published",
 });
+
+/** True in a staging build, which reads saved drafts (see scripts/snapshot-drafts.ts). */
+export const STAGING = import.meta.env.VITE_CMS_SNAPSHOT === "drafts";
+
+function fetchCms<T>(query: string, params: Record<string, unknown> = {}) {
+  if (STAGING) {
+    return import("./snapshot").then((m) => m.snapshotFetch<T>(query, params));
+  }
+  return client.fetch<T>(query, params);
+}
 
 type Span = { _type: string; _key: string; text?: string; marks?: string[] };
 type Block = {
@@ -77,40 +87,63 @@ export type HomeProfile = {
   credentials?: string;
   closingTitle?: string;
 };
+export type EssayCard = {
+  slug: string;
+  title: string;
+  dek?: string;
+  publishedAt?: string;
+};
+export type CodeBlock = {
+  _type: "codeBlock";
+  _key: string;
+  language?: string;
+  code?: string;
+};
+export type Essay = EssayCard & { body?: (Block | CodeBlock)[] };
+
 export type Profile = {
   about: Prose;
   principles?: { _key: string; title: string; body: string }[];
 };
 
 const card = `"slug": slug.current, title, tag, cardSummary, featured`;
+const essayCard = `"slug": slug.current, title, dek, publishedAt`;
 const projectCard = `"slug": slug.current, title, status, cardSummary`;
 
 export const cms = {
   caseStudies: () =>
-    client.fetch<CaseStudyCard[]>(
+    fetchCms<CaseStudyCard[]>(
       `*[_type == "clientCaseStudy"] | order(order asc) { ${card} }`,
     ),
   caseStudy: (slug: string) =>
-    client.fetch<CaseStudy | null>(
+    fetchCms<CaseStudy | null>(
       `*[_type == "clientCaseStudy" && slug.current == $slug][0] { ..., ${card} }`,
       { slug },
     ),
   projects: () =>
-    client.fetch<ProjectCard[]>(
+    fetchCms<ProjectCard[]>(
       `*[_type == "personalProject"] | order(order asc) { ${projectCard} }`,
     ),
   project: (slug: string) =>
-    client.fetch<Project | null>(
+    fetchCms<Project | null>(
       `*[_type == "personalProject" && slug.current == $slug][0] { ..., ${projectCard} }`,
       { slug },
     ),
   homeProfile: () =>
-    client.fetch<HomeProfile | null>(
+    fetchCms<HomeProfile | null>(
       `*[_type == "profile"][0] { headline, lede, location, stats[] { _key, value, label }, aiQuote, aiBody, leadership, credentials, closingTitle }`,
     ),
-  roles: () => client.fetch<Role[]>(`*[_type == "role"] | order(order asc)`),
-  profile: () =>
-    client.fetch<Profile | null>(
-      `*[_type == "profile"][0] { about, principles }`,
+  essays: () =>
+    fetchCms<EssayCard[]>(
+      `*[_type == "essay"] | order(publishedAt desc) { ${essayCard} }`,
     ),
+  essay: (slug: string) =>
+    fetchCms<Essay | null>(
+      `*[_type == "essay" && slug.current == $slug][0] { ${essayCard}, body }`,
+      { slug },
+    ),
+  hasEssays: () => fetchCms<boolean>(`count(*[_type == "essay"]) > 0`),
+  roles: () => fetchCms<Role[]>(`*[_type == "role"] | order(order asc)`),
+  profile: () =>
+    fetchCms<Profile | null>(`*[_type == "profile"][0] { about, principles }`),
 };

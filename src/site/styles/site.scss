@@ -594,3 +594,69 @@ figure {
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+// Writing
+
+.essay-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.essay {
+  h2 {
+    margin-top: 2.5rem;
+  }
+
+  blockquote {
+    margin: 1.5rem 0;
+    padding-left: 1.2rem;
+    border-left: 2px solid var(--accent);
+    color: var(--muted);
+  }
+}
+
+.code {
+  overflow-x: auto;
+  padding: 1.2rem;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+// Staging build only (see StagingBar)
+
+::highlight(flag) {
+  background-color: #ffe066;
+  color: #232a31;
+}
+
+.staging-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
+  border-top: 2px solid #e0b100;
+  background: var(--bg);
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+  }
+}
