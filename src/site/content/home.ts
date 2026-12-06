@@ -65,7 +65,7 @@ export const clientWork: readonly WorkCard[] = [
     tag: "Solo rebuild",
     title: "Global shuttle platform",
     summary:
-      "Rebuilt alone for a Fortune 5 technology company. Campuses in nine regions and about 20,000 daily users.",
+      "I rebuilt it alone for a Fortune 5 technology company: campuses in nine regions and about 20,000 daily users.",
   },
 ];
 
