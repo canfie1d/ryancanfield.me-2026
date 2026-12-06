@@ -35,7 +35,19 @@ export function HomePage({
 }: HomeContent) {
   return (
     <>
-      <Band aside={<Collage screens={heroScreens} eager />}>
+      <Band
+        aside={<Collage screens={heroScreens} eager />}
+        below={
+          <ul className="band-stats" aria-label="Results">
+            {stats.map((stat) => (
+              <li key={stat.value}>
+                <b>{stat.value}</b>
+                <span>{stat.label}</span>
+              </li>
+            ))}
+          </ul>
+        }
+      >
         <h1 className="h1-hero">{hero.title}</h1>
         <p className="band-lede">{hero.lede}</p>
         <p className="band-lede">{hero.location}</p>
@@ -48,15 +60,6 @@ export function HomePage({
           </a>
         </div>
       </Band>
-
-      <section className="proof wrap" aria-label="Results">
-        {stats.map((stat) => (
-          <p className="stat" key={stat.value}>
-            <b>{stat.value}</b>
-            <span>{stat.label}</span>
-          </p>
-        ))}
-      </section>
 
       <section id="work" className="wrap section" aria-labelledby="work-title">
         <h2 id="work-title" className="section-head">

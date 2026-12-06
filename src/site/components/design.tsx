@@ -75,12 +75,15 @@ export function Band({
   children,
   compact,
   className = "",
+  below,
 }: {
   theme?: Theme;
   aside?: ReactNode;
   children: ReactNode;
   compact?: boolean;
   className?: string;
+  /** Full-width content along the bottom of the band. */
+  below?: ReactNode;
 }) {
   return (
     <header
@@ -91,6 +94,7 @@ export function Band({
         <div className="band-text">{children}</div>
         {aside && <div className="band-aside">{aside}</div>}
       </div>
+      {below && <div className="wrap band-below">{below}</div>}
     </header>
   );
 }
