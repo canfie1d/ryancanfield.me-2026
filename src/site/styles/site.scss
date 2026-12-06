@@ -37,6 +37,18 @@
   --line: #313a44;
 }
 
+@mixin when-dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @content;
+    }
+  }
+
+  :root[data-theme="dark"] & {
+    @content;
+  }
+}
+
 :root {
   @include light;
 
@@ -245,15 +257,47 @@ figure {
 }
 
 .theme-switch {
-  min-height: 2.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
   margin-left: auto;
-  padding: 0 1rem;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: none;
   color: var(--text);
-  font: 500 0.85rem var(--sans);
   cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // Light mode offers the moon; dark mode offers the sun.
+  .icon-sun {
+    display: none;
+  }
+
+  @include when-dark {
+    .icon-moon {
+      display: none;
+    }
+
+    .icon-sun {
+      display: block;
+    }
+  }
 }
 
 // Buttons
@@ -468,17 +512,6 @@ code {
 // Shared page design (components/design.tsx). Bands take a palette through
 // --p-* variables: a product's own colors, or the site's near-black and cobalt.
 
-@mixin when-dark {
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) & {
-      @content;
-    }
-  }
-
-  :root[data-theme="dark"] & {
-    @content;
-  }
-}
 
 .band {
   overflow: hidden;

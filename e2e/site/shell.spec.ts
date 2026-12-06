@@ -48,7 +48,7 @@ test.describe("Portfolio shell", () => {
   test("remembers the chosen theme", async ({ page }) => {
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/", { waitUntil: "networkidle" });
-    await page.getByRole("button", { name: "Switch light or dark" }).click();
+    await page.getByRole("button", { name: "Switch light or dark mode" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
