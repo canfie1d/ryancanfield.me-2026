@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 for (const [label, path] of [
   ["Work", "/work"],
   ["Experience", "/experience"],
-  ["About", "/about"],
   ["Contact", "/contact"],
 ] as const) {
   test(`the ${label} page opens from the main menu`, async ({ page }) => {
@@ -55,10 +54,15 @@ test("Get in touch goes to the contact page", async ({ page }) => {
   await expect(page).toHaveURL(/\/contact\/?$/);
 });
 
-test("the resume link points to the PDF", async ({ page }) => {
-  await page.goto("/");
-  const link = page
-    .getByRole("navigation", { name: "Main" })
-    .getByRole("link", { name: "Resume" });
+test("the Experience page links to the resume PDF", async ({ page }) => {
+  await page.goto("/experience");
+  const link = page.getByRole("link", { name: "Resume (PDF)" });
   await expect(link).toHaveAttribute("href", /cdn\.sanity\.io\/files\/.+\.pdf/);
+});
+
+test("About lives on the home page", async ({ page }) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { level: 2, name: "About" }),
+  ).toBeVisible();
 });

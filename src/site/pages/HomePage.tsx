@@ -1,8 +1,27 @@
 import type { HomeContent } from "~/site/cms/home";
+import {
+  Band,
+  Collage,
+  LeadCards,
+  SideHeadings,
+  siteTheme,
+  Statement,
+  themeVars,
+} from "~/site/components/design";
+import { Prose } from "~/site/components/Prose";
+import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
+import { projectMedia } from "~/site/content/projectMedia";
 import { RESUME_URL } from "~/site/content/home";
 
 const LINKEDIN_RECOMMENDATIONS =
   "https://www.linkedin.com/in/ryanmcanfield/details/recommendations/";
+
+/** One screen from each of three products, for the hero. */
+const heroScreens = [
+  projectMedia.offset?.screens[0],
+  projectMedia.panside?.screens[0],
+  projectMedia["pause-reset"]?.screens[1],
+].filter((screen) => screen !== undefined);
 
 export function HomePage({
   hero,
@@ -12,39 +31,24 @@ export function HomePage({
   projects,
   leadership,
   testimonials,
+  about,
   closing,
 }: HomeContent) {
   return (
     <>
-      <section className="hero wrap" aria-labelledby="hero-title">
-        <div className="hero-text">
-          <h1 id="hero-title">{hero.title}</h1>
-          <p className="lede">{hero.lede}</p>
-          <p className="lede">{hero.location}</p>
-          <div className="actions">
-            <a className="btn" href="#work">
-              See the work
-            </a>
-            <a className="btn ghost" href={closing.contactHref}>
-              Get in touch
-            </a>
-            <a className="btn ghost" href={RESUME_URL}>
-              Resume (PDF)
-            </a>
-          </div>
+      <Band aside={<Collage screens={heroScreens} eager />}>
+        <h1 className="h1-hero">{hero.title}</h1>
+        <p className="band-lede">{hero.lede}</p>
+        <p className="band-lede">{hero.location}</p>
+        <div className="actions">
+          <a className="btn" href="#work">
+            See the work
+          </a>
+          <a className="btn ghost" href={RESUME_URL}>
+            Resume (PDF)
+          </a>
         </div>
-        <figure className="hero-img">
-          <img
-            src={hero.image.src}
-            srcSet={hero.image.srcSet}
-            sizes="(max-width: 820px) 100vw, 40vw"
-            alt={hero.image.alt}
-            width={1600}
-            height={1066}
-            fetchPriority="high"
-          />
-        </figure>
-      </section>
+      </Band>
 
       <section className="proof wrap" aria-label="Results">
         {stats.map((stat) => (
@@ -56,102 +60,105 @@ export function HomePage({
       </section>
 
       <section id="work" className="wrap section" aria-labelledby="work-title">
-        <h2 id="work-title" className="kicker">
+        <h2 id="work-title" className="section-head">
           Client work
         </h2>
-        <div className="cards">
-          {clientWork.map((card) => (
-            <article
-              className={card.featured ? "card big reveal" : "card reveal"}
-              key={card.title}
-            >
-              {card.featured && (
-                <div className="gates" aria-hidden="true">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </div>
-              )}
-              <p className="tag">{card.tag}</p>
-              <h3>
-                {card.href ? (
-                  <a className="card-link" href={card.href}>
-                    {card.title}
-                  </a>
-                ) : (
-                  card.title
-                )}
-              </h3>
-              <p>{card.summary}</p>
-            </article>
+        <div className="work-rows">
+          {clientWork.map((card, i) => (
+            <CaseStudyRow
+              key={card.slug}
+              slug={card.slug}
+              tag={card.tag}
+              title={card.title}
+              summary={card.summary}
+              href={card.href}
+              flip={i % 2 === 1}
+            />
           ))}
         </div>
       </section>
 
-      <section className="split wrap section" aria-labelledby="ai-title">
-        <figure className="reveal">
-          <img
-            src={howIWork.image.src}
-            srcSet={howIWork.image.srcSet}
-            sizes="(max-width: 820px) 100vw, 50vw"
-            alt={howIWork.image.alt}
-            width={1600}
-            height={1066}
-            loading="lazy"
-          />
-        </figure>
-        <div>
-          <h2 id="ai-title" className="kicker">
-            {howIWork.title}
-          </h2>
-          <p className="big-quote">{howIWork.quote}</p>
-          <p>{howIWork.body}</p>
-        </div>
-      </section>
+      <Statement id="ai-title" title={howIWork.title}>
+        <p>{howIWork.quote}</p>
+        <p className="statement-body">{howIWork.body}</p>
+      </Statement>
 
       <section
         id="projects"
         className="wrap section"
         aria-labelledby="projects-title"
       >
-        <h2 id="projects-title" className="kicker">
+        <h2 id="projects-title" className="section-head">
           Personal projects
         </h2>
-        <ul className="list">
+        <div className="tiles">
           {projects.map((project) => (
-            <li className="reveal" key={project.name}>
-              <h3>
-                {project.href ? (
-                  <a href={project.href}>{project.name}</a>
-                ) : (
-                  project.name
-                )}
-              </h3>
-              <p>{project.summary}</p>
-              {project.status && <span className="pill">{project.status}</span>}
-            </li>
+            <ProjectTile
+              key={project.slug}
+              slug={project.slug}
+              name={project.name}
+              summary={project.summary}
+              status={project.status}
+              href={project.href}
+            />
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section
-        id="leadership"
-        className="wrap section narrow"
-        aria-labelledby="leadership-title"
-      >
-        <h2 id="leadership-title" className="kicker">
-          {leadership.title}
-        </h2>
-        {leadership.paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-        <p className="muted">{leadership.credentials}</p>
+      <section id="about" className="about wrap" aria-labelledby="about-title">
+        <figure className="about-photo reveal">
+          <img
+            src={howIWork.image.src}
+            srcSet={howIWork.image.srcSet}
+            sizes="(max-width: 820px) 100vw, 40vw"
+            alt={howIWork.image.alt}
+            width={1600}
+            height={1066}
+            loading="lazy"
+          />
+        </figure>
+        <div className="about-text">
+          <h2 id="about-title" className="section-head">
+            About
+          </h2>
+          {about.body.length ? (
+            <Prose value={about.body} />
+          ) : (
+            <p>{hero.lede}</p>
+          )}
+        </div>
       </section>
+
+      <LeadCards
+        id="principles-title"
+        title="How I work"
+        items={about.principles.map((item) => ({
+          key: item._key,
+          lead: item.title,
+          body: <p>{item.body}</p>,
+        }))}
+      />
+
+      <SideHeadings
+        sections={[
+          {
+            key: "leadership",
+            title: leadership.title,
+            content: (
+              <>
+                {leadership.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <p className="muted">{leadership.credentials}</p>
+              </>
+            ),
+          },
+        ]}
+      />
 
       {testimonials.length > 0 && (
         <section className="wrap section" aria-labelledby="testimonials-title">
-          <h2 id="testimonials-title" className="kicker">
+          <h2 id="testimonials-title" className="section-head">
             From people I’ve worked with
           </h2>
           <div className="testimonials">
@@ -174,12 +181,21 @@ export function HomePage({
         </section>
       )}
 
-      <section className="cta wrap section" aria-labelledby="cta-title">
-        <h2 id="cta-title">{closing.title}</h2>
-        <div className="actions">
-          <a className="btn" href={closing.contactHref}>
-            Get in touch
-          </a>
+      <section
+        className="band-cta"
+        aria-labelledby="cta-title"
+        style={themeVars(siteTheme)}
+      >
+        <div className="wrap">
+          <h2 id="cta-title">{closing.title}</h2>
+          <div className="actions">
+            <a className="btn accent-btn" href={closing.contactHref}>
+              Get in touch
+            </a>
+            <a className="btn ghost" href={closing.linkedin}>
+              LinkedIn
+            </a>
+          </div>
         </div>
       </section>
     </>

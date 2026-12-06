@@ -11,12 +11,14 @@ const plainParagraphs = (prose: Prose) =>
  * to the approved copy in content/home.ts, so the page is never empty.
  */
 export async function loadHome() {
-  const [profile, caseStudies, projects, testimonials] = await Promise.all([
-    cms.homeProfile(),
-    cms.caseStudies(),
-    cms.projects(),
-    cms.testimonials(),
-  ]);
+  const [profile, caseStudies, projects, testimonials, about] =
+    await Promise.all([
+      cms.homeProfile(),
+      cms.caseStudies(),
+      cms.projects(),
+      cms.testimonials(),
+      cms.profile(),
+    ]);
   const p: HomeProfile = profile ?? {};
   return {
     hero: {
@@ -28,6 +30,7 @@ export async function loadHome() {
     stats: p.stats?.length ? p.stats : fallback.stats,
     clientWork: caseStudies.length
       ? caseStudies.map((study) => ({
+          slug: study.slug,
           tag: study.tag ?? "",
           title: study.title,
           summary: study.cardSummary ?? "",
@@ -42,6 +45,7 @@ export async function loadHome() {
     },
     projects: projects.length
       ? projects.map((project) => ({
+          slug: project.slug,
           name: project.title,
           summary: project.cardSummary ?? "",
           status: project.status,
@@ -57,6 +61,11 @@ export async function loadHome() {
     },
     // Only what Ryan has approved and published. No fallback.
     testimonials,
+    // About lives on the home page. Empty until Ryan publishes the profile.
+    about: {
+      body: about?.about ?? [],
+      principles: about?.principles ?? [],
+    },
     closing: {
       ...fallback.closing,
       title: p.closingTitle ?? fallback.closing.title,

@@ -37,6 +37,7 @@ export const stats: readonly Stat[] = [
 ];
 
 export type WorkCard = {
+  slug: string;
   tag: string;
   title: string;
   summary: string;
@@ -45,6 +46,7 @@ export type WorkCard = {
 
 export const clientWork: readonly WorkCard[] = [
   {
+    slug: "asdlc",
     tag: "Agentic systems",
     title: "ASDLC: an agentic software development lifecycle",
     summary:
@@ -52,12 +54,14 @@ export const clientWork: readonly WorkCard[] = [
     featured: true,
   },
   {
+    slug: "pharma-sync",
     tag: "Healthcare integration",
     title: "Pharmaceutical data sync",
     summary:
       "Two-way sync between compounding software and Dynamics 365, where every record had to arrive and every change had to be traceable.",
   },
   {
+    slug: "shuttle",
     tag: "Solo rebuild",
     title: "Global shuttle platform",
     summary:
@@ -77,27 +81,36 @@ export const howIWork = {
   },
 } as const;
 
-export type Project = { name: string; summary: string; status?: string };
+export type Project = {
+  slug: string;
+  name: string;
+  summary: string;
+  status?: string;
+};
 
 export const projects: readonly Project[] = [
   {
+    slug: "panside",
     name: "Panside",
     summary:
       "An AI chef drafts the week's dinners and the household shops from one list. It started as Roux, a tool for my own family.",
     status: "Closed beta",
   },
   {
+    slug: "offset",
     name: "Offset Spending",
     summary:
       "A shared-costs app for couples, roommates and any household. Shared spending is found and split, and the fewest payments settle the month. It started as Mort, a tool for my own household.",
     status: "Closed beta",
   },
   {
+    slug: "quorum",
     name: "Quorum",
     summary:
       "Seat AI coworkers at a round table. Quorum writes them into your repo as Claude Code subagents, hooks and config.",
   },
   {
+    slug: "pause-reset",
     name: "pause:reset",
     summary:
       "A reflection app for people who can't find time during the week, then can't remember what to reflect on by the weekend. Eight years in the making.",

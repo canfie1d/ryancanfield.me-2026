@@ -9,6 +9,7 @@ vi.mock("./client", () => ({
     caseStudies: vi.fn(),
     projects: vi.fn(),
     testimonials: vi.fn(),
+    profile: vi.fn(),
   },
 }));
 
@@ -18,6 +19,7 @@ describe("loadHome", () => {
     vi.mocked(cms.caseStudies).mockResolvedValue([]);
     vi.mocked(cms.projects).mockResolvedValue([]);
     vi.mocked(cms.testimonials).mockResolvedValue([]);
+    vi.mocked(cms.profile).mockResolvedValue(null);
   });
 
   it("uses the approved copy while nothing is published", async () => {
@@ -52,6 +54,7 @@ describe("loadHome", () => {
     expect(home.leadership.paragraphs).toEqual(["Led things."]);
     expect(home.clientWork).toEqual([
       {
+        slug: "asdlc",
         tag: "Agentic systems",
         title: "ASDLC",
         summary: "",

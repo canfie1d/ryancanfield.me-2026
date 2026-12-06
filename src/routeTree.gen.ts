@@ -35,7 +35,6 @@ import { Route as ApiGetAchievementsRouteImport } from './routes/api/get-achieve
 import { Route as ApiDeleteAchievementsRouteImport } from './routes/api/delete-achievements'
 import { Route as ApiAddAchievementRouteImport } from './routes/api/add-achievement'
 import { Route as SiteExperienceRouteImport } from './routes/_site.experience'
-import { Route as SiteAboutRouteImport } from './routes/_site.about'
 import { Route as PlayWorkIndexRouteImport } from './routes/play.work.index'
 import { Route as SiteWritingIndexRouteImport } from './routes/_site.writing.index'
 import { Route as SiteWorkIndexRouteImport } from './routes/_site.work.index'
@@ -176,11 +175,6 @@ const SiteExperienceRoute = SiteExperienceRouteImport.update({
   path: '/experience',
   getParentRoute: () => SiteRoute,
 } as any)
-const SiteAboutRoute = SiteAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => SiteRoute,
-} as any)
 const PlayWorkIndexRoute = PlayWorkIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -231,7 +225,6 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/': typeof SiteIndexRoute
   '/play': typeof PlayRouteWithChildren
-  '/about': typeof SiteAboutRoute
   '/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
@@ -266,7 +259,6 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/$': typeof SplatRoute
-  '/about': typeof SiteAboutRoute
   '/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
@@ -304,7 +296,6 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/_site': typeof SiteRouteWithChildren
   '/play': typeof PlayRouteWithChildren
-  '/_site/about': typeof SiteAboutRoute
   '/_site/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
@@ -344,7 +335,6 @@ export interface FileRouteTypes {
     | '/$'
     | '/'
     | '/play'
-    | '/about'
     | '/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
@@ -379,7 +369,6 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$'
-    | '/about'
     | '/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
@@ -416,7 +405,6 @@ export interface FileRouteTypes {
     | '/$'
     | '/_site'
     | '/play'
-    | '/_site/about'
     | '/_site/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
@@ -649,13 +637,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SiteExperienceRouteImport
       parentRoute: typeof SiteRoute
     }
-    '/_site/about': {
-      id: '/_site/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof SiteAboutRouteImport
-      parentRoute: typeof SiteRoute
-    }
     '/play/work/': {
       id: '/play/work/'
       path: '/'
@@ -723,7 +704,6 @@ declare module '@tanstack/react-router' {
 }
 
 interface SiteRouteChildren {
-  SiteAboutRoute: typeof SiteAboutRoute
   SiteExperienceRoute: typeof SiteExperienceRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SiteContactThanksRoute: typeof SiteContactThanksRoute
@@ -736,7 +716,6 @@ interface SiteRouteChildren {
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
-  SiteAboutRoute: SiteAboutRoute,
   SiteExperienceRoute: SiteExperienceRoute,
   SiteIndexRoute: SiteIndexRoute,
   SiteContactThanksRoute: SiteContactThanksRoute,

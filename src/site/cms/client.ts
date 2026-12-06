@@ -92,6 +92,8 @@ export type EssayCard = {
   title: string;
   dek?: string;
   publishedAt?: string;
+  /** Plain text of the body, for reading time. */
+  text?: string;
 };
 export type CodeBlock = {
   _type: "codeBlock";
@@ -143,7 +145,7 @@ export const cms = {
     ),
   essays: () =>
     fetchCms<EssayCard[]>(
-      `*[_type == "essay"] | order(publishedAt desc) { ${essayCard} }`,
+      `*[_type == "essay"] | order(publishedAt desc) { ${essayCard}, "text": pt::text(body) }`,
     ),
   essay: (slug: string) =>
     fetchCms<Essay | null>(

@@ -6,14 +6,26 @@ import { CaseStudyPage } from "~/site/pages/CaseStudyPage";
 
 export const Route = createFileRoute("/_site/work/$slug")({
   loader: async ({ params }) => {
-    const study = await cms.caseStudy(params.slug);
+    const [study, all] = await Promise.all([
+      cms.caseStudy(params.slug),
+      cms.caseStudies(),
+    ]);
     if (!study) throw notFound();
-    return study;
+    const at = all.findIndex((s) => s.slug === study.slug);
+    const next = all.length > 1 ? all[(at + 1) % all.length] : undefined;
+    return {
+      study,
+      next: next && {
+        slug: next.slug,
+        title: next.title,
+        cardSummary: next.cardSummary,
+      },
+    };
   },
   head: ({ loaderData, params }) =>
     pageHead({
-      title: loaderData?.title,
-      description: loaderData?.cardSummary,
+      title: loaderData?.study.title,
+      description: loaderData?.study.cardSummary,
       path: `/work/${params.slug}`,
     }),
   notFoundComponent: () => (
@@ -23,6 +35,6 @@ export const Route = createFileRoute("/_site/work/$slug")({
     />
   ),
   component: function CaseStudy() {
-    return <CaseStudyPage study={Route.useLoaderData()} />;
+    return <CaseStudyPage {...Route.useLoaderData()} />;
   },
 });

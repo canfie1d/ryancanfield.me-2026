@@ -48,3 +48,9 @@
   autoLaunch = false
   # HTTPS certs (net-fn.pem, net-fn-key.pem) are generated locally by vite-plugin-mkcert
   # and gitignored. Omit [dev.https] so Netlify Dev works without them (e.g. deploy previews).
+
+# About moved onto the home page.
+[[redirects]]
+  from = "/about"
+  to = "/#about"
+  status = 301

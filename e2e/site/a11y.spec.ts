@@ -5,7 +5,7 @@ const PAGES = [
   "/",
   "/work",
   "/experience",
-  "/about",
+  "/writing",
   "/contact",
   "/contact/thanks",
 ];

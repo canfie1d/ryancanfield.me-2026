@@ -1,0 +1,104 @@
+import type { CSSProperties } from "react";
+import { Collage, Shot, themeVars } from "~/site/components/design";
+import { Diagram, hasDiagram } from "~/site/components/Diagram";
+import { defaultTheme, projectMedia } from "~/site/content/projectMedia";
+
+/** A case study as a wide row: words on one side, its diagram on the other. */
+export function CaseStudyRow({
+  slug,
+  tag,
+  title,
+  summary,
+  href,
+  flip,
+  meta,
+}: {
+  slug: string;
+  tag?: string;
+  title: string;
+  summary?: string;
+  href?: string;
+  flip?: boolean;
+  meta?: string;
+}) {
+  return (
+    <article className={`work-row${flip ? " flip" : ""}`}>
+      <div className="work-row-text reveal">
+        {tag && <p className="work-tag">{tag}</p>}
+        <h3>
+          {href ? (
+            <a className="card-link" href={href}>
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
+        {summary && <p>{summary}</p>}
+        {meta && <p className="muted small">{meta}</p>}
+        {href && (
+          <span className="more" aria-hidden="true">
+            Read the case study →
+          </span>
+        )}
+      </div>
+      {hasDiagram(slug) && (
+        <div className="work-row-media rise-in">
+          <Diagram slug={slug} />
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** A personal project as a tile in its product's colors, with its screen peeking in. */
+export function ProjectTile({
+  slug,
+  name,
+  summary,
+  status,
+  href,
+  wide,
+}: {
+  slug: string;
+  name: string;
+  summary?: string;
+  status?: string;
+  href?: string;
+  wide?: boolean;
+}) {
+  const media = projectMedia[slug];
+  const theme = media?.theme ?? defaultTheme;
+  const screen = media?.screens[0];
+  return (
+    <article
+      className={`project-tile${wide ? " wide" : ""}`}
+      style={themeVars(theme) as CSSProperties}
+    >
+      <div className="tile-text">
+        {status && <span className="badge">{status}</span>}
+        <h3>
+          {href ? (
+            <a className="card-link" href={href}>
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        {summary && <p>{summary}</p>}
+      </div>
+      {wide && media ? (
+        <div className="tile-collage">
+          <Collage screens={media.screens} />
+        </div>
+      ) : (
+        screen && (
+          <div className="tile-shot">
+            <Shot screen={screen} />
+          </div>
+        )
+      )}
+    </article>
+  );
+}
