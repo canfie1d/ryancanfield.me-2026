@@ -378,3 +378,26 @@ export function BigStats({
     </ul>
   );
 }
+
+/**
+ * Supporting photos: softened into the page so they add texture without
+ * competing with the text. Decorative, so they carry no alt text.
+ */
+export function Broll({
+  images,
+  variant = "strip",
+}: {
+  images: string[];
+  variant?: "strip" | "side";
+}) {
+  if (!images.length) return null;
+  return (
+    <div className={`broll broll-${variant}`} aria-hidden="true">
+      {images.map((src) => (
+        <div className="broll-item" key={src}>
+          <img src={src} alt="" loading="lazy" decoding="async" />
+        </div>
+      ))}
+    </div>
+  );
+}

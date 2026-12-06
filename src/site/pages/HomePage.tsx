@@ -1,6 +1,7 @@
 import type { HomeContent } from "~/site/cms/home";
 import {
   Band,
+  Broll,
   Collage,
   LeadCards,
   siteTheme,
@@ -8,6 +9,7 @@ import {
   themeVars,
 } from "~/site/components/design";
 import { Prose } from "~/site/components/Prose";
+import { broll } from "~/site/content/broll";
 import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
 import { projectMedia } from "~/site/content/projectMedia";
 import { RESUME_URL } from "~/site/content/home";
@@ -99,6 +101,10 @@ export function HomePage({
         </div>
       </section>
 
+      <div className="wrap">
+        <Broll images={[...broll.team]} />
+      </div>
+
       <section id="about" className="about wrap" aria-labelledby="about-title">
         <figure className="about-photo reveal">
           <img
@@ -135,9 +141,10 @@ export function HomePage({
 
       <section
         id="leadership"
-        className="wrap section leadership"
+        className="wrap section leadership with-broll"
         aria-labelledby="leadership-title"
       >
+        <Broll images={[broll.meeting]} variant="side" />
         <h2 id="leadership-title" className="section-head">
           {leadership.title}
         </h2>

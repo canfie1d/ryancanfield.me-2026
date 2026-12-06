@@ -1,5 +1,6 @@
 import type { Role } from "~/site/cms/client";
-import { Band } from "~/site/components/design";
+import { Band, Broll } from "~/site/components/design";
+import { broll } from "~/site/content/broll";
 import { Prose } from "~/site/components/Prose";
 import { education, hero, leadership, RESUME_URL } from "~/site/content/home";
 
@@ -62,6 +63,10 @@ export function ExperiencePage({ roles }: { roles: Role[] }) {
           </li>
         ))}
       </ol>
+
+      <div className="wrap">
+        <Broll images={[...broll.office]} />
+      </div>
 
       <div className="credentials wrap">
         <section aria-labelledby="credentials-title">
