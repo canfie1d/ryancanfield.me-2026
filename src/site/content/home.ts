@@ -126,6 +126,7 @@ export const leadership = {
   credentials: [
     "Claude Certified Architect (CCA-F), Anthropic",
     "Engineering Management certificate, LeadDev, 2023",
+    "Reverb training certificate, 2022",
     "Expert witness in two software delivery disputes, 2024. In each, I audited the codebase to see whether it met industry standards and did what the firm said it would, and wrote a report.",
     "Interface design featured in the CES keynote, 2018",
   ],
