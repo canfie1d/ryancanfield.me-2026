@@ -1262,8 +1262,19 @@ p.band-lede {
     transform: translateY(-6px);
   }
 
+  // Every screen starts turned and a little dim, then straightens and
+  // brightens on hover. --tilt-fix cancels a tilt baked into the image itself.
+  .tile-shot img {
+    transform: rotate(calc(-3deg + var(--tilt-fix, 0deg)));
+    filter: brightness(0.9) saturate(0.9);
+    transition:
+      transform 0.6s var(--ease),
+      filter 0.6s var(--ease);
+  }
+
   &:hover .tile-shot img {
-    transform: translateY(-10px) rotate(-1.5deg);
+    transform: translateY(-10px) rotate(var(--tilt-fix, 0deg));
+    filter: none;
   }
 
   .card-link {
@@ -1880,9 +1891,6 @@ p.band-lede {
   transform: translateY(-6px);
 }
 
-.tile-shot img {
-  transition: transform 0.6s var(--ease);
-}
 
 @supports (animation-timeline: view()) {
   .tile-shot img {
@@ -2324,4 +2332,9 @@ p.band-lede {
   .hero-photos {
     height: 24rem;
   }
+}
+
+// Offset Spending's capture is already turned about 2 degrees clockwise.
+.project-tile[data-slug="offset"] {
+  --tilt-fix: -2deg;
 }

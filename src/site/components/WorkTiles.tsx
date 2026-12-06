@@ -76,6 +76,7 @@ export function ProjectTile({
   return (
     <article
       className={`project-tile${wide ? " wide" : ""}`}
+      data-slug={slug}
       style={themeVars(theme) as CSSProperties}
     >
       <div className="tile-text">
