@@ -4,6 +4,7 @@ import { broll } from "~/site/content/broll";
 /** A photo for essays that have no code to show. */
 const essayPhotos: Record<string, string> = {
   "how-i-work-with-ai": broll.whiteboard,
+  "leading-while-writing-code": broll.team[1],
 };
 
 /** About 230 words a minute. */
