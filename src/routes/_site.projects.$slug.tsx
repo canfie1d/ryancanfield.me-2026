@@ -13,7 +13,14 @@ export const Route = createFileRoute("/_site/projects/$slug")({
     if (!project) throw notFound();
     const at = all.findIndex((p) => p.slug === project.slug);
     const next = all.length > 1 ? all[(at + 1) % all.length] : undefined;
-    return { project, next: next && { slug: next.slug, title: next.title } };
+    return {
+      project,
+      next: next && {
+        slug: next.slug,
+        title: next.title,
+        cardSummary: next.cardSummary,
+      },
+    };
   },
   head: ({ loaderData, params }) =>
     pageHead({
