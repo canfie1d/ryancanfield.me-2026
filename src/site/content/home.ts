@@ -124,9 +124,9 @@ export const leadership = {
     "I led the AI guild at ASMBL and wrote its charter. I also started the RFx Guild, where we built an LLM workflow to find, qualify and answer proposals, work usually done by a whole team.",
   ],
   credentials: [
-    "Claude Certified Architect (CCA-F), Anthropic",
+    "Claude Certified Architect (CCA-F), Anthropic, 2026",
     "Engineering Management certificate, LeadDev, 2023",
-    "Reverb training certificate, 2022",
+    "Management Training certificate, Reverb, 2022",
     "Expert witness in two software delivery disputes, 2024. In each, I audited the codebase to see whether it met industry standards and did what the firm said it would, and wrote a report.",
     "Interface design featured in the CES keynote, 2018",
   ],
