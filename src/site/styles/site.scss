@@ -302,7 +302,7 @@ figure {
 @keyframes rise {
   from {
     opacity: 0.2;
-    transform: translateY(28px);
+    translate: 0 28px;
   }
 }
 
@@ -621,10 +621,12 @@ p.band-lede {
   width: 80%;
 }
 
+// Scroll and entrance animations move "translate" and "scale" only, so hover
+// effects can use "transform" and still ease in and out.
 @keyframes settle {
   from {
     opacity: 0;
-    transform: translateY(60px) scale(0.94);
+    scale: 0.94;
   }
 }
 
@@ -646,7 +648,7 @@ p.band-lede {
 
 @keyframes drift-up {
   to {
-    transform: translateY(var(--drift, -20px));
+    translate: 0 var(--drift, -20px);
   }
 }
 
@@ -752,7 +754,8 @@ p.band-lede {
 @keyframes rise-grow {
   from {
     opacity: 0;
-    transform: translateY(70px) scale(0.92);
+    translate: 0 70px;
+    scale: 0.92;
   }
 }
 
@@ -1785,4 +1788,75 @@ p.band-lede {
 .leadership p {
   max-width: 46rem;
   font-size: 1.12rem;
+}
+
+// Hover motion. Every image that reacts to hover eases into place.
+.collage-item {
+  transition: transform 0.6s var(--ease);
+}
+
+.collage:hover,
+.project-tile:hover {
+  .c0 {
+    transform: translateY(-10px);
+  }
+
+  .c1 {
+    transform: translate(-14px, 6px) rotate(-3deg);
+  }
+
+  .c2 {
+    transform: translate(14px, 6px) rotate(3deg);
+  }
+}
+
+.stage img {
+  transition: transform 0.6s var(--ease);
+}
+
+.stage:hover img {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.work-row-media .diagram,
+.essay-row-media > * {
+  transition:
+    transform 0.6s var(--ease),
+    rotate 0.6s var(--ease);
+}
+
+.work-row:hover .work-row-media .diagram {
+  transform: scale(1.02);
+}
+
+.work-row:hover .essay-row-media > * {
+  rotate: 0deg;
+  transform: translateY(-6px);
+}
+
+.tile-shot img {
+  transition: transform 0.6s var(--ease);
+}
+
+@supports (animation-timeline: view()) {
+  .tile-shot img {
+    animation: rise-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+.code-window,
+.contents-sheet {
+  transition:
+    rotate 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.band-aside:hover {
+  .code-window,
+  .contents-sheet {
+    rotate: 0deg;
+    transform: translateY(-8px);
+  }
 }
