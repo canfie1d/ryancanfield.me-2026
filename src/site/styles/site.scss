@@ -1779,3 +1779,12 @@ p.band-lede {
     }
   }
 }
+
+.statement .statement-text p.statement-link {
+  margin-top: 1.5rem;
+  font: 500 1.1rem var(--sans);
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+}

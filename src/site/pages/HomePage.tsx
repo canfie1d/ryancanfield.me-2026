@@ -81,6 +81,11 @@ export function HomePage({
       <Statement id="ai-title" title={howIWork.title}>
         <p>{howIWork.quote}</p>
         <p className="statement-body">{howIWork.body}</p>
+        {howIWork.essayHref && (
+          <p className="statement-link">
+            <a href={howIWork.essayHref}>Read the full essay →</a>
+          </p>
+        )}
       </Statement>
 
       <section

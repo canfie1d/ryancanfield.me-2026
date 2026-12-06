@@ -6,18 +6,21 @@ const plainParagraphs = (prose: Prose) =>
     (block.children ?? []).map((span) => span.text ?? "").join(""),
   );
 
+const AI_ESSAY = "how-i-work-with-ai";
+
 /**
  * Home copy from published Sanity content. Anything not yet published falls back
  * to the approved copy in content/home.ts, so the page is never empty.
  */
 export async function loadHome() {
-  const [profile, caseStudies, projects, testimonials, about] =
+  const [profile, caseStudies, projects, testimonials, about, essays] =
     await Promise.all([
       cms.homeProfile(),
       cms.caseStudies(),
       cms.projects(),
       cms.testimonials(),
       cms.profile(),
+      cms.essays(),
     ]);
   const p: HomeProfile = profile ?? {};
   return {
@@ -42,6 +45,10 @@ export async function loadHome() {
       ...fallback.howIWork,
       quote: p.aiQuote ?? fallback.howIWork.quote,
       body: p.aiBody ?? fallback.howIWork.body,
+      // The long form, once it is published.
+      essayHref: essays.some((e) => e.slug === AI_ESSAY)
+        ? `/writing/${AI_ESSAY}`
+        : undefined,
     },
     projects: projects.length
       ? projects.map((project) => ({

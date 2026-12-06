@@ -10,6 +10,7 @@ vi.mock("./client", () => ({
     projects: vi.fn(),
     testimonials: vi.fn(),
     profile: vi.fn(),
+    essays: vi.fn(),
   },
 }));
 
@@ -20,6 +21,7 @@ describe("loadHome", () => {
     vi.mocked(cms.projects).mockResolvedValue([]);
     vi.mocked(cms.testimonials).mockResolvedValue([]);
     vi.mocked(cms.profile).mockResolvedValue(null);
+    vi.mocked(cms.essays).mockResolvedValue([]);
   });
 
   it("uses the approved copy while nothing is published", async () => {
