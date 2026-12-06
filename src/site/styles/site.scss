@@ -241,7 +241,8 @@ figure {
 }
 
 .site-name {
-  font-weight: 600;
+  font: 500 1.3rem / 1 var(--serif);
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
