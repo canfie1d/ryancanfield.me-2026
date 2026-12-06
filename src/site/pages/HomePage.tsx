@@ -43,10 +43,10 @@ export function HomePage({
               />
             </figure>
             <figure className="hero-photo back" aria-hidden="true">
-              <img src={broll.deskLaugh} alt="" />
+              <img src={broll.team[1]} alt="" />
             </figure>
             <figure className="hero-photo inset" aria-hidden="true">
-              <img src={broll.speaking} alt="" />
+              <img src={broll.team[2]} alt="" />
             </figure>
           </div>
         }
