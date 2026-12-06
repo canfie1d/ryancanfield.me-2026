@@ -2031,3 +2031,58 @@ p.band-lede {
     grid-template-columns: 1fr;
   }
 }
+
+// A section with its own full-width background, to break up long pages.
+.tone {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+  border-top: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(50% - 50vw);
+    background: var(--surface);
+  }
+
+  // Cards and panels inside a soft section sit on the page color.
+  & .lead-cards li,
+  &.lead-cards li,
+  & .stage,
+  & .text-panel {
+    background: var(--bg);
+  }
+}
+
+.tone-dark {
+  color: #e8ecf1;
+
+  &::before {
+    background: #151a22;
+  }
+
+  h2 {
+    color: #e8ecf1;
+  }
+
+  @include when-dark {
+    &::before {
+      background: color-mix(in srgb, #151a22 40%, var(--surface));
+    }
+  }
+}
+
+.side-headings.tone .sh-section {
+  border-color: color-mix(in srgb, var(--text) 12%, transparent);
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.case-hero-body .band-lede p {
+  max-width: 46rem;
+}

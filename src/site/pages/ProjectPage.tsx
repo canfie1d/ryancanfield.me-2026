@@ -51,7 +51,7 @@ export function ProjectPage({
       </Band>
 
       {project.why?.length ? (
-        <Statement id="why-title" title="Why I built it">
+        <Statement id="why-title" title="Why I built it" tone="soft">
           <Prose value={project.why} />
         </Statement>
       ) : null}

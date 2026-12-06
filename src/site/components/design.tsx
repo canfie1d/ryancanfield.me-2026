@@ -100,17 +100,27 @@ export function Band({
 }
 
 /** One idea, set large. */
+/** "soft" and "dark" give a section a full-width background to set it apart. */
+export type Tone = "soft" | "dark";
+
+const toneClass = (tone?: Tone) => (tone ? ` tone tone-${tone}` : "");
+
 export function Statement({
   id,
   title,
   children,
+  tone,
 }: {
   id: string;
   title: string;
   children: ReactNode;
+  tone?: Tone;
 }) {
   return (
-    <section className="statement wrap" aria-labelledby={id}>
+    <section
+      className={`statement wrap${toneClass(tone)}`}
+      aria-labelledby={id}
+    >
       <h2 id={id}>{title}</h2>
       <div className="statement-text reveal">{children}</div>
     </section>
@@ -208,14 +218,19 @@ export function LeadCards({
   id,
   title,
   items,
+  tone,
 }: {
+  tone?: Tone;
   id: string;
   title: string;
   items: { key: string; lead: string; body?: ReactNode }[];
 }) {
   if (!items.length) return null;
   return (
-    <section className="lead-cards wrap" aria-labelledby={id}>
+    <section
+      className={`lead-cards wrap${toneClass(tone)}`}
+      aria-labelledby={id}
+    >
       <h2 id={id}>{title}</h2>
       <ul>
         {items.map((item) => (
@@ -303,12 +318,14 @@ export function Text({ value }: { value: ProseValue }) {
 /** Sections whose headings stay pinned beside their text while it scrolls. */
 export function SideHeadings({
   sections,
+  tone,
 }: {
+  tone?: Tone;
   sections: { key: string; title: string; content: ReactNode }[];
 }) {
   if (!sections.length) return null;
   return (
-    <div className="side-headings wrap">
+    <div className={`side-headings wrap${toneClass(tone)}`}>
       {sections.map((section) => (
         <section
           key={section.key}

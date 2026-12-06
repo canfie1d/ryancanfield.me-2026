@@ -50,12 +50,12 @@ export function CaseStudyPage({
       >
         {study.tag && <span className="badge">{study.tag}</span>}
         <h1>{study.title}</h1>
-        <div className="case-hero-grid">
+        <div className="case-hero-body">
           <div className="band-lede">
             <Prose value={study.summary} />
           </div>
           {facts.length > 0 && (
-            <dl className="case-facts">
+            <dl className="band-facts">
               {facts.map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -68,7 +68,7 @@ export function CaseStudyPage({
       </Band>
 
       {study.problem?.length ? (
-        <Statement id="problem-title" title="The problem">
+        <Statement id="problem-title" title="The problem" tone="soft">
           <Prose value={study.problem} />
         </Statement>
       ) : null}
@@ -80,6 +80,7 @@ export function CaseStudyPage({
       )}
 
       <SideHeadings
+        tone="soft"
         sections={sections.map((section) => ({
           key: section.key,
           title: section.label,
@@ -102,7 +103,7 @@ export function CaseStudyPage({
       )}
 
       {study.whatIdChange?.length ? (
-        <Statement id="change-title" title="What I’d change">
+        <Statement id="change-title" title="What I’d change" tone="soft">
           <Prose value={study.whatIdChange} />
         </Statement>
       ) : null}
