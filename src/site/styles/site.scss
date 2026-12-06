@@ -2367,3 +2367,34 @@ p.band-lede {
   align-items: center;
   padding-top: 0.12em;
 }
+
+// A quiet edge where a page's opening band meets its content: a hairline that
+// fades out at both ends, and a soft shadow cast onto the page below.
+.band {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 24px 40px -28px rgb(0 0 0 / 35%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--p-accent) 55%, transparent) 30%,
+      color-mix(in srgb, var(--p-accent) 55%, transparent) 70%,
+      transparent
+    );
+    opacity: 0.6;
+  }
+
+  @include when-dark {
+    box-shadow: 0 28px 48px -26px rgb(0 0 0 / 75%);
+
+    &::after {
+      opacity: 0.45;
+    }
+  }
+}
