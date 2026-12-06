@@ -72,8 +72,8 @@ export const clientWork: readonly WorkCard[] = [
 export const howIWork = {
   title: "How I work with AI",
   quote:
-    "An agent can tell me the tests pass. Whether it's right is still my call.",
-  body: "Agents do what you tell them. Everything you leave out, they guess at or skip. So most of my work happens before an agent writes anything.",
+    "An agent can tell me the tests pass, but I still decide whether the work is right.",
+  body: "Agents do what you tell them, and they guess at or skip whatever you leave out. So most of my work happens before an agent writes anything.",
   image: {
     src: "/images/ryan-desk-1600.jpg",
     srcSet: "/images/ryan-desk-800.jpg 800w, /images/ryan-desk-1600.jpg 1600w",
