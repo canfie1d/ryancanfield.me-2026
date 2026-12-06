@@ -110,19 +110,23 @@ export function Statement({
   title,
   children,
   tone,
+  aside,
 }: {
   id: string;
   title: string;
   children: ReactNode;
   tone?: Tone;
+  /** A supporting photo beside the statement. */
+  aside?: ReactNode;
 }) {
   return (
     <section
-      className={`statement wrap${toneClass(tone)}`}
+      className={`statement wrap${toneClass(tone)}${aside ? " with-broll" : ""}`}
       aria-labelledby={id}
     >
       <h2 id={id}>{title}</h2>
       <div className="statement-text reveal">{children}</div>
+      {aside}
     </section>
   );
 }

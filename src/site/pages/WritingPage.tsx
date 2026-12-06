@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { EssayCard } from "~/site/cms/client";
-import { Band } from "~/site/components/design";
+import { Band, Broll } from "~/site/components/design";
+import { broll } from "~/site/content/broll";
 import { EssayVisual, essayMeta } from "~/site/components/EssayVisual";
 
 function EssayRow({ essay, flip }: { essay: EssayCard; flip?: boolean }) {
@@ -64,6 +65,10 @@ export function WritingPage({ essays }: { essays: EssayCard[] }) {
           </div>
         </article>
       </Band>
+
+      <div className="wrap broll-gap">
+        <Broll images={[broll.speaking, broll.candid]} />
+      </div>
 
       {rest.length > 0 && (
         <section

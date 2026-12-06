@@ -2478,3 +2478,26 @@ p.band-lede {
 .collage-item.c2:not(:has(.phone, .window)) {
   width: 52%;
 }
+
+// The studio portrait has a black backdrop: frame it as a dark card, keep him
+// in view, and let the bottom fade.
+.about-photo {
+  background: #0b0b0c;
+
+  img {
+    object-position: 50% 30%;
+    filter: none;
+  }
+}
+
+.broll-gap {
+  padding-top: clamp(3rem, 7vw, 5rem);
+}
+
+// The sunset is dark and moody; let more of it through.
+.broll-side .broll-item img[src*="sunset"] {
+  filter: grayscale(0.4) saturate(0.8);
+  mix-blend-mode: normal;
+  opacity: 0.8;
+  object-position: 70% center;
+}

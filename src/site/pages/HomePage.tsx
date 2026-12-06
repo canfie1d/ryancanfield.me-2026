@@ -11,7 +11,7 @@ import { Prose } from "~/site/components/Prose";
 import { broll } from "~/site/content/broll";
 import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
 import { projectMedia } from "~/site/content/projectMedia";
-import { RESUME_URL } from "~/site/content/home";
+import { portrait, RESUME_URL } from "~/site/content/home";
 
 const LINKEDIN_RECOMMENDATIONS =
   "https://www.linkedin.com/in/ryanmcanfield/details/recommendations/";
@@ -132,12 +132,12 @@ export function HomePage({
       <section id="about" className="about wrap" aria-labelledby="about-title">
         <figure className="about-photo reveal">
           <img
-            src={howIWork.image.src}
-            srcSet={howIWork.image.srcSet}
+            src={portrait.src}
+            srcSet={portrait.srcSet}
             sizes="(max-width: 820px) 100vw, 40vw"
-            alt={howIWork.image.alt}
-            width={1600}
-            height={1066}
+            alt={portrait.alt}
+            width={1200}
+            height={800}
             loading="lazy"
           />
         </figure>
@@ -168,7 +168,7 @@ export function HomePage({
         className="wrap section leadership with-broll"
         aria-labelledby="leadership-title"
       >
-        <Broll images={[broll.meeting]} variant="side" />
+        <Broll images={[broll.deskLaugh]} variant="side" />
         <h2 id="leadership-title" className="section-head">
           {leadership.title}
         </h2>

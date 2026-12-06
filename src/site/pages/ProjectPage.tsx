@@ -1,6 +1,7 @@
 import type { Project } from "~/site/cms/client";
 import {
   Band,
+  Broll,
   Collage,
   LeadCards,
   listItems,
@@ -13,6 +14,7 @@ import {
   themeVars,
 } from "~/site/components/design";
 import { Prose } from "~/site/components/Prose";
+import { broll } from "~/site/content/broll";
 import { defaultTheme, projectMedia } from "~/site/content/projectMedia";
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -51,7 +53,16 @@ export function ProjectPage({
       </Band>
 
       {project.why?.length ? (
-        <Statement id="why-title" title="Why I built it" tone="soft">
+        <Statement
+          id="why-title"
+          title="Why I built it"
+          tone="soft"
+          aside={
+            project.slug === "pause-reset" ? (
+              <Broll images={[broll.sunset]} variant="side" />
+            ) : undefined
+          }
+        >
           <Prose value={project.why} />
         </Statement>
       ) : null}

@@ -144,6 +144,13 @@ export const splitCredentials = (text: string) =>
     .map((line) => line.trim().replace(/\.$/, ""))
     .filter(Boolean);
 
+export const portrait = {
+  src: "/images/ryan-portrait-1200.jpg",
+  srcSet:
+    "/images/ryan-portrait-600.jpg 600w, /images/ryan-portrait-1200.jpg 1200w",
+  alt: "Portrait of Ryan in a gray blazer, smiling.",
+} as const;
+
 /** The resume PDF in Sanity. Replace the file in the Profile to update it. */
 export const RESUME_URL =
   "https://cdn.sanity.io/files/8tzt6p0y/production/5e1ba1e4a9b01f318729bc602e42c74fb3da78a8.pdf?dl=Ryan-Canfield-Resume.pdf";
