@@ -2949,3 +2949,8 @@ p.band-lede {
 .with-broll .broll-item:has(img[src*="whiteboard"]) {
   aspect-ratio: 1;
 }
+
+// Hero, top-left photo: frame Ryan, not the door.
+.hero-photo.back img {
+  object-position: 66% 60%;
+}
