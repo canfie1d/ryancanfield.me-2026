@@ -157,7 +157,12 @@ export function HomePage({
         {leadership.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <p className="muted">{leadership.credentials}</p>
+        <h3 className="list-head">Credentials</h3>
+        <ul className="line-list">
+          {leadership.credentials.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </section>
 
       {testimonials.length > 0 && (

@@ -64,7 +64,9 @@ export async function loadHome() {
       paragraphs: p.leadership?.length
         ? plainParagraphs(p.leadership)
         : [...fallback.leadership.paragraphs],
-      credentials: p.credentials ?? fallback.leadership.credentials,
+      credentials: p.credentials
+        ? fallback.splitCredentials(p.credentials)
+        : [...fallback.leadership.credentials],
     },
     // Only what Ryan has approved and published. No fallback.
     testimonials,

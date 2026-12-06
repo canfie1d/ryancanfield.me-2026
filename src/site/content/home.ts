@@ -123,8 +123,25 @@ export const leadership = {
     "I've managed engineers since 2020 and kept writing code the whole time. Most recently I led 2 team leads and 2 architects. One of those leads started as a junior engineer with the same bar for quality I hold, and I helped them learn to lift others up to it.",
     "I led the AI guild at ASMBL and wrote its charter. I also started the RFx Guild, where we built an LLM workflow to find, qualify and answer proposals, work usually done by a whole team.",
   ],
-  credentials: "Claude Certified Architect (CCA-F). Expert witness, 2024.",
+  credentials: [
+    "Claude Certified Architect (CCA-F), Anthropic",
+    "Expert witness, 2024",
+    "Interface design featured in the CES keynote, 2018",
+    "Attended Facebook's first React Conference",
+  ],
 } as const;
+
+export const education = [
+  "BFA in Graphic Design, Collins College, 2013",
+  "AOS in Information Technology, Bryant & Stratton College",
+] as const;
+
+/** One credential per line in Sanity; older text separated them with periods. */
+export const splitCredentials = (text: string) =>
+  text
+    .split(/\n|(?<=\.)\s+/)
+    .map((line) => line.trim().replace(/\.$/, ""))
+    .filter(Boolean);
 
 /** The resume PDF in Sanity. Replace the file in the Profile to update it. */
 export const RESUME_URL =

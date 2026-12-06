@@ -1,7 +1,7 @@
 import type { Role } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
 import { Prose } from "~/site/components/Prose";
-import { hero, leadership, RESUME_URL } from "~/site/content/home";
+import { education, hero, leadership, RESUME_URL } from "~/site/content/home";
 
 /** Experience and the resume, together. */
 export function ExperiencePage({ roles }: { roles: Role[] }) {
@@ -63,12 +63,28 @@ export function ExperiencePage({ roles }: { roles: Role[] }) {
         ))}
       </ol>
 
-      <section className="credentials wrap" aria-labelledby="credentials-title">
-        <h2 id="credentials-title" className="section-head">
-          Credentials
-        </h2>
-        <p>{leadership.credentials}</p>
-      </section>
+      <div className="credentials wrap">
+        <section aria-labelledby="credentials-title">
+          <h2 id="credentials-title" className="section-head">
+            Credentials
+          </h2>
+          <ul className="line-list">
+            {leadership.credentials.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="education-title">
+          <h2 id="education-title" className="section-head">
+            Education
+          </h2>
+          <ul className="line-list">
+            {education.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </>
   );
 }
