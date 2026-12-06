@@ -84,7 +84,7 @@ export function HomePage({
       </section>
 
       <div className="wrap">
-        <Broll images={[...broll.team]} />
+        <Broll images={[broll.deskLaugh, broll.candid, broll.speaking]} />
       </div>
 
       <Statement id="ai-title" title={howIWork.title} tone="soft">
