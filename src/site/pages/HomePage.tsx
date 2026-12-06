@@ -30,22 +30,22 @@ export function HomePage({
       <Band
         className="home-hero"
         aside={
-          <div className="hero-set">
-            <figure className="set-photo tall">
+          <div className="hero-photos">
+            <figure className="hero-photo main">
               <img
                 src={hero.image.src}
                 srcSet={hero.image.srcSet}
-                sizes="(max-width: 820px) 60vw, 26vw"
+                sizes="(max-width: 820px) 90vw, 40vw"
                 alt={hero.image.alt}
                 width={1600}
                 height={1066}
                 fetchPriority="high"
               />
             </figure>
-            <figure className="set-photo top" aria-hidden="true">
+            <figure className="hero-photo back" aria-hidden="true">
               <img src={broll.deskLaugh} alt="" />
             </figure>
-            <figure className="set-photo bottom" aria-hidden="true">
+            <figure className="hero-photo inset" aria-hidden="true">
               <img src={broll.speaking} alt="" />
             </figure>
           </div>

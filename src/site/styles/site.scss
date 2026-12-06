@@ -2780,3 +2780,25 @@ p.band-lede {
     }
   }
 }
+
+// Home hero: the stacked layout, still photos in their own color. No hover,
+// scroll or entrance effects.
+.hero-photo,
+.hero-photo img {
+  animation: none !important;
+  transition: none;
+}
+
+.hero-photo.main img,
+.hero-photo.back img,
+.hero-photo.inset img {
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+  scale: none;
+  translate: none;
+}
+
+.hero-photo.back img {
+  object-position: 30% 30%;
+}
