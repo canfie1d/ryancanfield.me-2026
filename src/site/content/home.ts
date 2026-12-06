@@ -89,7 +89,7 @@ export const projects: readonly Project[] = [
   {
     name: "Offset Spending",
     summary:
-      "A finance app for couples. Shared spending is found and split, and one payment settles the month. It started as Mort, a tool for my own household.",
+      "A shared-costs app for couples, roommates and any household. Shared spending is found and split, and the fewest payments settle the month. It started as Mort, a tool for my own household.",
     status: "Closed beta",
   },
   {

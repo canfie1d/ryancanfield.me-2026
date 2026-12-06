@@ -9,10 +9,21 @@ export type Screen = {
   caption: string;
   /** A phone frame, which needs a narrower column than a card. */
   phone?: boolean;
+  /** A full app window, shown with rounded corners and a shadow. */
+  window?: boolean;
 };
 
 /** Each product's own palette, so its page feels like the product. */
-export type Theme = { bg: string; ink: string; accent: string; soft: string };
+export type Theme = {
+  bg: string;
+  ink: string;
+  accent: string;
+  soft: string;
+  /** Text on the accent color. White unless the accent is light. */
+  onAccent?: string;
+  /** The accent as text on the light page, when the accent itself is too light. */
+  accentText?: string;
+};
 
 export type ProjectMedia = { site?: string; theme: Theme; screens: Screen[] };
 
@@ -120,6 +131,45 @@ export const projectMedia: Record<string, ProjectMedia> = {
         alt: "Tonight's dinner, maple salmon, with a nudge to prep ahead for tomorrow",
         caption: "Tonight's dinner waits on the home screen.",
         phone: true,
+      },
+    ],
+  },
+  quorum: {
+    theme: {
+      bg: "#0e1311",
+      ink: "#f3ead8",
+      accent: "#c9a15d",
+      soft: "#161c19",
+      onAccent: "#1a140a",
+      accentText: "#7d5f28",
+    },
+    screens: [
+      {
+        src: `${dir}/quorum-table.jpg`,
+        alt: "The Quorum table: you at the head as engineering lead, with Designer, QA, Writer, Product Manager, Security and Architect seated around it",
+        caption:
+          "You sit at the head. Coworkers take the seats around the table.",
+        window: true,
+      },
+      {
+        src: `${dir}/quorum-seat.jpg`,
+        alt: "The Designer seat opened, showing when to consider it and the start of its prompt",
+        caption: "Each seat says when it should weigh in.",
+        window: true,
+      },
+      {
+        src: `${dir}/quorum-configure.jpg`,
+        alt: "Configuring the Security seat: name, when to consider, weight, tools it can touch, and its prompt",
+        caption:
+          "Configure a seat: when it weighs in, how much, which tools it can touch, and its prompt.",
+        window: true,
+      },
+      {
+        src: `${dir}/quorum-intro.jpg`,
+        alt: "The introduction screen: Fill your seat first. Your brief is the team lead.",
+        caption:
+          "Your own brief comes first. Other seats stay empty until it is in place.",
+        window: true,
       },
     ],
   },

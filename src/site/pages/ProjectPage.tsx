@@ -15,6 +15,8 @@ const themeVars = (theme: Theme) =>
     "--p-ink": theme.ink,
     "--p-accent": theme.accent,
     "--p-soft": theme.soft,
+    "--p-on-accent": theme.onAccent ?? "#fff",
+    "--p-accent-text": theme.accentText ?? theme.accent,
   }) as CSSProperties;
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
@@ -34,7 +36,7 @@ const asParagraphs = (value: ProseValue) =>
 function Shot({ screen, eager }: { screen: Screen; eager?: boolean }) {
   return (
     <img
-      className={screen.phone ? "screen phone" : "screen"}
+      className={`screen${screen.phone ? " phone" : ""}${screen.window ? " window" : ""}`}
       src={screen.src}
       alt={screen.alt}
       loading={eager ? "eager" : "lazy"}

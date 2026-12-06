@@ -755,13 +755,13 @@ code {
 .project-btn {
   border-color: var(--p-accent);
   background: var(--p-accent);
-  color: #fff;
+  color: var(--p-on-accent);
 
   &:hover {
     filter: brightness(1.1);
     border-color: var(--p-accent);
     background: var(--p-accent);
-    color: #fff;
+    color: var(--p-on-accent);
   }
 }
 
@@ -774,6 +774,12 @@ code {
   &.phone {
     max-width: 19rem;
     margin-inline: auto;
+  }
+
+  &.window {
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 12px;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 55%);
   }
 }
 
@@ -789,10 +795,21 @@ code {
 
   &.c0 {
     z-index: 3;
+    // Wide app windows need more room than phones and cards.
+    &:has(.window) {
+      top: 12%;
+      width: 86%;
+    }
+
     top: 4%;
     left: 50%;
     width: 58%;
     translate: -50% 0;
+  }
+
+  &.c1:has(.window),
+  &.c2:has(.window) {
+    width: 64%;
   }
 
   &.c1 {
@@ -928,6 +945,11 @@ code {
     max-height: 40rem;
   }
 
+  &:has(.window) {
+    min-height: 0;
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
+
   figcaption {
     display: none;
   }
@@ -970,7 +992,7 @@ code {
   .num {
     display: block;
     margin-bottom: 1.5rem;
-    color: var(--p-accent);
+    color: var(--p-accent-text);
     font: 500 2.4rem / 1 var(--serif);
 
     @include when-dark {
