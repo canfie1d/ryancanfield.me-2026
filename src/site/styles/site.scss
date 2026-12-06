@@ -2995,3 +2995,13 @@ p.band-lede {
     object-position: 8% center;
   }
 }
+
+.broll-strip .broll-item:nth-child(2):has(img[src*="speaking"]) {
+  translate: none;
+  animation-name: broll-drift, tone-clear;
+}
+
+// Talk strip, muted.
+.broll-strip:has(img[src*="talk-"]) .broll-item img {
+  filter: saturate(0.45) contrast(0.98);
+}
