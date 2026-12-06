@@ -2,7 +2,6 @@ import type { HomeContent } from "~/site/cms/home";
 import {
   Band,
   Broll,
-  Collage,
   LeadCards,
   siteTheme,
   Statement,
@@ -36,7 +35,32 @@ export function HomePage({
 }: HomeContent) {
   return (
     <>
-      <Band aside={<Collage screens={heroScreens} eager />}>
+      <Band
+        className="home-hero"
+        aside={
+          <div className="hero-photos">
+            <figure className="hero-photo main">
+              <img
+                src={hero.image.src}
+                srcSet={hero.image.srcSet}
+                sizes="(max-width: 820px) 90vw, 40vw"
+                alt={hero.image.alt}
+                width={1600}
+                height={1066}
+                fetchPriority="high"
+              />
+            </figure>
+            <figure className="hero-photo back" aria-hidden="true">
+              <img src={broll.team[1]} alt="" loading="lazy" />
+            </figure>
+            {heroScreens[0] && (
+              <div className="hero-photo screen-card" aria-hidden="true">
+                <img src={heroScreens[0].src} alt="" loading="lazy" />
+              </div>
+            )}
+          </div>
+        }
+      >
         <h1 className="h1-hero">{hero.title}</h1>
         <p className="band-lede">{hero.lede}</p>
         <p className="band-lede">{hero.location}</p>
