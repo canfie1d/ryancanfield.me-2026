@@ -2762,3 +2762,21 @@ p.band-lede {
 .about-photo img {
   filter: saturate(0.6) contrast(0.95);
 }
+
+// The hero triptych shows the photos' own color.
+.set-photo {
+  &::before {
+    content: none;
+  }
+
+  img,
+  &:hover img {
+    filter: none;
+  }
+
+  @include when-dark {
+    img {
+      filter: none;
+    }
+  }
+}
