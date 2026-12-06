@@ -6,6 +6,7 @@ import {
 import { useEffect, useState } from "react";
 import type { CodeBlock, Essay } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
+import { EssayVisual, minutesFor } from "~/site/components/EssayVisual";
 
 type Body = NonNullable<Essay["body"]>;
 type TextBlock = Exclude<Body[number], CodeBlock>;
@@ -22,15 +23,9 @@ export const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
-/** About 230 words a minute, counting code as words too. */
-export function readingMinutes(body: Body) {
-  const words = body
-    .map((block) => (isText(block) ? plain(block) : (block.code ?? "")))
-    .join(" ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / 230));
-}
+/** Same count as the Writing page: prose only, about 230 words a minute. */
+export const readingMinutes = (body: Body) =>
+  minutesFor(body.filter(isText).map(plain).join(" ")) ?? 1;
 
 const components: PortableTextComponents = {
   block: {
@@ -91,6 +86,9 @@ function Contents({ headings }: { headings: string[] }) {
 
 export function EssayPage({ essay }: { essay: Essay }) {
   const body = essay.body ?? [];
+  const firstCode = body.find(
+    (block): block is CodeBlock => block._type === "codeBlock",
+  );
   const headings = body
     .filter(isText)
     .filter((block) => block.style === "h2")
@@ -98,7 +96,16 @@ export function EssayPage({ essay }: { essay: Essay }) {
 
   return (
     <article>
-      <Band compact>
+      <Band
+        compact
+        aside={
+          firstCode ? (
+            <EssayVisual
+              essay={{ slug: essay.slug, title: essay.title, code: firstCode }}
+            />
+          ) : undefined
+        }
+      >
         <h1 className="h1-long">{essay.title}</h1>
         {essay.dek && <p className="band-lede">{essay.dek}</p>}
         <p className="band-meta">{readingMinutes(body)} minute read</p>

@@ -94,6 +94,12 @@ export type EssayCard = {
   publishedAt?: string;
   /** Plain text of the body, for reading time. */
   text?: string;
+  /** The opening paragraph, shown when there is no dek. */
+  excerpt?: string;
+  /** Section headings, in order. */
+  headings?: string[];
+  /** The first code sample, if the essay has one. */
+  code?: { language?: string; code?: string } | null;
 };
 export type CodeBlock = {
   _type: "codeBlock";
@@ -145,7 +151,7 @@ export const cms = {
     ),
   essays: () =>
     fetchCms<EssayCard[]>(
-      `*[_type == "essay"] | order(publishedAt desc) { ${essayCard}, "text": pt::text(body) }`,
+      `*[_type == "essay"] | order(publishedAt desc) { ${essayCard}, "text": pt::text(body), "excerpt": pt::text(body[_type == "block" && style == "normal" && !defined(listItem)][0]), "headings": body[style == "h2"].children[0].text, "code": body[_type == "codeBlock"][0]{ language, code } }`,
     ),
   essay: (slug: string) =>
     fetchCms<Essay | null>(
