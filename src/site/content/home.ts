@@ -47,8 +47,8 @@ export type WorkCard = {
 export const clientWork: readonly WorkCard[] = [
   {
     slug: "asdlc",
-    tag: "Agentic systems",
-    title: "ASDLC: an agentic software development lifecycle",
+    tag: "Agentic software development lifecycle",
+    title: "ASDLC",
     summary:
       "A server that walked the team and its agents from a signed SOW to release. Every phase ends at a gate a person has to approve.",
     featured: true,
