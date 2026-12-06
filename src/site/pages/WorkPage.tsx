@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { CaseStudyCard, ProjectCard } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
+import { Diagram } from "~/site/components/Diagram";
+import { projectMedia } from "~/site/content/projectMedia";
 import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
 
 const FILTERS = [
@@ -24,7 +26,30 @@ export function WorkPage({
 
   return (
     <>
-      <Band compact>
+      <Band
+        className="work-hero"
+        aside={
+          <div className="work-hero-visual" aria-hidden="true">
+            <div className="work-hero-diagram">
+              <Diagram slug="asdlc" />
+            </div>
+            {projectMedia.panside?.screens[0] && (
+              <img
+                className="work-hero-phone"
+                src={projectMedia.panside.screens[0].src}
+                alt=""
+              />
+            )}
+            {projectMedia.offset?.screens[0] && (
+              <img
+                className="work-hero-card"
+                src={projectMedia.offset.screens[0].src}
+                alt=""
+              />
+            )}
+          </div>
+        }
+      >
         <h1>Work</h1>
         <p className="band-lede">
           {caseStudies.length} client case studies and {projects.length}{" "}
