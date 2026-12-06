@@ -2954,3 +2954,31 @@ p.band-lede {
 .hero-photo.back img {
   object-position: 66% 60%;
 }
+
+// Supporting photos, crisper: no faded edges, no wash, normal contrast, only
+// lightly muted. The tint still clears as they scroll in.
+.broll-item img,
+.broll-item:hover img {
+  mask-image: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+  filter: saturate(0.75) contrast(1.02);
+}
+
+.broll-item {
+  box-shadow: 0 24px 48px -32px rgb(0 0 0 / 45%);
+
+  @include when-dark {
+    img,
+    &:hover img {
+      mix-blend-mode: normal;
+      opacity: 1;
+      filter: saturate(0.7) brightness(0.92);
+    }
+  }
+}
+
+.broll-side .broll-item img[src*="sunset"] {
+  filter: saturate(0.8);
+  opacity: 1;
+}
