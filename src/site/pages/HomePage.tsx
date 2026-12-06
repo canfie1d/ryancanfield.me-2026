@@ -24,7 +24,6 @@ const heroScreens = [
 
 export function HomePage({
   hero,
-  stats,
   clientWork,
   howIWork,
   projects,
@@ -35,19 +34,7 @@ export function HomePage({
 }: HomeContent) {
   return (
     <>
-      <Band
-        aside={<Collage screens={heroScreens} eager />}
-        below={
-          <ul className="band-stats" aria-label="Results">
-            {stats.map((stat) => (
-              <li key={stat.value}>
-                <b>{stat.value}</b>
-                <span>{stat.label}</span>
-              </li>
-            ))}
-          </ul>
-        }
-      >
+      <Band aside={<Collage screens={heroScreens} eager />}>
         <h1 className="h1-hero">{hero.title}</h1>
         <p className="band-lede">{hero.lede}</p>
         <p className="band-lede">{hero.location}</p>
