@@ -660,3 +660,33 @@ code {
     margin: 0;
   }
 }
+
+// Testimonials
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+}
+
+.testimonial {
+  overflow: visible;
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--text);
+  border-radius: 0;
+
+  p {
+    margin: 0 0 1.2rem;
+    font: 400 1.2rem / 1.45 var(--serif);
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+  }
+
+  .muted {
+    font-size: 0.85rem;
+  }
+}

@@ -4,7 +4,12 @@ import { cms } from "./client";
 import { loadHome } from "./home";
 
 vi.mock("./client", () => ({
-  cms: { homeProfile: vi.fn(), caseStudies: vi.fn(), projects: vi.fn() },
+  cms: {
+    homeProfile: vi.fn(),
+    caseStudies: vi.fn(),
+    projects: vi.fn(),
+    testimonials: vi.fn(),
+  },
 }));
 
 describe("loadHome", () => {
@@ -12,6 +17,7 @@ describe("loadHome", () => {
     vi.mocked(cms.homeProfile).mockResolvedValue(null);
     vi.mocked(cms.caseStudies).mockResolvedValue([]);
     vi.mocked(cms.projects).mockResolvedValue([]);
+    vi.mocked(cms.testimonials).mockResolvedValue([]);
   });
 
   it("uses the approved copy while nothing is published", async () => {
@@ -22,6 +28,8 @@ describe("loadHome", () => {
       fallback.clientWork.map((card) => card.title),
     );
     expect(home.clientWork.every((card) => card.href === undefined)).toBe(true);
+    // Testimonials need Ryan's approval, so there is no fallback.
+    expect(home.testimonials).toEqual([]);
   });
 
   it("uses published content and links each card to its page", async () => {

@@ -1,6 +1,9 @@
 import type { HomeContent } from "~/site/cms/home";
 import { RESUME_URL } from "~/site/content/home";
 
+const LINKEDIN_RECOMMENDATIONS =
+  "https://www.linkedin.com/in/ryanmcanfield/details/recommendations/";
+
 export function HomePage({
   hero,
   stats,
@@ -8,6 +11,7 @@ export function HomePage({
   howIWork,
   projects,
   leadership,
+  testimonials,
   closing,
 }: HomeContent) {
   return (
@@ -144,6 +148,31 @@ export function HomePage({
         ))}
         <p className="muted">{leadership.credentials}</p>
       </section>
+
+      {testimonials.length > 0 && (
+        <section className="wrap section" aria-labelledby="testimonials-title">
+          <h2 id="testimonials-title" className="kicker">
+            From people I’ve worked with
+          </h2>
+          <div className="testimonials">
+            {testimonials.map((t) => (
+              <figure key={t._id} className="testimonial">
+                <p>{t.paraphrase}</p>
+                <figcaption>
+                  <strong>{t.name}</strong>
+                  {[t.position, t.company].filter(Boolean).join(", ")}
+                  <span className="muted">
+                    Paraphrased from a{" "}
+                    <a href={LINKEDIN_RECOMMENDATIONS}>
+                      LinkedIn recommendation
+                    </a>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="cta wrap section" aria-labelledby="cta-title">
         <h2 id="cta-title">{closing.title}</h2>

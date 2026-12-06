@@ -101,6 +101,14 @@ export type CodeBlock = {
 };
 export type Essay = EssayCard & { body?: (Block | CodeBlock)[] };
 
+export type Testimonial = {
+  _id: string;
+  name: string;
+  position?: string;
+  company?: string;
+  paraphrase: string;
+};
+
 export type Profile = {
   about: Prose;
   principles?: { _key: string; title: string; body: string }[];
@@ -143,6 +151,10 @@ export const cms = {
       { slug },
     ),
   hasEssays: () => fetchCms<boolean>(`count(*[_type == "essay"]) > 0`),
+  testimonials: () =>
+    fetchCms<Testimonial[]>(
+      `*[_type == "recommendation" && showOnHome == true && defined(paraphrase)] | order(order asc) { _id, name, position, company, paraphrase }`,
+    ),
   roles: () => fetchCms<Role[]>(`*[_type == "role"] | order(order asc)`),
   profile: () =>
     fetchCms<Profile | null>(`*[_type == "profile"][0] { about, principles }`),

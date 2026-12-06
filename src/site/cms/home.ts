@@ -11,10 +11,11 @@ const plainParagraphs = (prose: Prose) =>
  * to the approved copy in content/home.ts, so the page is never empty.
  */
 export async function loadHome() {
-  const [profile, caseStudies, projects] = await Promise.all([
+  const [profile, caseStudies, projects, testimonials] = await Promise.all([
     cms.homeProfile(),
     cms.caseStudies(),
     cms.projects(),
+    cms.testimonials(),
   ]);
   const p: HomeProfile = profile ?? {};
   return {
@@ -54,6 +55,8 @@ export async function loadHome() {
         : [...fallback.leadership.paragraphs],
       credentials: p.credentials ?? fallback.leadership.credentials,
     },
+    // Only what Ryan has approved and published. No fallback.
+    testimonials,
     closing: {
       ...fallback.closing,
       title: p.closingTitle ?? fallback.closing.title,
