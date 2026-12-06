@@ -30,23 +30,23 @@ export function HomePage({
       <Band
         className="home-hero"
         aside={
-          <div className="hero-photos">
-            <figure className="hero-photo main">
+          <div className="hero-set">
+            <figure className="set-photo tall">
               <img
                 src={hero.image.src}
                 srcSet={hero.image.srcSet}
-                sizes="(max-width: 820px) 90vw, 40vw"
+                sizes="(max-width: 820px) 60vw, 26vw"
                 alt={hero.image.alt}
                 width={1600}
                 height={1066}
                 fetchPriority="high"
               />
             </figure>
-            <figure className="hero-photo back" aria-hidden="true">
-              <img src={broll.team[1]} alt="" loading="lazy" />
+            <figure className="set-photo top" aria-hidden="true">
+              <img src={broll.deskLaugh} alt="" />
             </figure>
-            <figure className="hero-photo inset" aria-hidden="true">
-              <img src={broll.speaking} alt="" loading="lazy" />
+            <figure className="set-photo bottom" aria-hidden="true">
+              <img src={broll.speaking} alt="" />
             </figure>
           </div>
         }
@@ -158,7 +158,7 @@ export function HomePage({
         className="wrap section leadership with-broll"
         aria-labelledby="leadership-title"
       >
-        <Broll images={[broll.deskLaugh]} variant="side" />
+        <Broll images={[broll.meeting]} variant="side" />
         <h2 id="leadership-title" className="section-head">
           {leadership.title}
         </h2>
