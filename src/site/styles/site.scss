@@ -2910,3 +2910,8 @@ p.band-lede {
     opacity: 0.55;
   }
 }
+
+// The meeting photo beside Leadership: keep Ryan (left of frame) in view.
+.broll-side .broll-item img[src*="CC33924"] {
+  object-position: 22% center;
+}
