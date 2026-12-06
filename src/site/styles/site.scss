@@ -2982,3 +2982,16 @@ p.band-lede {
   filter: saturate(0.8);
   opacity: 1;
 }
+
+// Talk strip: the middle photo is landscape, framed on Ryan (left of frame),
+// and overlaps its neighbors.
+.broll-strip .broll-item:nth-child(2):has(img[src*="speaking"]) {
+  z-index: 2;
+  aspect-ratio: 4 / 3;
+  margin-inline: -18%;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 60%);
+
+  img {
+    object-position: 8% center;
+  }
+}
