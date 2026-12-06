@@ -93,7 +93,11 @@ export function HomePage({
         </div>
       </section>
 
-      <Statement id="ai-title" title={howIWork.title}>
+      <div className="wrap">
+        <Broll images={[...broll.team]} />
+      </div>
+
+      <Statement id="ai-title" title={howIWork.title} tone="soft">
         <p>{howIWork.quote}</p>
         <p className="statement-body">{howIWork.body}</p>
         {howIWork.essayHref && (
@@ -124,10 +128,6 @@ export function HomePage({
           ))}
         </div>
       </section>
-
-      <div className="wrap">
-        <Broll images={[...broll.team]} />
-      </div>
 
       <section id="about" className="about wrap" aria-labelledby="about-title">
         <figure className="about-photo reveal">
@@ -184,7 +184,10 @@ export function HomePage({
       </section>
 
       {testimonials.length > 0 && (
-        <section className="wrap section" aria-labelledby="testimonials-title">
+        <section
+          className="wrap section tone tone-soft"
+          aria-labelledby="testimonials-title"
+        >
           <h2 id="testimonials-title" className="section-head">
             From people I’ve worked with
           </h2>

@@ -70,7 +70,10 @@ export function WorkPage({
       )}
 
       {showPersonal && (
-        <section className="wrap section" aria-labelledby="personal-title">
+        <section
+          className="wrap section tone tone-soft"
+          aria-labelledby="personal-title"
+        >
           <h2 id="personal-title" className="section-head">
             Personal projects
           </h2>

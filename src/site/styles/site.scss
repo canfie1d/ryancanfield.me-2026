@@ -1074,7 +1074,7 @@ p.band-lede {
 }
 
 .showcase {
-  padding-block: 0 clamp(4rem, 9vw, 7rem);
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
 }
 
 .showcase-stage {
@@ -2337,4 +2337,33 @@ p.band-lede {
 // Offset Spending's capture is already turned about 2 degrees clockwise.
 .project-tile[data-slug="offset"] {
   --tilt-fix: -2deg;
+}
+
+// Toned sections keep the same breathing room above and below as any section,
+// and the section after one never starts flush against its edge.
+.tone + .side-headings,
+.tone + .lead-cards,
+.tone + .tags,
+.tone + .wrap:not(.tone) {
+  padding-top: clamp(4.5rem, 10vw, 7.5rem);
+}
+
+.lead-cards {
+  border-top: 0;
+}
+
+.tone.credentials {
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+}
+
+// Photos inside or beside a toned section blend into that tone.
+.tone .broll-item {
+  background: var(--surface);
+}
+
+// The serif sits high in its line box; nudge it to the bar's optical center.
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 0.12em;
 }

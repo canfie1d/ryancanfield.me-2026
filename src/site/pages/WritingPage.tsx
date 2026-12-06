@@ -66,7 +66,10 @@ export function WritingPage({ essays }: { essays: EssayCard[] }) {
       </Band>
 
       {rest.length > 0 && (
-        <section className="wrap section" aria-labelledby="more-title">
+        <section
+          className="wrap section tone tone-soft"
+          aria-labelledby="more-title"
+        >
           <h2 id="more-title" className="section-head">
             More essays
           </h2>

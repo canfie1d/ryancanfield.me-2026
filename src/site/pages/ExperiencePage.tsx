@@ -68,7 +68,7 @@ export function ExperiencePage({ roles }: { roles: Role[] }) {
         <Broll images={[...broll.office]} />
       </div>
 
-      <div className="credentials wrap">
+      <div className="credentials wrap tone tone-soft">
         <section aria-labelledby="credentials-title">
           <h2 id="credentials-title" className="section-head">
             Credentials
