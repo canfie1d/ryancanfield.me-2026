@@ -3,7 +3,6 @@ import {
   Band,
   Collage,
   LeadCards,
-  SideHeadings,
   siteTheme,
   Statement,
   themeVars,
@@ -144,22 +143,19 @@ export function HomePage({
         }))}
       />
 
-      <SideHeadings
-        sections={[
-          {
-            key: "leadership",
-            title: leadership.title,
-            content: (
-              <>
-                {leadership.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                <p className="muted">{leadership.credentials}</p>
-              </>
-            ),
-          },
-        ]}
-      />
+      <section
+        id="leadership"
+        className="wrap section leadership"
+        aria-labelledby="leadership-title"
+      >
+        <h2 id="leadership-title" className="section-head">
+          {leadership.title}
+        </h2>
+        {leadership.paragraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+        <p className="muted">{leadership.credentials}</p>
+      </section>
 
       {testimonials.length > 0 && (
         <section className="wrap section" aria-labelledby="testimonials-title">

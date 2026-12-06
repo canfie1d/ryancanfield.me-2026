@@ -69,7 +69,7 @@ function Contents({ headings }: { headings: string[] }) {
 
   return (
     <nav className="contents" aria-label="In this essay">
-      <p className="section-head">In this essay</p>
+      <p className="contents-title">In this essay</p>
       <ul>
         {headings.map((heading) => (
           <li

@@ -650,16 +650,16 @@ p.band-lede {
   }
 }
 
-// A small plain heading over large content.
+// One heading style for every section, so no section reads as a label.
 .statement h2,
 .pinned-side h2,
 .lead-cards h2,
 .tags h2,
 .section-head {
-  margin-bottom: 1.5rem;
-  font: 500 1rem var(--sans);
-  letter-spacing: 0;
-  color: var(--muted);
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--text);
+  font: 500 clamp(2rem, 3.6vw, 2.9rem) / 1.1 var(--serif);
+  letter-spacing: -0.01em;
 }
 
 .statement {
@@ -668,8 +668,7 @@ p.band-lede {
   .statement-text p {
     max-width: 56rem;
     margin: 0 0 0.6em;
-    font: 400 clamp(1.7rem, 3.4vw, 2.7rem) / 1.25 var(--serif);
-    letter-spacing: -0.01em;
+    font: 400 clamp(1.45rem, 2.5vw, 2rem) / 1.35 var(--serif);
   }
 }
 
@@ -1046,10 +1045,8 @@ p.band-lede {
   border-top: 1px solid var(--line);
 
   h2 {
-    position: sticky;
-    top: 6.5rem;
-    align-self: start;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
   }
 
   p,
@@ -1173,11 +1170,6 @@ p.band-lede {
   }
 }
 
-.work-tag {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
 
 .more {
   display: inline-block;
@@ -1648,21 +1640,17 @@ p.band-lede {
   min-height: min(80vh, 46rem);
 }
 
-.writing-band h1 {
-  margin-bottom: 0.6em;
-  font-size: clamp(1.4rem, 2vw, 1.7rem);
-  font-family: var(--sans);
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.2;
-  opacity: 0.8;
+
+.featured-essay {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
 }
 
 .featured-essay h2 {
-  margin: 0 0 1.2rem;
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
 
   a {
     text-decoration: none;
@@ -1787,4 +1775,14 @@ p.band-lede {
   a {
     text-underline-offset: 0.25em;
   }
+}
+
+.contents-title {
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.leadership p {
+  max-width: 46rem;
+  font-size: 1.12rem;
 }

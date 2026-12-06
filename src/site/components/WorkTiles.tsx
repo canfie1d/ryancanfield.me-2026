@@ -24,7 +24,6 @@ export function CaseStudyRow({
   return (
     <article className={`work-row${flip ? " flip" : ""}`}>
       <div className="work-row-text reveal">
-        {tag && <p className="work-tag">{tag}</p>}
         <h3>
           {href ? (
             <a className="card-link" href={href}>
@@ -35,7 +34,11 @@ export function CaseStudyRow({
           )}
         </h3>
         {summary && <p>{summary}</p>}
-        {meta && <p className="muted small">{meta}</p>}
+        {(tag || meta) && (
+          <p className="muted small">
+            {[tag, meta].filter(Boolean).join(" · ")}
+          </p>
+        )}
         {href && (
           <span className="more" aria-hidden="true">
             Read the case study →
