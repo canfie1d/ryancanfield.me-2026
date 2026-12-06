@@ -3005,3 +3005,19 @@ p.band-lede {
 .broll-strip:has(img[src*="talk-"]) .broll-item img {
   filter: saturate(0.45) contrast(0.98);
 }
+
+// Parallax: the middle photo moves faster than its neighbors as the page
+// scrolls, without the vertical offset.
+.broll-strip .broll-item:nth-child(2):has(img[src*="speaking"]) {
+  animation-name: broll-drift-far, tone-clear;
+}
+
+@keyframes broll-drift-far {
+  from {
+    translate: 0 90px;
+  }
+
+  to {
+    translate: 0 -90px;
+  }
+}
