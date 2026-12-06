@@ -1,4 +1,10 @@
 import type { EssayCard } from "~/site/cms/client";
+import { broll } from "~/site/content/broll";
+
+/** A photo for essays that have no code to show. */
+const essayPhotos: Record<string, string> = {
+  "how-i-work-with-ai": broll.whiteboard,
+};
 
 /** About 230 words a minute. */
 export const minutesFor = (text?: string) =>
@@ -36,16 +42,9 @@ function CodeWindow({ language, code }: { language?: string; code: string }) {
 }
 
 /** The essay's sections, shown as a page. */
-function ContentsSheet({
-  title,
-  headings,
-}: {
-  title: string;
-  headings: string[];
-}) {
+function ContentsSheet({ headings }: { headings: string[] }) {
   return (
     <figure className="contents-sheet" aria-hidden="true">
-      <p className="sheet-title">{title}</p>
       <ul>
         {headings.map((heading) => (
           <li key={heading}>{heading}</li>
@@ -64,8 +63,16 @@ export function EssayVisual({ essay }: { essay: EssayCard }) {
   if (essay.code?.code) {
     return <CodeWindow language={essay.code.language} code={essay.code.code} />;
   }
+  const photo = essayPhotos[essay.slug];
+  if (photo) {
+    return (
+      <figure className="essay-photo broll-item" aria-hidden="true">
+        <img src={photo} alt="" />
+      </figure>
+    );
+  }
   if (essay.headings?.length) {
-    return <ContentsSheet title={essay.title} headings={essay.headings} />;
+    return <ContentsSheet headings={essay.headings} />;
   }
   return null;
 }
