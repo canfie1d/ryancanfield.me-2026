@@ -2944,3 +2944,8 @@ p.band-lede {
     margin-bottom: 0;
   }
 }
+
+// The whiteboard portrait is square; show it whole.
+.with-broll .broll-item:has(img[src*="whiteboard"]) {
+  aspect-ratio: 1;
+}

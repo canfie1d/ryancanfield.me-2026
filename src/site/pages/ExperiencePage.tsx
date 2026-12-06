@@ -65,7 +65,7 @@ export function ExperiencePage({ roles }: { roles: Role[] }) {
       </ol>
 
       <div className="wrap">
-        <Broll images={[...broll.office]} />
+        <Broll images={[broll.team[0], broll.team[2]]} />
       </div>
 
       <div className="credentials wrap tone tone-soft">

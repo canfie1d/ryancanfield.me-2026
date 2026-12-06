@@ -67,7 +67,7 @@ export function WritingPage({ essays }: { essays: EssayCard[] }) {
       </Band>
 
       <div className="wrap broll-gap">
-        <Broll images={[broll.speaking, broll.candid]} />
+        <Broll images={[...broll.desk]} />
       </div>
 
       {rest.length > 0 && (

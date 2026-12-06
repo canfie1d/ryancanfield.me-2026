@@ -43,10 +43,10 @@ export function HomePage({
               />
             </figure>
             <figure className="hero-photo back" aria-hidden="true">
-              <img src={broll.team[1]} alt="" />
+              <img src={broll.office.back} alt="" />
             </figure>
             <figure className="hero-photo inset" aria-hidden="true">
-              <img src={broll.team[2]} alt="" />
+              <img src={broll.office.inset} alt="" />
             </figure>
           </div>
         }
@@ -84,10 +84,15 @@ export function HomePage({
       </section>
 
       <div className="wrap">
-        <Broll images={[broll.deskLaugh, broll.candid, broll.speaking]} />
+        <Broll images={[...broll.speaking]} />
       </div>
 
-      <Statement id="ai-title" title={howIWork.title} tone="soft">
+      <Statement
+        id="ai-title"
+        title={howIWork.title}
+        tone="soft"
+        aside={<Broll images={[broll.whiteboard]} variant="side" />}
+      >
         <p>{howIWork.quote}</p>
         <p className="statement-body">{howIWork.body}</p>
         {howIWork.essayHref && (
