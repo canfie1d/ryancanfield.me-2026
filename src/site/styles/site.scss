@@ -3068,3 +3068,84 @@ p.band-lede {
   margin: 0 auto;
   border-radius: 20px;
 }
+
+// Essay tiles: the project tile layout on the site's own surface.
+.essay-tile {
+  background: var(--surface);
+  color: var(--text);
+
+  @include when-dark {
+    background: var(--surface);
+  }
+
+  .tile-text p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .tile-meta {
+    margin-top: 0.8rem !important;
+    color: var(--muted);
+    font-size: 0.9rem;
+    -webkit-line-clamp: none !important;
+  }
+}
+
+.essay-tile-visual {
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 1.5rem 2rem 0;
+
+  > * {
+    max-width: 85%;
+    max-height: 17rem;
+    margin-bottom: -2rem;
+    rotate: -2deg;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .code-window pre {
+    max-height: 13rem;
+  }
+
+  .essay-photo {
+    aspect-ratio: 4 / 3;
+    height: 15rem;
+  }
+}
+
+.essay-tile:hover .essay-tile-visual > * {
+  transform: translateY(-10px);
+}
+
+// Writing hero: the desk set, muted, overlapping.
+.writing-photos {
+  position: relative;
+  height: clamp(16rem, 26vw, 22rem);
+
+  img {
+    position: absolute;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+    filter: saturate(0.55) contrast(0.96);
+    box-shadow: 0 30px 50px -26px rgb(0 0 0 / 60%);
+  }
+
+  .wp-main {
+    top: 0;
+    right: 0;
+    width: 74%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .wp-inset {
+    bottom: 0;
+    left: 0;
+    width: 42%;
+    aspect-ratio: 4 / 3;
+    object-position: 30% center;
+  }
+}

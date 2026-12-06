@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import type { EssayCard } from "~/site/cms/client";
-import { Band, Broll } from "~/site/components/design";
-import { broll } from "~/site/content/broll";
+import { Band } from "~/site/components/design";
 import { EssayVisual, essayMeta } from "~/site/components/EssayVisual";
+import { broll } from "~/site/content/broll";
 
-function EssayRow({ essay, flip }: { essay: EssayCard; flip?: boolean }) {
+/** An essay as a tile, like the personal project tiles, with its picture peeking in. */
+function EssayTile({ essay }: { essay: EssayCard }) {
   return (
-    <article className={`work-row essay-row${flip ? " flip" : ""}`}>
-      <div className="work-row-text reveal">
+    <article className="project-tile essay-tile">
+      <div className="tile-text">
         <h3>
           <Link
             to="/writing/$slug"
@@ -18,12 +19,9 @@ function EssayRow({ essay, flip }: { essay: EssayCard; flip?: boolean }) {
           </Link>
         </h3>
         <p>{essay.dek ?? essay.excerpt}</p>
-        <p className="muted small">{essayMeta(essay)}</p>
-        <span className="more" aria-hidden="true">
-          Read the essay →
-        </span>
+        <p className="tile-meta">{essayMeta(essay)}</p>
       </div>
-      <div className="essay-row-media rise-in">
+      <div className="tile-shot essay-tile-visual">
         <EssayVisual essay={essay} />
       </div>
     </article>
@@ -31,56 +29,30 @@ function EssayRow({ essay, flip }: { essay: EssayCard; flip?: boolean }) {
 }
 
 export function WritingPage({ essays }: { essays: EssayCard[] }) {
-  const [latest, ...rest] = essays;
-
-  if (!latest) {
-    return (
-      <Band compact>
-        <h1>Writing</h1>
-        <p className="band-lede">Writing is on its way.</p>
-      </Band>
-    );
-  }
-
   return (
     <>
-      <Band aside={<EssayVisual essay={latest} />} className="writing-band">
-        <h1>Writing</h1>
-        <article className="featured-essay">
-          <h2>
-            <Link to="/writing/$slug" params={{ slug: latest.slug }}>
-              {latest.title}
-            </Link>
-          </h2>
-          <p className="band-lede">{latest.dek ?? latest.excerpt}</p>
-          <p className="band-meta">{essayMeta(latest)}</p>
-          <div className="actions">
-            <Link
-              className="btn"
-              to="/writing/$slug"
-              params={{ slug: latest.slug }}
-            >
-              Read the essay
-            </Link>
+      <Band
+        compact
+        aside={
+          <div className="writing-photos" aria-hidden="true">
+            <img className="wp-main" src={broll.desk[0]} alt="" />
+            <img className="wp-inset" src={broll.desk[1]} alt="" />
           </div>
-        </article>
+        }
+      >
+        <h1>Writing</h1>
+        <p className="band-lede">
+          {essays.length === 0
+            ? "Writing is on its way."
+            : "How I work with agents, how I lead, and what I've changed my mind about."}
+        </p>
       </Band>
 
-      <div className="wrap broll-gap">
-        <Broll images={[...broll.desk]} />
-      </div>
-
-      {rest.length > 0 && (
-        <section
-          className="wrap section tone tone-soft"
-          aria-labelledby="more-title"
-        >
-          <h2 id="more-title" className="section-head">
-            More essays
-          </h2>
-          <div className="work-rows">
-            {rest.map((essay, i) => (
-              <EssayRow key={essay.slug} essay={essay} flip={i % 2 === 0} />
+      {essays.length > 0 && (
+        <section className="wrap section" aria-label="Essays">
+          <div className="tiles">
+            {essays.map((essay) => (
+              <EssayTile key={essay.slug} essay={essay} />
             ))}
           </div>
         </section>
