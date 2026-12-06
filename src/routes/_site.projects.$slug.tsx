@@ -6,14 +6,19 @@ import { ProjectPage } from "~/site/pages/ProjectPage";
 
 export const Route = createFileRoute("/_site/projects/$slug")({
   loader: async ({ params }) => {
-    const project = await cms.project(params.slug);
+    const [project, all] = await Promise.all([
+      cms.project(params.slug),
+      cms.projects(),
+    ]);
     if (!project) throw notFound();
-    return project;
+    const at = all.findIndex((p) => p.slug === project.slug);
+    const next = all.length > 1 ? all[(at + 1) % all.length] : undefined;
+    return { project, next: next && { slug: next.slug, title: next.title } };
   },
   head: ({ loaderData, params }) =>
     pageHead({
-      title: loaderData?.title,
-      description: loaderData?.cardSummary,
+      title: loaderData?.project.title,
+      description: loaderData?.project.cardSummary,
       path: `/projects/${params.slug}`,
     }),
   notFoundComponent: () => (
@@ -23,6 +28,6 @@ export const Route = createFileRoute("/_site/projects/$slug")({
     />
   ),
   component: function Project() {
-    return <ProjectPage project={Route.useLoaderData()} />;
+    return <ProjectPage {...Route.useLoaderData()} />;
   },
 });
