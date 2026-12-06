@@ -2915,3 +2915,21 @@ p.band-lede {
 .broll-side .broll-item img[src*="CC33924"] {
   object-position: 22% center;
 }
+
+// Hero stack: the top-left photo sits over the main one, the small photo has
+// no frame, and all three are muted.
+.hero-photo.back {
+  z-index: 3;
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 55%);
+}
+
+.hero-photo.inset {
+  z-index: 4;
+  border: 0;
+}
+
+.hero-photo.main img,
+.hero-photo.back img,
+.hero-photo.inset img {
+  filter: saturate(0.55) contrast(0.94) brightness(1.02);
+}
