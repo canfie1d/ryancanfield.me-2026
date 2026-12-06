@@ -6,7 +6,7 @@
 export const hero = {
   title:
     "Senior software engineer building agentic systems and the products around them.",
-  lede: "I started my career as a designer, and I have written React since 2014. I have managed engineers since 2020 while still contributing to multiple codebases, often in parallel.",
+  lede: "I started my career as a designer, and I've written React for over a decade. I lead engineering teams and still write code alongside them.",
   location: "Seattle, or remote in the US.",
   image: {
     src: "/images/ryan-office-1600.jpg",
