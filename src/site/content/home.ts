@@ -127,7 +127,7 @@ export const leadership = {
     "Claude Certified Architect (CCA-F), Anthropic, 2026",
     "Engineering Management certificate, LeadDev, 2023",
     "Management Training certificate, Reverb, 2022",
-    "Expert witness in two software delivery disputes, 2024. In each, I audited the codebase to see whether it met industry standards and did what the firm said it would, and wrote a report.",
+    "Expert witness in two software delivery disputes, 2024",
     "Interface design featured in the CES keynote, 2018",
   ],
 } as const;
