@@ -2682,3 +2682,83 @@ p.band-lede {
     height: 22rem;
   }
 }
+
+// One photo treatment for the whole site: colors softened, then toned toward
+// the page palette (slate shadows, cobalt mids). Product screens are left as is.
+:root {
+  --photo-tone: linear-gradient(155deg, #8fa0e8 0%, #3c4f9e 55%, #1d2433 100%);
+  --photo-tone-opacity: 0.38;
+}
+
+.set-photo,
+.broll-item,
+.about-photo {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--photo-tone);
+    mix-blend-mode: color;
+    opacity: var(--photo-tone-opacity);
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease);
+  }
+
+  img {
+    filter: saturate(0.55) contrast(0.94) brightness(1.04);
+  }
+
+  &:hover::before {
+    opacity: calc(var(--photo-tone-opacity) * 0.45);
+  }
+
+  &:hover img {
+    filter: saturate(0.8) contrast(0.97) brightness(1.03);
+  }
+
+  @include when-dark {
+    --photo-tone-opacity: 0.4;
+
+    img {
+      filter: saturate(0.5) contrast(0.92) brightness(0.88);
+    }
+  }
+}
+
+// The hero set drops its hard duotone for the shared tone.
+.set-photo {
+  background: #1d2433;
+
+  img {
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
+  &:hover img {
+    mix-blend-mode: normal;
+  }
+}
+
+// Supporting photos keep their quiet blend into the page, now in soft color.
+.broll-item img {
+  opacity: 0.8;
+
+  @include when-dark {
+    mix-blend-mode: normal;
+    opacity: 0.55;
+  }
+}
+
+.broll-side .broll-item img[src*="sunset"] {
+  filter: saturate(0.6) contrast(0.95);
+  opacity: 0.85;
+}
+
+.about-photo img {
+  filter: saturate(0.6) contrast(0.95);
+}
