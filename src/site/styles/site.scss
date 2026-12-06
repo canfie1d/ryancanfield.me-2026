@@ -2933,3 +2933,14 @@ p.band-lede {
 .hero-photo.inset img {
   filter: saturate(0.55) contrast(0.94) brightness(1.02);
 }
+
+// Project tile screens sit fully inside the tile, with room to lift on hover.
+.tile-shot {
+  align-items: center;
+  padding: 1.5rem 2rem 2.5rem;
+
+  img {
+    max-height: 17rem;
+    margin-bottom: 0;
+  }
+}
