@@ -1977,3 +1977,57 @@ p.band-lede {
     grid-template-columns: 1fr;
   }
 }
+
+// Case study header: a full-width title, the summary beside the facts, and the
+// figures along the bottom.
+.band.case-hero {
+  .band-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: clamp(4rem, 9vw, 6.5rem) clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    line-height: 1;
+  }
+}
+
+.case-hero-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: 1.5rem;
+
+  .band-lede p {
+    max-width: 42rem;
+  }
+}
+
+.case-facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+
+  div {
+    padding-top: 0.8rem;
+    border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+  }
+
+  dt {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .case-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}

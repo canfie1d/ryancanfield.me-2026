@@ -1,7 +1,6 @@
 import type { CaseStudy } from "~/site/cms/client";
 import {
   Band,
-  BigStats,
   LeadCards,
   listItems,
   NextBand,
@@ -35,25 +34,37 @@ export function CaseStudyPage({
   return (
     <article>
       <Band
-        aside={
-          study.stats?.length ? <BigStats stats={study.stats} /> : undefined
+        className="case-hero"
+        below={
+          study.stats?.length ? (
+            <ul className="band-stats" aria-label="Results">
+              {study.stats.map((stat) => (
+                <li key={stat._key}>
+                  <b>{stat.value}</b>
+                  <span>{stat.label}</span>
+                </li>
+              ))}
+            </ul>
+          ) : undefined
         }
       >
         {study.tag && <span className="badge">{study.tag}</span>}
-        <h1 className="h1-long">{study.title}</h1>
-        <div className="band-lede">
-          <Prose value={study.summary} />
+        <h1>{study.title}</h1>
+        <div className="case-hero-grid">
+          <div className="band-lede">
+            <Prose value={study.summary} />
+          </div>
+          {facts.length > 0 && (
+            <dl className="case-facts">
+              {facts.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
-        {facts.length > 0 && (
-          <dl className="band-facts">
-            {facts.map(([label, value]) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
       </Band>
 
       {study.problem?.length ? (
