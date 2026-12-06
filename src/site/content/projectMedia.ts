@@ -41,7 +41,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
   "pause-reset": {
     site: "https://pause-reset.com",
     theme: {
-      bg: "#e7e5ea",
+      bg: "#d9d3e3",
       ink: "#1d1c20",
       accent: "#a5461f",
       soft: "#f4f2f5",
