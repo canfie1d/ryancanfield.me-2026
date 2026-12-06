@@ -2840,3 +2840,73 @@ p.band-lede {
   font-size: clamp(2.4rem, 4.6vw, 3.6rem);
   letter-spacing: -0.02em;
 }
+
+// Supporting photos: no hover. The blue tone clears as each photo scrolls into
+// view, leaving it in soft, muted color.
+.broll-item:hover img,
+.about-photo:hover img {
+  filter: saturate(0.55) contrast(0.94) brightness(1.04);
+  opacity: 0.8;
+}
+
+.about-photo:hover img {
+  filter: saturate(0.6) contrast(0.95);
+  opacity: 1;
+}
+
+.broll-item:hover::before,
+.about-photo:hover::before {
+  opacity: calc(var(--photo-tone-opacity) * var(--tone));
+}
+
+// --tone runs from 1 to 0 as the photo scrolls into view; the tint reads it.
+@property --tone {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.broll-item::before,
+.about-photo::before {
+  opacity: calc(var(--photo-tone-opacity) * var(--tone));
+  transition: none;
+}
+
+@supports (animation-timeline: view()) {
+  .broll-item {
+    animation:
+      broll-drift linear both,
+      tone-clear linear both;
+    animation-timeline: view(), view();
+    animation-range:
+      normal,
+      entry 10% cover 45%;
+  }
+
+  .broll-item:nth-child(2) {
+    animation-name: broll-drift-alt, tone-clear;
+  }
+
+  .about-photo {
+    animation: tone-clear linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+}
+
+@keyframes tone-clear {
+  from {
+    --tone: 1;
+  }
+
+  to {
+    --tone: 0;
+  }
+}
+
+.broll-item:hover img {
+  @include when-dark {
+    filter: saturate(0.5) contrast(0.92) brightness(0.88);
+    opacity: 0.55;
+  }
+}
