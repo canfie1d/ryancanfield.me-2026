@@ -103,7 +103,7 @@ export function HomePage({
         }))}
       />
 
-      <div className="wrap">
+      <div className="wrap talk-strip">
         <Broll images={[...broll.speaking]} />
       </div>
 

@@ -3343,3 +3343,9 @@ p.band-lede {
     margin: 0 0 1.1rem;
   }
 }
+
+// The talk photos get room of their own above and below.
+.wrap.talk-strip {
+  margin-top: 0;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
