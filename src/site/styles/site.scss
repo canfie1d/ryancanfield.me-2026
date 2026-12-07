@@ -3370,3 +3370,12 @@ p.band-lede {
     break-inside: avoid;
   }
 }
+
+// Even out line lengths on large text so no line ends with a stray word.
+h1,
+h2,
+h3,
+.statement .statement-text p:first-child,
+.band-lede {
+  text-wrap: balance;
+}
