@@ -1,7 +1,11 @@
 import type { CSSProperties } from "react";
 import { Collage, Shot, themeVars } from "~/site/components/design";
 import { Diagram, hasDiagram } from "~/site/components/Diagram";
-import { defaultTheme, projectMedia } from "~/site/content/projectMedia";
+import {
+  caseThemes,
+  defaultTheme,
+  projectMedia,
+} from "~/site/content/projectMedia";
 
 /** A case study as a wide row: words on one side, its diagram on the other. */
 export function CaseStudyRow({
@@ -130,7 +134,10 @@ export function CaseStudyTile({
   kind: string;
 }) {
   return (
-    <article className="project-tile wide case-tile">
+    <article
+      className="project-tile wide case-tile themed"
+      style={themeVars(caseThemes[slug] ?? defaultTheme) as CSSProperties}
+    >
       <div className="tile-text">
         <span className="badge">{kind}</span>
         <h3>

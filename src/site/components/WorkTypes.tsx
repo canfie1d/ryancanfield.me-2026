@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { Shot, themeVars } from "~/site/components/design";
 import { Diagram, hasDiagram } from "~/site/components/Diagram";
 import type { WorkType } from "~/site/content/home";
-import { projectMedia } from "~/site/content/projectMedia";
+import { projectMedia, themeFor } from "~/site/content/projectMedia";
 
 type Item = { slug: string; name: string; href?: string };
 
@@ -13,9 +13,10 @@ type Item = { slug: string; name: string; href?: string };
 function TypeCard({ type, items }: { type: WorkType; items: Item[] }) {
   const first = type.slugs[0]!;
   const media = projectMedia[first];
-  const style = media ? (themeVars(media.theme) as CSSProperties) : undefined;
+  const theme = themeFor(first);
+  const style = theme ? (themeVars(theme) as CSSProperties) : undefined;
   return (
-    <article className={`type-card${media ? " product" : ""}`} style={style}>
+    <article className={`type-card${theme ? " product" : ""}`} style={style}>
       <div className="type-visual" aria-hidden="true">
         {hasDiagram(first) ? (
           <div className="type-diagram">

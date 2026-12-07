@@ -174,3 +174,28 @@ export const projectMedia: Record<string, ProjectMedia> = {
     ],
   },
 };
+
+/**
+ * Soft palettes for the client case studies, so every work card has its own
+ * color: cobalt for agentic work, green for the healthcare sync, blue-gray for
+ * the transit platform.
+ */
+export const caseThemes: Record<string, Theme> = {
+  asdlc: { bg: "#dfe4f6", ink: "#1b2350", accent: "#2f4bc9", soft: "#eef1fb" },
+  "pharma-sync": {
+    bg: "#d8ebe4",
+    ink: "#0f3329",
+    accent: "#1b6e52",
+    soft: "#edf6f2",
+  },
+  shuttle: {
+    bg: "#dce6ee",
+    ink: "#132b3d",
+    accent: "#2a6386",
+    soft: "#eef4f8",
+  },
+};
+
+/** The palette for any work item, client or personal. */
+export const themeFor = (slug: string): Theme | undefined =>
+  caseThemes[slug] ?? projectMedia[slug]?.theme;

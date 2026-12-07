@@ -3443,3 +3443,86 @@ h3,
   font: 500 1.05rem var(--sans);
   font-variant-numeric: tabular-nums;
 }
+
+// Every work card in its own soft color. Client cards take their palette like
+// the products do, and all of them warm toward their accent on hover.
+.case-tile.themed {
+  background: var(--p-bg);
+  color: var(--p-ink);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 14%, var(--surface));
+    color: var(--text);
+  }
+}
+
+.project-tile,
+.type-card.product {
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.project-tile:hover,
+.type-card.product:hover {
+  background: color-mix(in srgb, var(--p-bg) 90%, var(--p-accent));
+  box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--p-accent) 70%, transparent);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 20%, var(--surface));
+  }
+}
+
+// Tags pick up the card's accent.
+.project-tile .badge,
+.type-card .badge {
+  border-color: color-mix(in srgb, var(--p-accent, currentcolor) 55%, transparent);
+  color: var(--p-accent-text, currentcolor);
+
+  @include when-dark {
+    color: inherit;
+  }
+}
+
+.type-card.product .type-links {
+  border-color: color-mix(in srgb, var(--p-accent) 30%, transparent);
+}
+
+// Dark mode: tint each card with its accent, so the colors stay distinct.
+.project-tile,
+.type-card.product,
+.case-tile.themed {
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-accent) 13%, var(--surface));
+    color: var(--text);
+  }
+
+  &:hover {
+    @include when-dark {
+      background: color-mix(in srgb, var(--p-accent) 20%, var(--surface));
+    }
+  }
+}
+
+.essay-tile {
+  @include when-dark {
+    background: var(--surface);
+  }
+}
+
+// Quorum's card is dark in light mode; its tags stay in its light ink.
+.project-tile[data-slug="quorum"] .badge,
+.type-card[style*="#0e1311"] .badge {
+  color: inherit;
+}
+
+// Tags keep the card's ink for text and take the accent only in the border.
+.project-tile .badge,
+.type-card .badge {
+  color: inherit;
+}
+
+.essay-tile .tile-meta {
+  color: color-mix(in srgb, var(--text) 82%, var(--surface));
+}
