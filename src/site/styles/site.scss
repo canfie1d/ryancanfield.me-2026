@@ -3083,6 +3083,7 @@ p.band-lede {
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
   }
 
   .tile-meta {
@@ -3090,6 +3091,7 @@ p.band-lede {
     color: var(--muted);
     font-size: 0.9rem;
     -webkit-line-clamp: none !important;
+    line-clamp: none !important;
   }
 }
 
