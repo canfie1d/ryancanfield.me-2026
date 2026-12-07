@@ -27,6 +27,19 @@ export const recommendation = defineType({
       of: [{ type: 'text' }],
     }),
     defineField({
+      name: 'paraphrase',
+      type: 'text',
+      rows: 4,
+      description:
+        'Shorter version in the same meaning, shown on the 2026 home page. Shown without quotation marks, because it is not their exact words.',
+    }),
+    defineField({
+      name: 'showOnHome',
+      type: 'boolean',
+      title: 'Show on the 2026 home page',
+      initialValue: false,
+    }),
+    defineField({
       name: 'order',
       type: 'number',
       title: 'Display Order',

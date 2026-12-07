@@ -3,7 +3,7 @@ import { ACHIEVEMENTS } from "~/data/achievements";
 import { themeConfig, unlockableThemeConfig } from "~/data/themeConfig";
 import { AchievementType, useAchievementStore } from "~/stores/achievements";
 import { useInventoryStore } from "~/stores/inventory";
-import { useAchievements, useUiStrings } from "~/hooks/useSanityContent";
+import { useUiStrings } from "~/hooks/useSanityContent";
 import { formatDate } from "~/helpers/formatDate";
 
 import GameContentBody from "~/components/GameContentBody/GameContentBody";
@@ -12,10 +12,10 @@ import Text from "~/components/Text";
 
 const CodexGameContent = () => {
   const achievements = useAchievementStore((store) => store.achievements);
+  const achievementsLookup = useAchievementStore((store) => store.achievementsLookup);
   const hasItem = useInventoryStore((store) => store.hasItem);
-  const { data: sanityAchievements } = useAchievements();
   const { data: ui } = useUiStrings();
-  const achievementsList = (sanityAchievements ?? ACHIEVEMENTS) as AchievementType[];
+  const achievementsList = (achievementsLookup ?? ACHIEVEMENTS) as AchievementType[];
   const totalAchievements = achievementsList.length;
 
   return (

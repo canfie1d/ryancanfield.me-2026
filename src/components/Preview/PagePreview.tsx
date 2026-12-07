@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { PageNames, pageNames } from "~/data/themeConfig";
 import { isGameLanePath, previewTargetsUseGameUrls } from "~/constants/gameRoutes";
 import { usePageMeta } from "~/hooks/usePageMeta";
@@ -12,7 +12,7 @@ import { useGetColorsFromTheme } from "~/helpers/getColorsFromTheme";
 const PagePreview = ({ pageName, hideAll }: { pageName: PageNames; hideAll?: boolean }) => {
   const orientation = useOrientation();
   const isPortrait = orientation === "portrait";
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const metaData = usePageMeta(pageName);
   const gameModeActive = previewTargetsUseGameUrls(pathname);
   const indexOfPage = pageNames.indexOf(pageName);

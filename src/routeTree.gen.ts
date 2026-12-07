@@ -9,9 +9,24 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
-import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as PlayRouteImport } from './routes/play'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as PlayIndexRouteImport } from './routes/play.index'
+import { Route as SiteIndexRouteImport } from './routes/_site.index'
 import { Route as StudioSplatRouteImport } from './routes/studio.$'
+import { Route as PlayChar9466Char9463Char9467Char9464RouteImport } from './routes/play.⓺⓷⓻⓸'
+import { Route as PlayWritingRouteImport } from './routes/play.writing'
+import { Route as PlayWorkRouteImport } from './routes/play.work'
+import { Route as PlayTheSignetRouteImport } from './routes/play.the-signet'
+import { Route as PlayTheScrollRouteImport } from './routes/play.the-scroll'
+import { Route as PlayTheGuildRouteImport } from './routes/play.the-guild'
+import { Route as PlayTheCodexRouteImport } from './routes/play.the-codex'
+import { Route as PlayEryndorRouteImport } from './routes/play.eryndor'
+import { Route as PlayContactRouteImport } from './routes/play.contact'
+import { Route as PlayAboutRouteImport } from './routes/play.about'
+import { Route as Play6374RouteImport } from './routes/play.6374'
+import { Route as PlaySplatRouteImport } from './routes/play.$'
 import { Route as ApiThemePickerRouteImport } from './routes/api/theme-picker'
 import { Route as ApiSaveUserStateRouteImport } from './routes/api/save-user-state'
 import { Route as ApiGithubContributionsRouteImport } from './routes/api/github-contributions'
@@ -19,34 +34,106 @@ import { Route as ApiGetUserStateRouteImport } from './routes/api/get-user-state
 import { Route as ApiGetAchievementsRouteImport } from './routes/api/get-achievements'
 import { Route as ApiDeleteAchievementsRouteImport } from './routes/api/delete-achievements'
 import { Route as ApiAddAchievementRouteImport } from './routes/api/add-achievement'
-import { Route as AppWritingRouteImport } from './routes/_app.writing'
-import { Route as AppWorkRouteImport } from './routes/_app.work'
-import { Route as AppContactRouteImport } from './routes/_app.contact'
-import { Route as AppAboutRouteImport } from './routes/_app.about'
-import { Route as AppSplatRouteImport } from './routes/_app.$'
-import { Route as AppWorkIndexRouteImport } from './routes/_app.work.index'
-import { Route as AppWorkIdRouteImport } from './routes/_app.work.$id'
-import { Route as gameAppChar9466Char9463Char9467Char9464RouteImport } from './routes/(game)/_app.⓺⓷⓻⓸'
-import { Route as gameAppTheSignetRouteImport } from './routes/(game)/_app.the-signet'
-import { Route as gameAppTheScrollRouteImport } from './routes/(game)/_app.the-scroll'
-import { Route as gameAppTheGuildRouteImport } from './routes/(game)/_app.the-guild'
-import { Route as gameAppTheCodexRouteImport } from './routes/(game)/_app.the-codex'
-import { Route as gameAppEryndorRouteImport } from './routes/(game)/_app.eryndor'
-import { Route as gameApp6374RouteImport } from './routes/(game)/_app.6374'
+import { Route as SiteExperienceRouteImport } from './routes/_site.experience'
+import { Route as PlayWorkIndexRouteImport } from './routes/play.work.index'
+import { Route as SiteWritingIndexRouteImport } from './routes/_site.writing.index'
+import { Route as SiteWorkIndexRouteImport } from './routes/_site.work.index'
+import { Route as SiteContactIndexRouteImport } from './routes/_site.contact.index'
+import { Route as PlayWorkIdRouteImport } from './routes/play.work.$id'
+import { Route as SiteWritingSlugRouteImport } from './routes/_site.writing.$slug'
+import { Route as SiteWorkSlugRouteImport } from './routes/_site.work.$slug'
+import { Route as SiteProjectsSlugRouteImport } from './routes/_site.projects.$slug'
+import { Route as SiteContactThanksRouteImport } from './routes/_site.contact.thanks'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppIndexRoute = AppIndexRouteImport.update({
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayIndexRoute = PlayIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => PlayRoute,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SiteRoute,
 } as any)
 const StudioSplatRoute = StudioSplatRouteImport.update({
   id: '/studio/$',
   path: '/studio/$',
   getParentRoute: () => rootRouteImport,
+} as any)
+const PlayChar9466Char9463Char9467Char9464Route =
+  PlayChar9466Char9463Char9467Char9464RouteImport.update({
+    id: '/⓺⓷⓻⓸',
+    path: '/⓺⓷⓻⓸',
+    getParentRoute: () => PlayRoute,
+  } as any)
+const PlayWritingRoute = PlayWritingRouteImport.update({
+  id: '/writing',
+  path: '/writing',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayWorkRoute = PlayWorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayTheSignetRoute = PlayTheSignetRouteImport.update({
+  id: '/the-signet',
+  path: '/the-signet',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayTheScrollRoute = PlayTheScrollRouteImport.update({
+  id: '/the-scroll',
+  path: '/the-scroll',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayTheGuildRoute = PlayTheGuildRouteImport.update({
+  id: '/the-guild',
+  path: '/the-guild',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayTheCodexRoute = PlayTheCodexRouteImport.update({
+  id: '/the-codex',
+  path: '/the-codex',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayEryndorRoute = PlayEryndorRouteImport.update({
+  id: '/eryndor',
+  path: '/eryndor',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayContactRoute = PlayContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlayAboutRoute = PlayAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => PlayRoute,
+} as any)
+const Play6374Route = Play6374RouteImport.update({
+  id: '/6374',
+  path: '/6374',
+  getParentRoute: () => PlayRoute,
+} as any)
+const PlaySplatRoute = PlaySplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => PlayRoute,
 } as any)
 const ApiThemePickerRoute = ApiThemePickerRouteImport.update({
   id: '/api/theme-picker',
@@ -83,85 +170,62 @@ const ApiAddAchievementRoute = ApiAddAchievementRouteImport.update({
   path: '/api/add-achievement',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppWritingRoute = AppWritingRouteImport.update({
-  id: '/writing',
-  path: '/writing',
-  getParentRoute: () => AppRoute,
+const SiteExperienceRoute = SiteExperienceRouteImport.update({
+  id: '/experience',
+  path: '/experience',
+  getParentRoute: () => SiteRoute,
 } as any)
-const AppWorkRoute = AppWorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppContactRoute = AppContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppAboutRoute = AppAboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppSplatRoute = AppSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppWorkIndexRoute = AppWorkIndexRouteImport.update({
+const PlayWorkIndexRoute = PlayWorkIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AppWorkRoute,
+  getParentRoute: () => PlayWorkRoute,
 } as any)
-const AppWorkIdRoute = AppWorkIdRouteImport.update({
+const SiteWritingIndexRoute = SiteWritingIndexRouteImport.update({
+  id: '/writing/',
+  path: '/writing/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteWorkIndexRoute = SiteWorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteContactIndexRoute = SiteContactIndexRouteImport.update({
+  id: '/contact/',
+  path: '/contact/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const PlayWorkIdRoute = PlayWorkIdRouteImport.update({
   id: '/$id',
   path: '/$id',
-  getParentRoute: () => AppWorkRoute,
+  getParentRoute: () => PlayWorkRoute,
 } as any)
-const gameAppChar9466Char9463Char9467Char9464Route =
-  gameAppChar9466Char9463Char9467Char9464RouteImport.update({
-    id: '/(game)/_app/⓺⓷⓻⓸',
-    path: '/⓺⓷⓻⓸',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const gameAppTheSignetRoute = gameAppTheSignetRouteImport.update({
-  id: '/(game)/_app/the-signet',
-  path: '/the-signet',
-  getParentRoute: () => rootRouteImport,
+const SiteWritingSlugRoute = SiteWritingSlugRouteImport.update({
+  id: '/writing/$slug',
+  path: '/writing/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
-const gameAppTheScrollRoute = gameAppTheScrollRouteImport.update({
-  id: '/(game)/_app/the-scroll',
-  path: '/the-scroll',
-  getParentRoute: () => rootRouteImport,
+const SiteWorkSlugRoute = SiteWorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
-const gameAppTheGuildRoute = gameAppTheGuildRouteImport.update({
-  id: '/(game)/_app/the-guild',
-  path: '/the-guild',
-  getParentRoute: () => rootRouteImport,
+const SiteProjectsSlugRoute = SiteProjectsSlugRouteImport.update({
+  id: '/projects/$slug',
+  path: '/projects/$slug',
+  getParentRoute: () => SiteRoute,
 } as any)
-const gameAppTheCodexRoute = gameAppTheCodexRouteImport.update({
-  id: '/(game)/_app/the-codex',
-  path: '/the-codex',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const gameAppEryndorRoute = gameAppEryndorRouteImport.update({
-  id: '/(game)/_app/eryndor',
-  path: '/eryndor',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const gameApp6374Route = gameApp6374RouteImport.update({
-  id: '/(game)/_app/6374',
-  path: '/6374',
-  getParentRoute: () => rootRouteImport,
+const SiteContactThanksRoute = SiteContactThanksRouteImport.update({
+  id: '/contact/thanks',
+  path: '/contact/thanks',
+  getParentRoute: () => SiteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
-  '/$': typeof AppSplatRoute
-  '/about': typeof AppAboutRoute
-  '/contact': typeof AppContactRoute
-  '/work': typeof AppWorkRouteWithChildren
-  '/writing': typeof AppWritingRoute
+  '/$': typeof SplatRoute
+  '/': typeof SiteIndexRoute
+  '/play': typeof PlayRouteWithChildren
+  '/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
   '/api/get-achievements': typeof ApiGetAchievementsRoute
@@ -169,22 +233,33 @@ export interface FileRoutesByFullPath {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/save-user-state': typeof ApiSaveUserStateRoute
   '/api/theme-picker': typeof ApiThemePickerRoute
+  '/play/$': typeof PlaySplatRoute
+  '/play/6374': typeof Play6374Route
+  '/play/about': typeof PlayAboutRoute
+  '/play/contact': typeof PlayContactRoute
+  '/play/eryndor': typeof PlayEryndorRoute
+  '/play/the-codex': typeof PlayTheCodexRoute
+  '/play/the-guild': typeof PlayTheGuildRoute
+  '/play/the-scroll': typeof PlayTheScrollRoute
+  '/play/the-signet': typeof PlayTheSignetRoute
+  '/play/work': typeof PlayWorkRouteWithChildren
+  '/play/writing': typeof PlayWritingRoute
+  '/play/⓺⓷⓻⓸': typeof PlayChar9466Char9463Char9467Char9464Route
   '/studio/$': typeof StudioSplatRoute
-  '/6374': typeof gameApp6374Route
-  '/eryndor': typeof gameAppEryndorRoute
-  '/the-codex': typeof gameAppTheCodexRoute
-  '/the-guild': typeof gameAppTheGuildRoute
-  '/the-scroll': typeof gameAppTheScrollRoute
-  '/the-signet': typeof gameAppTheSignetRoute
-  '/⓺⓷⓻⓸': typeof gameAppChar9466Char9463Char9467Char9464Route
-  '/work/$id': typeof AppWorkIdRoute
-  '/work/': typeof AppWorkIndexRoute
+  '/play/': typeof PlayIndexRoute
+  '/contact/thanks': typeof SiteContactThanksRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/work/$slug': typeof SiteWorkSlugRoute
+  '/writing/$slug': typeof SiteWritingSlugRoute
+  '/play/work/$id': typeof PlayWorkIdRoute
+  '/contact/': typeof SiteContactIndexRoute
+  '/work/': typeof SiteWorkIndexRoute
+  '/writing/': typeof SiteWritingIndexRoute
+  '/play/work/': typeof PlayWorkIndexRoute
 }
 export interface FileRoutesByTo {
-  '/$': typeof AppSplatRoute
-  '/about': typeof AppAboutRoute
-  '/contact': typeof AppContactRoute
-  '/writing': typeof AppWritingRoute
+  '/$': typeof SplatRoute
+  '/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
   '/api/get-achievements': typeof ApiGetAchievementsRoute
@@ -192,26 +267,36 @@ export interface FileRoutesByTo {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/save-user-state': typeof ApiSaveUserStateRoute
   '/api/theme-picker': typeof ApiThemePickerRoute
+  '/play/$': typeof PlaySplatRoute
+  '/play/6374': typeof Play6374Route
+  '/play/about': typeof PlayAboutRoute
+  '/play/contact': typeof PlayContactRoute
+  '/play/eryndor': typeof PlayEryndorRoute
+  '/play/the-codex': typeof PlayTheCodexRoute
+  '/play/the-guild': typeof PlayTheGuildRoute
+  '/play/the-scroll': typeof PlayTheScrollRoute
+  '/play/the-signet': typeof PlayTheSignetRoute
+  '/play/writing': typeof PlayWritingRoute
+  '/play/⓺⓷⓻⓸': typeof PlayChar9466Char9463Char9467Char9464Route
   '/studio/$': typeof StudioSplatRoute
-  '/': typeof AppIndexRoute
-  '/6374': typeof gameApp6374Route
-  '/eryndor': typeof gameAppEryndorRoute
-  '/the-codex': typeof gameAppTheCodexRoute
-  '/the-guild': typeof gameAppTheGuildRoute
-  '/the-scroll': typeof gameAppTheScrollRoute
-  '/the-signet': typeof gameAppTheSignetRoute
-  '/⓺⓷⓻⓸': typeof gameAppChar9466Char9463Char9467Char9464Route
-  '/work/$id': typeof AppWorkIdRoute
-  '/work': typeof AppWorkIndexRoute
+  '/': typeof SiteIndexRoute
+  '/play': typeof PlayIndexRoute
+  '/contact/thanks': typeof SiteContactThanksRoute
+  '/projects/$slug': typeof SiteProjectsSlugRoute
+  '/work/$slug': typeof SiteWorkSlugRoute
+  '/writing/$slug': typeof SiteWritingSlugRoute
+  '/play/work/$id': typeof PlayWorkIdRoute
+  '/contact': typeof SiteContactIndexRoute
+  '/work': typeof SiteWorkIndexRoute
+  '/writing': typeof SiteWritingIndexRoute
+  '/play/work': typeof PlayWorkIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
-  '/_app/$': typeof AppSplatRoute
-  '/_app/about': typeof AppAboutRoute
-  '/_app/contact': typeof AppContactRoute
-  '/_app/work': typeof AppWorkRouteWithChildren
-  '/_app/writing': typeof AppWritingRoute
+  '/$': typeof SplatRoute
+  '/_site': typeof SiteRouteWithChildren
+  '/play': typeof PlayRouteWithChildren
+  '/_site/experience': typeof SiteExperienceRoute
   '/api/add-achievement': typeof ApiAddAchievementRoute
   '/api/delete-achievements': typeof ApiDeleteAchievementsRoute
   '/api/get-achievements': typeof ApiGetAchievementsRoute
@@ -219,27 +304,38 @@ export interface FileRoutesById {
   '/api/github-contributions': typeof ApiGithubContributionsRoute
   '/api/save-user-state': typeof ApiSaveUserStateRoute
   '/api/theme-picker': typeof ApiThemePickerRoute
+  '/play/$': typeof PlaySplatRoute
+  '/play/6374': typeof Play6374Route
+  '/play/about': typeof PlayAboutRoute
+  '/play/contact': typeof PlayContactRoute
+  '/play/eryndor': typeof PlayEryndorRoute
+  '/play/the-codex': typeof PlayTheCodexRoute
+  '/play/the-guild': typeof PlayTheGuildRoute
+  '/play/the-scroll': typeof PlayTheScrollRoute
+  '/play/the-signet': typeof PlayTheSignetRoute
+  '/play/work': typeof PlayWorkRouteWithChildren
+  '/play/writing': typeof PlayWritingRoute
+  '/play/⓺⓷⓻⓸': typeof PlayChar9466Char9463Char9467Char9464Route
   '/studio/$': typeof StudioSplatRoute
-  '/_app/': typeof AppIndexRoute
-  '/(game)/_app/6374': typeof gameApp6374Route
-  '/(game)/_app/eryndor': typeof gameAppEryndorRoute
-  '/(game)/_app/the-codex': typeof gameAppTheCodexRoute
-  '/(game)/_app/the-guild': typeof gameAppTheGuildRoute
-  '/(game)/_app/the-scroll': typeof gameAppTheScrollRoute
-  '/(game)/_app/the-signet': typeof gameAppTheSignetRoute
-  '/(game)/_app/⓺⓷⓻⓸': typeof gameAppChar9466Char9463Char9467Char9464Route
-  '/_app/work/$id': typeof AppWorkIdRoute
-  '/_app/work/': typeof AppWorkIndexRoute
+  '/_site/': typeof SiteIndexRoute
+  '/play/': typeof PlayIndexRoute
+  '/_site/contact/thanks': typeof SiteContactThanksRoute
+  '/_site/projects/$slug': typeof SiteProjectsSlugRoute
+  '/_site/work/$slug': typeof SiteWorkSlugRoute
+  '/_site/writing/$slug': typeof SiteWritingSlugRoute
+  '/play/work/$id': typeof PlayWorkIdRoute
+  '/_site/contact/': typeof SiteContactIndexRoute
+  '/_site/work/': typeof SiteWorkIndexRoute
+  '/_site/writing/': typeof SiteWritingIndexRoute
+  '/play/work/': typeof PlayWorkIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/$'
-    | '/about'
-    | '/contact'
-    | '/work'
-    | '/writing'
+    | '/'
+    | '/play'
+    | '/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
     | '/api/get-achievements'
@@ -247,22 +343,33 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/api/save-user-state'
     | '/api/theme-picker'
+    | '/play/$'
+    | '/play/6374'
+    | '/play/about'
+    | '/play/contact'
+    | '/play/eryndor'
+    | '/play/the-codex'
+    | '/play/the-guild'
+    | '/play/the-scroll'
+    | '/play/the-signet'
+    | '/play/work'
+    | '/play/writing'
+    | '/play/⓺⓷⓻⓸'
     | '/studio/$'
-    | '/6374'
-    | '/eryndor'
-    | '/the-codex'
-    | '/the-guild'
-    | '/the-scroll'
-    | '/the-signet'
-    | '/⓺⓷⓻⓸'
-    | '/work/$id'
+    | '/play/'
+    | '/contact/thanks'
+    | '/projects/$slug'
+    | '/work/$slug'
+    | '/writing/$slug'
+    | '/play/work/$id'
+    | '/contact/'
     | '/work/'
+    | '/writing/'
+    | '/play/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/$'
-    | '/about'
-    | '/contact'
-    | '/writing'
+    | '/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
     | '/api/get-achievements'
@@ -270,25 +377,35 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/api/save-user-state'
     | '/api/theme-picker'
+    | '/play/$'
+    | '/play/6374'
+    | '/play/about'
+    | '/play/contact'
+    | '/play/eryndor'
+    | '/play/the-codex'
+    | '/play/the-guild'
+    | '/play/the-scroll'
+    | '/play/the-signet'
+    | '/play/writing'
+    | '/play/⓺⓷⓻⓸'
     | '/studio/$'
     | '/'
-    | '/6374'
-    | '/eryndor'
-    | '/the-codex'
-    | '/the-guild'
-    | '/the-scroll'
-    | '/the-signet'
-    | '/⓺⓷⓻⓸'
-    | '/work/$id'
+    | '/play'
+    | '/contact/thanks'
+    | '/projects/$slug'
+    | '/work/$slug'
+    | '/writing/$slug'
+    | '/play/work/$id'
+    | '/contact'
     | '/work'
+    | '/writing'
+    | '/play/work'
   id:
     | '__root__'
-    | '/_app'
-    | '/_app/$'
-    | '/_app/about'
-    | '/_app/contact'
-    | '/_app/work'
-    | '/_app/writing'
+    | '/$'
+    | '/_site'
+    | '/play'
+    | '/_site/experience'
     | '/api/add-achievement'
     | '/api/delete-achievements'
     | '/api/get-achievements'
@@ -296,21 +413,36 @@ export interface FileRouteTypes {
     | '/api/github-contributions'
     | '/api/save-user-state'
     | '/api/theme-picker'
+    | '/play/$'
+    | '/play/6374'
+    | '/play/about'
+    | '/play/contact'
+    | '/play/eryndor'
+    | '/play/the-codex'
+    | '/play/the-guild'
+    | '/play/the-scroll'
+    | '/play/the-signet'
+    | '/play/work'
+    | '/play/writing'
+    | '/play/⓺⓷⓻⓸'
     | '/studio/$'
-    | '/_app/'
-    | '/(game)/_app/6374'
-    | '/(game)/_app/eryndor'
-    | '/(game)/_app/the-codex'
-    | '/(game)/_app/the-guild'
-    | '/(game)/_app/the-scroll'
-    | '/(game)/_app/the-signet'
-    | '/(game)/_app/⓺⓷⓻⓸'
-    | '/_app/work/$id'
-    | '/_app/work/'
+    | '/_site/'
+    | '/play/'
+    | '/_site/contact/thanks'
+    | '/_site/projects/$slug'
+    | '/_site/work/$slug'
+    | '/_site/writing/$slug'
+    | '/play/work/$id'
+    | '/_site/contact/'
+    | '/_site/work/'
+    | '/_site/writing/'
+    | '/play/work/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
+  SplatRoute: typeof SplatRoute
+  SiteRoute: typeof SiteRouteWithChildren
+  PlayRoute: typeof PlayRouteWithChildren
   ApiAddAchievementRoute: typeof ApiAddAchievementRoute
   ApiDeleteAchievementsRoute: typeof ApiDeleteAchievementsRoute
   ApiGetAchievementsRoute: typeof ApiGetAchievementsRoute
@@ -319,30 +451,44 @@ export interface RootRouteChildren {
   ApiSaveUserStateRoute: typeof ApiSaveUserStateRoute
   ApiThemePickerRoute: typeof ApiThemePickerRoute
   StudioSplatRoute: typeof StudioSplatRoute
-  gameApp6374Route: typeof gameApp6374Route
-  gameAppEryndorRoute: typeof gameAppEryndorRoute
-  gameAppTheCodexRoute: typeof gameAppTheCodexRoute
-  gameAppTheGuildRoute: typeof gameAppTheGuildRoute
-  gameAppTheScrollRoute: typeof gameAppTheScrollRoute
-  gameAppTheSignetRoute: typeof gameAppTheSignetRoute
-  gameAppChar9466Char9463Char9467Char9464Route: typeof gameAppChar9466Char9463Char9467Char9464Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/': {
-      id: '/_app/'
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play/': {
+      id: '/play/'
+      path: '/'
+      fullPath: '/play/'
+      preLoaderRoute: typeof PlayIndexRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
     }
     '/studio/$': {
       id: '/studio/$'
@@ -350,6 +496,90 @@ declare module '@tanstack/react-router' {
       fullPath: '/studio/$'
       preLoaderRoute: typeof StudioSplatRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/play/⓺⓷⓻⓸': {
+      id: '/play/⓺⓷⓻⓸'
+      path: '/⓺⓷⓻⓸'
+      fullPath: '/play/⓺⓷⓻⓸'
+      preLoaderRoute: typeof PlayChar9466Char9463Char9467Char9464RouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/writing': {
+      id: '/play/writing'
+      path: '/writing'
+      fullPath: '/play/writing'
+      preLoaderRoute: typeof PlayWritingRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/work': {
+      id: '/play/work'
+      path: '/work'
+      fullPath: '/play/work'
+      preLoaderRoute: typeof PlayWorkRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/the-signet': {
+      id: '/play/the-signet'
+      path: '/the-signet'
+      fullPath: '/play/the-signet'
+      preLoaderRoute: typeof PlayTheSignetRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/the-scroll': {
+      id: '/play/the-scroll'
+      path: '/the-scroll'
+      fullPath: '/play/the-scroll'
+      preLoaderRoute: typeof PlayTheScrollRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/the-guild': {
+      id: '/play/the-guild'
+      path: '/the-guild'
+      fullPath: '/play/the-guild'
+      preLoaderRoute: typeof PlayTheGuildRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/the-codex': {
+      id: '/play/the-codex'
+      path: '/the-codex'
+      fullPath: '/play/the-codex'
+      preLoaderRoute: typeof PlayTheCodexRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/eryndor': {
+      id: '/play/eryndor'
+      path: '/eryndor'
+      fullPath: '/play/eryndor'
+      preLoaderRoute: typeof PlayEryndorRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/contact': {
+      id: '/play/contact'
+      path: '/contact'
+      fullPath: '/play/contact'
+      preLoaderRoute: typeof PlayContactRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/about': {
+      id: '/play/about'
+      path: '/about'
+      fullPath: '/play/about'
+      preLoaderRoute: typeof PlayAboutRouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/6374': {
+      id: '/play/6374'
+      path: '/6374'
+      fullPath: '/play/6374'
+      preLoaderRoute: typeof Play6374RouteImport
+      parentRoute: typeof PlayRoute
+    }
+    '/play/$': {
+      id: '/play/$'
+      path: '/$'
+      fullPath: '/play/$'
+      preLoaderRoute: typeof PlaySplatRouteImport
+      parentRoute: typeof PlayRoute
     }
     '/api/theme-picker': {
       id: '/api/theme-picker'
@@ -400,142 +630,158 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAddAchievementRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/writing': {
-      id: '/_app/writing'
-      path: '/writing'
-      fullPath: '/writing'
-      preLoaderRoute: typeof AppWritingRouteImport
-      parentRoute: typeof AppRoute
+    '/_site/experience': {
+      id: '/_site/experience'
+      path: '/experience'
+      fullPath: '/experience'
+      preLoaderRoute: typeof SiteExperienceRouteImport
+      parentRoute: typeof SiteRoute
     }
-    '/_app/work': {
-      id: '/_app/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof AppWorkRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/contact': {
-      id: '/_app/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof AppContactRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/about': {
-      id: '/_app/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AppAboutRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/$': {
-      id: '/_app/$'
-      path: '/$'
-      fullPath: '/$'
-      preLoaderRoute: typeof AppSplatRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/work/': {
-      id: '/_app/work/'
+    '/play/work/': {
+      id: '/play/work/'
       path: '/'
+      fullPath: '/play/work/'
+      preLoaderRoute: typeof PlayWorkIndexRouteImport
+      parentRoute: typeof PlayWorkRoute
+    }
+    '/_site/writing/': {
+      id: '/_site/writing/'
+      path: '/writing'
+      fullPath: '/writing/'
+      preLoaderRoute: typeof SiteWritingIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/work/': {
+      id: '/_site/work/'
+      path: '/work'
       fullPath: '/work/'
-      preLoaderRoute: typeof AppWorkIndexRouteImport
-      parentRoute: typeof AppWorkRoute
+      preLoaderRoute: typeof SiteWorkIndexRouteImport
+      parentRoute: typeof SiteRoute
     }
-    '/_app/work/$id': {
-      id: '/_app/work/$id'
+    '/_site/contact/': {
+      id: '/_site/contact/'
+      path: '/contact'
+      fullPath: '/contact/'
+      preLoaderRoute: typeof SiteContactIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/play/work/$id': {
+      id: '/play/work/$id'
       path: '/$id'
-      fullPath: '/work/$id'
-      preLoaderRoute: typeof AppWorkIdRouteImport
-      parentRoute: typeof AppWorkRoute
+      fullPath: '/play/work/$id'
+      preLoaderRoute: typeof PlayWorkIdRouteImport
+      parentRoute: typeof PlayWorkRoute
     }
-    '/(game)/_app/⓺⓷⓻⓸': {
-      id: '/(game)/_app/⓺⓷⓻⓸'
-      path: '/⓺⓷⓻⓸'
-      fullPath: '/⓺⓷⓻⓸'
-      preLoaderRoute: typeof gameAppChar9466Char9463Char9467Char9464RouteImport
-      parentRoute: typeof rootRouteImport
+    '/_site/writing/$slug': {
+      id: '/_site/writing/$slug'
+      path: '/writing/$slug'
+      fullPath: '/writing/$slug'
+      preLoaderRoute: typeof SiteWritingSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
-    '/(game)/_app/the-signet': {
-      id: '/(game)/_app/the-signet'
-      path: '/the-signet'
-      fullPath: '/the-signet'
-      preLoaderRoute: typeof gameAppTheSignetRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_site/work/$slug': {
+      id: '/_site/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof SiteWorkSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
-    '/(game)/_app/the-scroll': {
-      id: '/(game)/_app/the-scroll'
-      path: '/the-scroll'
-      fullPath: '/the-scroll'
-      preLoaderRoute: typeof gameAppTheScrollRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_site/projects/$slug': {
+      id: '/_site/projects/$slug'
+      path: '/projects/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof SiteProjectsSlugRouteImport
+      parentRoute: typeof SiteRoute
     }
-    '/(game)/_app/the-guild': {
-      id: '/(game)/_app/the-guild'
-      path: '/the-guild'
-      fullPath: '/the-guild'
-      preLoaderRoute: typeof gameAppTheGuildRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(game)/_app/the-codex': {
-      id: '/(game)/_app/the-codex'
-      path: '/the-codex'
-      fullPath: '/the-codex'
-      preLoaderRoute: typeof gameAppTheCodexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(game)/_app/eryndor': {
-      id: '/(game)/_app/eryndor'
-      path: '/eryndor'
-      fullPath: '/eryndor'
-      preLoaderRoute: typeof gameAppEryndorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(game)/_app/6374': {
-      id: '/(game)/_app/6374'
-      path: '/6374'
-      fullPath: '/6374'
-      preLoaderRoute: typeof gameApp6374RouteImport
-      parentRoute: typeof rootRouteImport
+    '/_site/contact/thanks': {
+      id: '/_site/contact/thanks'
+      path: '/contact/thanks'
+      fullPath: '/contact/thanks'
+      preLoaderRoute: typeof SiteContactThanksRouteImport
+      parentRoute: typeof SiteRoute
     }
   }
 }
 
-interface AppWorkRouteChildren {
-  AppWorkIdRoute: typeof AppWorkIdRoute
-  AppWorkIndexRoute: typeof AppWorkIndexRoute
+interface SiteRouteChildren {
+  SiteExperienceRoute: typeof SiteExperienceRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+  SiteContactThanksRoute: typeof SiteContactThanksRoute
+  SiteProjectsSlugRoute: typeof SiteProjectsSlugRoute
+  SiteWorkSlugRoute: typeof SiteWorkSlugRoute
+  SiteWritingSlugRoute: typeof SiteWritingSlugRoute
+  SiteContactIndexRoute: typeof SiteContactIndexRoute
+  SiteWorkIndexRoute: typeof SiteWorkIndexRoute
+  SiteWritingIndexRoute: typeof SiteWritingIndexRoute
 }
 
-const AppWorkRouteChildren: AppWorkRouteChildren = {
-  AppWorkIdRoute: AppWorkIdRoute,
-  AppWorkIndexRoute: AppWorkIndexRoute,
+const SiteRouteChildren: SiteRouteChildren = {
+  SiteExperienceRoute: SiteExperienceRoute,
+  SiteIndexRoute: SiteIndexRoute,
+  SiteContactThanksRoute: SiteContactThanksRoute,
+  SiteProjectsSlugRoute: SiteProjectsSlugRoute,
+  SiteWorkSlugRoute: SiteWorkSlugRoute,
+  SiteWritingSlugRoute: SiteWritingSlugRoute,
+  SiteContactIndexRoute: SiteContactIndexRoute,
+  SiteWorkIndexRoute: SiteWorkIndexRoute,
+  SiteWritingIndexRoute: SiteWritingIndexRoute,
 }
 
-const AppWorkRouteWithChildren =
-  AppWorkRoute._addFileChildren(AppWorkRouteChildren)
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
-interface AppRouteChildren {
-  AppSplatRoute: typeof AppSplatRoute
-  AppAboutRoute: typeof AppAboutRoute
-  AppContactRoute: typeof AppContactRoute
-  AppWorkRoute: typeof AppWorkRouteWithChildren
-  AppWritingRoute: typeof AppWritingRoute
-  AppIndexRoute: typeof AppIndexRoute
+interface PlayWorkRouteChildren {
+  PlayWorkIdRoute: typeof PlayWorkIdRoute
+  PlayWorkIndexRoute: typeof PlayWorkIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppSplatRoute: AppSplatRoute,
-  AppAboutRoute: AppAboutRoute,
-  AppContactRoute: AppContactRoute,
-  AppWorkRoute: AppWorkRouteWithChildren,
-  AppWritingRoute: AppWritingRoute,
-  AppIndexRoute: AppIndexRoute,
+const PlayWorkRouteChildren: PlayWorkRouteChildren = {
+  PlayWorkIdRoute: PlayWorkIdRoute,
+  PlayWorkIndexRoute: PlayWorkIndexRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const PlayWorkRouteWithChildren = PlayWorkRoute._addFileChildren(
+  PlayWorkRouteChildren,
+)
+
+interface PlayRouteChildren {
+  PlaySplatRoute: typeof PlaySplatRoute
+  Play6374Route: typeof Play6374Route
+  PlayAboutRoute: typeof PlayAboutRoute
+  PlayContactRoute: typeof PlayContactRoute
+  PlayEryndorRoute: typeof PlayEryndorRoute
+  PlayTheCodexRoute: typeof PlayTheCodexRoute
+  PlayTheGuildRoute: typeof PlayTheGuildRoute
+  PlayTheScrollRoute: typeof PlayTheScrollRoute
+  PlayTheSignetRoute: typeof PlayTheSignetRoute
+  PlayWorkRoute: typeof PlayWorkRouteWithChildren
+  PlayWritingRoute: typeof PlayWritingRoute
+  PlayChar9466Char9463Char9467Char9464Route: typeof PlayChar9466Char9463Char9467Char9464Route
+  PlayIndexRoute: typeof PlayIndexRoute
+}
+
+const PlayRouteChildren: PlayRouteChildren = {
+  PlaySplatRoute: PlaySplatRoute,
+  Play6374Route: Play6374Route,
+  PlayAboutRoute: PlayAboutRoute,
+  PlayContactRoute: PlayContactRoute,
+  PlayEryndorRoute: PlayEryndorRoute,
+  PlayTheCodexRoute: PlayTheCodexRoute,
+  PlayTheGuildRoute: PlayTheGuildRoute,
+  PlayTheScrollRoute: PlayTheScrollRoute,
+  PlayTheSignetRoute: PlayTheSignetRoute,
+  PlayWorkRoute: PlayWorkRouteWithChildren,
+  PlayWritingRoute: PlayWritingRoute,
+  PlayChar9466Char9463Char9467Char9464Route:
+    PlayChar9466Char9463Char9467Char9464Route,
+  PlayIndexRoute: PlayIndexRoute,
+}
+
+const PlayRouteWithChildren = PlayRoute._addFileChildren(PlayRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  AppRoute: AppRouteWithChildren,
+  SplatRoute: SplatRoute,
+  SiteRoute: SiteRouteWithChildren,
+  PlayRoute: PlayRouteWithChildren,
   ApiAddAchievementRoute: ApiAddAchievementRoute,
   ApiDeleteAchievementsRoute: ApiDeleteAchievementsRoute,
   ApiGetAchievementsRoute: ApiGetAchievementsRoute,
@@ -544,14 +790,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiSaveUserStateRoute: ApiSaveUserStateRoute,
   ApiThemePickerRoute: ApiThemePickerRoute,
   StudioSplatRoute: StudioSplatRoute,
-  gameApp6374Route: gameApp6374Route,
-  gameAppEryndorRoute: gameAppEryndorRoute,
-  gameAppTheCodexRoute: gameAppTheCodexRoute,
-  gameAppTheGuildRoute: gameAppTheGuildRoute,
-  gameAppTheScrollRoute: gameAppTheScrollRoute,
-  gameAppTheSignetRoute: gameAppTheSignetRoute,
-  gameAppChar9466Char9463Char9467Char9464Route:
-    gameAppChar9466Char9463Char9467Char9464Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

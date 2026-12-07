@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { usePlayNavigate } from "~/play/routing";
 import { INVENTORY_ITEMS } from "~/data/inventory";
 import { useAchievementStore } from "~/stores/achievements";
 import { useInventoryStore } from "~/stores/inventory";
@@ -17,7 +17,7 @@ type SecretRouteProps = {
 const SecretRoute = ({ achievementId }: SecretRouteProps) => {
   const metaData = usePageMeta("6374");
   const { isLoading } = useSecretRouteContent();
-  const navigate = useNavigate();
+  const navigate = usePlayNavigate();
   const journeyAbandoned = useUserStore((s) => s.journeyAbandoned);
   const loadingAchievements = useAchievementStore((store) => store.loadingAchievements);
   const hasAchievement = useAchievementStore((store) => store.hasAchievement);

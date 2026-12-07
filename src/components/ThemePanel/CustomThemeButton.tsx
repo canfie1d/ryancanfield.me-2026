@@ -1,4 +1,3 @@
-import { useAchievementStore } from "~/stores/achievements";
 import { useThemeStore } from "~/stores/theme";
 import { ThemeType } from "~/data/themeConfig";
 import Button from "~/components/Button";
@@ -17,14 +16,7 @@ const NewThemeButton = () => {
   const buildCustomTheme = useThemeStore((store) => store.buildCustomTheme);
   const setTheme = useThemeStore((store) => store.setTheme);
 
-  const addAchievement = useAchievementStore((store) => store.addAchievement);
-  const hasAchievement = useAchievementStore((store) => store.hasAchievement);
-
   const handleSelectNewTheme = async () => {
-    if (!hasAchievement("brand_spankin")) {
-      addAchievement("brand_spankin");
-    }
-
     const lockedColorPayload: (string | (number[] | null))[] =
       backgroundColors?.map((color) => {
         if (lockedColors?.some((lockedColor) => lockedColor.hex === color)) {

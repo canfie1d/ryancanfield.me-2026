@@ -1,5 +1,5 @@
 import { type ChangeEventHandler, type MouseEventHandler, type ReactNode } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { PlayLink, usePlayLocation } from "~/play/routing";
 import classNames from "classnames";
 import { useOrientation } from "~/hooks/useOrientation";
 import Button from "~/components/Button";
@@ -32,7 +32,7 @@ const IconMenu = ({
     testId?: string;
   }[];
 }) => {
-  const isHome = useLocation().pathname === "/";
+  const isHome = usePlayLocation().pathname === "/";
   const isPortrait = useOrientation() === "portrait";
   const { data: ui } = useUiStrings();
   const ariaLockColor = ui?.ariaLockColor ?? "";
@@ -67,7 +67,7 @@ const IconMenu = ({
                   />
                 )}
               </a>
-            : <Link
+            : <PlayLink
                 to={action.href as string}
                 aria-label={action.label}
                 target={action.target || "_self"}
@@ -83,7 +83,7 @@ const IconMenu = ({
                     size="small"
                   />
                 )}
-              </Link>
+              </PlayLink>
 
           : action.onClick ?
             <Button

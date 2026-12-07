@@ -10,4 +10,9 @@ export type UserStateBlob = {
   };
   placedItems: PlacedItems;
   signetMessage: string;
+  journeyAbandoned: boolean;
+  contentDiscovery: {
+    viewedCaseStudyIds: string[];
+    viewedArticleIds: string[];
+  };
 };

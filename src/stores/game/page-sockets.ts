@@ -9,6 +9,7 @@ import {
 } from "~/data/inventory";
 import { useInventoryStore } from "./inventory";
 import { syncGameModeFromPlacedItems } from "~/lib/sync-game-mode";
+import { scheduleUserStateSync } from "~/lib/userStateSyncScheduler";
 
 export type PlacedItems = Partial<Record<SocketPage, PageItemId>>;
 
@@ -34,7 +35,7 @@ export const usePageSocketStore = create<PageSocketState>()(
         const updated = { ...get().placedItems, [page]: itemId };
         set({ placedItems: updated });
         syncGameModeFromPlacedItems(updated);
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       removeItem: (page: SocketPage) => {
         const placed = get().placedItems[page];
@@ -44,7 +45,7 @@ export const usePageSocketStore = create<PageSocketState>()(
         delete updated[page];
         set({ placedItems: updated });
         syncGameModeFromPlacedItems(updated);
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
       isItemPlaced: (page: SocketPage) => !!get().placedItems[page],
       resetPageSockets: () => {
@@ -56,23 +57,19 @@ export const usePageSocketStore = create<PageSocketState>()(
         }
         set({ placedItems: {} });
         syncGameModeFromPlacedItems({});
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
 
       setPlacedItemsDev: (placedItems: PlacedItems) => {
         set({ placedItems });
         syncGameModeFromPlacedItems(placedItems);
-        import("~/lib/syncUserState").then((m) => m.syncUserStateToServer().catch(() => { }));
+        scheduleUserStateSync();
       },
     }),
     {
       name: "page-sockets-storage",
       storage: createJSONStorage(getSSRSafeStorage),
-      onRehydrateStorage: () => (state) => {
-        if (state?.placedItems) {
-          syncGameModeFromPlacedItems(state.placedItems);
-        }
-      },
+      skipHydration: true,
     }
   )
 );

@@ -1,9 +1,9 @@
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import ThemeMenu from "./ThemeMenu";
 import styles from "./Theme.module.scss";
 
 const ThemePanel = () => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
 
   return (
     <footer className={styles.themePanel}>

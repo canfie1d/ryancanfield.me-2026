@@ -10,6 +10,7 @@ import styles from "./Form.module.scss";
 
 type FormData = {
   "form-name": string;
+  "bot-field": string;
   name: string;
   email: string;
   message: string;
@@ -18,6 +19,7 @@ type FormData = {
 
 const DEFAULT_FORM_DATA: FormData = {
   "form-name": "contact",
+  "bot-field": "",
   name: "",
   email: "",
   message: "",
@@ -49,6 +51,7 @@ const ContactForm = () => {
 
     const encoded = new URLSearchParams({
       "form-name": "contact",
+      "bot-field": formData["bot-field"],
       name: formData.name,
       email: formData.email,
       message: formData.message,
@@ -90,6 +93,8 @@ const ContactForm = () => {
       name="contact"
       method="post"
       action="/"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
       onSubmit={handleSubmit}
     >
       <input
@@ -97,6 +102,17 @@ const ContactForm = () => {
         name="form-name"
         value="contact"
       />
+      <p hidden>
+        <label>
+          Do not fill this out if you are human:
+          <input
+            type="text"
+            name="bot-field"
+            onChange={handleChange}
+            value={formData["bot-field"]}
+          />
+        </label>
+      </p>
       <label
         className={styles.label}
         htmlFor="name"

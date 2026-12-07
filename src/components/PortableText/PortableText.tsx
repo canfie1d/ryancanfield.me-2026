@@ -1,5 +1,5 @@
 import { PortableText as BasePortableText } from "@portabletext/react";
-import { Link } from "@tanstack/react-router";
+import { PlayLink } from "~/play/routing";
 import Text from "~/components/Text";
 import styles from "./PortableText.module.scss";
 
@@ -39,12 +39,12 @@ const components = (resumeUrl?: string | null) => ({
 
       if (isInternalRoute) {
         return (
-          <Link
+          <PlayLink
             to={resolvedHref}
             className={styles.link}
           >
             {children}
-          </Link>
+          </PlayLink>
         );
       }
 

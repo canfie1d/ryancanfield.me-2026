@@ -1,0 +1,3629 @@
+// Portfolio styles. The playground keeps its own.
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-wght.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/newsreader-latin-opsz.woff2") format("woff2-variations");
+}
+
+// Cool gray with a cobalt accent. Pure white and near-black read as too stark.
+@mixin light {
+  color-scheme: light;
+  --bg: #eef1f3;
+  --surface: #e3e8ec;
+  --text: #232a31;
+  --muted: #5b6670;
+  --accent: #2f4bc9;
+  --line: #d5dbe0;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #1a1f25;
+  --surface: #232a32;
+  --text: #dfe4e9;
+  --muted: #9ba6b1;
+  --accent: #9aabff;
+  --line: #313a44;
+}
+
+@mixin when-dark {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @content;
+    }
+  }
+
+  :root[data-theme="dark"] & {
+    @content;
+  }
+}
+
+:root {
+  @include light;
+
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--sans);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+
+h1,
+h2,
+h3,
+.big-quote,
+.stat b {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  margin: 0.2em 0 0.4em;
+  font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+  line-height: 1.04;
+}
+
+h2 {
+  margin: 0 0 0.5em;
+  font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+  line-height: 1.1;
+}
+
+h3 {
+  margin: 0.2em 0 0.4em;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--text);
+  color: var(--bg);
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.wrap {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section {
+  padding-block: clamp(4rem, 10vw, 7.5rem);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+// Header and footer
+
+// The header floats over the page. Bands at the top of a page slide up under
+// it, so it sits on their color instead of on a strip of page background.
+:root {
+  --dock-h: 6rem;
+}
+
+.header-dock {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  padding: 1.25rem clamp(0.75rem, 2vw, 1.5rem) 0;
+  pointer-events: none;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: 0.85rem clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  box-shadow: 0 10px 30px -18px rgb(0 0 0 / 45%);
+  backdrop-filter: blur(14px) saturate(1.4);
+  pointer-events: auto;
+
+  nav {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  nav a {
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: color-mix(in srgb, var(--text) 8%, transparent);
+      color: var(--text);
+    }
+
+    &[data-status="active"] {
+      background: color-mix(in srgb, var(--text) 10%, transparent);
+    }
+  }
+}
+
+#main {
+  padding-top: var(--dock-h);
+}
+
+// A band that opens the page reaches up under the floating header.
+#main > .band:first-child,
+#main > article:first-child > .band:first-child {
+  margin-top: calc(-1 * var(--dock-h));
+  padding-top: var(--dock-h);
+}
+
+.site-name {
+  font: 500 1.3rem / 1 var(--serif);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.theme-switch {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // Light mode offers the moon; dark mode offers the sun.
+  .icon-sun {
+    display: none;
+  }
+
+  @include when-dark {
+    .icon-moon {
+      display: none;
+    }
+
+    .icon-sun {
+      display: block;
+    }
+  }
+}
+
+// Buttons
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font: 500 0.95rem var(--sans);
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  &.ghost {
+    border-color: var(--line);
+    background: none;
+    color: var(--text);
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+
+
+// Sections rise into place as they scroll in. CSS only, so text is never hidden
+// without JavaScript, and browsers without scroll timelines show everything as is.
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.2;
+    translate: 0 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.lede {
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --dock-h: 7.75rem;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
+
+    nav {
+      gap: 0;
+      margin-left: -0.8rem;
+    }
+  }
+
+}
+
+
+// Contact
+
+.contact-form {
+  display: grid;
+  gap: 1.2rem;
+  margin-block: 2rem;
+
+  label {
+    display: grid;
+    gap: 0.4rem;
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea {
+    min-height: 2.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1rem var(--sans);
+  }
+
+  .btn {
+    justify-self: start;
+    cursor: pointer;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.code {
+  overflow-x: auto;
+  padding: 1.2rem;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9em;
+}
+
+// Staging build only (see StagingBar)
+
+::highlight(flag) {
+  background-color: #ffe066;
+  color: #232a31;
+}
+
+.staging-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 1rem;
+  border-top: 2px solid #e0b100;
+  background: var(--bg);
+  font-size: 0.9rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+// Testimonials
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+}
+
+.testimonial {
+  overflow: visible;
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--text);
+  border-radius: 0;
+
+  p {
+    margin: 0 0 1.2rem;
+    font: 400 1.2rem / 1.45 var(--serif);
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+  }
+
+  .muted {
+    font-size: 0.85rem;
+  }
+}
+
+// Shared page design (components/design.tsx). Bands take a palette through
+// --p-* variables: a product's own colors, or the site's near-black and cobalt.
+
+
+.band {
+  overflow: hidden;
+  background: var(--p-bg);
+  color: var(--p-ink);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 10%, var(--bg));
+    color: var(--text);
+  }
+
+  h1 {
+    margin: 0.3em 0 0.35em;
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  a:hover {
+    color: inherit;
+  }
+}
+
+.band-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  min-height: min(88vh, 52rem);
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+.band.solo .band-grid {
+  grid-template-columns: minmax(0, 56rem);
+}
+
+.band.compact .band-grid {
+  min-height: 0;
+  padding-block: clamp(4rem, 9vw, 7rem) clamp(3rem, 6vw, 5rem);
+}
+
+.band-lede p,
+p.band-lede {
+  max-width: 36rem;
+  font-size: 1.2rem;
+  opacity: 0.85;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentcolor;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.accent-btn,
+.band .btn:not(.ghost),
+.band-cta .btn:not(.ghost) {
+  border-color: var(--p-accent);
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+
+  &:hover {
+    filter: brightness(1.1);
+    border-color: var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+  }
+}
+
+.band .btn.ghost,
+.band-cta .btn.ghost {
+  border-color: color-mix(in srgb, currentcolor 35%, transparent);
+  color: inherit;
+
+  &:hover {
+    border-color: currentcolor;
+    color: inherit;
+  }
+}
+
+.screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+
+  &.phone {
+    max-width: 19rem;
+    margin-inline: auto;
+  }
+
+  &.window {
+    border: 1px solid rgb(255 255 255 / 12%);
+    border-radius: 12px;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 55%);
+  }
+}
+
+// Up to three screens, overlapping, drifting apart as the page scrolls.
+.collage {
+  position: relative;
+  height: clamp(26rem, 48vw, 40rem);
+}
+
+.collage-item {
+  position: absolute;
+  animation: settle 1.1s var(--ease) both;
+
+  // Centered on the box's middle, so short cards and tall phones both sit level.
+  &.c0 {
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    width: 58%;
+    translate: -50% -55%;
+
+    &:has(.window) {
+      width: 86%;
+    }
+  }
+
+  &.c1:has(.window),
+  &.c2:has(.window) {
+    width: 64%;
+  }
+
+  &.c1 {
+    z-index: 1;
+    top: 50%;
+    translate: 0 -45%;
+    left: -2%;
+    width: 46%;
+    rotate: -6deg;
+    animation-delay: 0.12s;
+  }
+
+  &.c2 {
+    z-index: 2;
+    top: 50%;
+    translate: 0 -30%;
+    right: -2%;
+    width: 46%;
+    rotate: 5deg;
+    animation-delay: 0.24s;
+  }
+}
+
+.n1 .c0 {
+  width: 80%;
+}
+
+// Scroll and entrance animations move "translate" and "scale" only, so hover
+// effects can use "transform" and still ease in and out.
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+// Only a collage at the top of the page drifts with the scroll.
+@supports (animation-timeline: scroll()) {
+  .band .collage-item img {
+    animation: drift-up linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  .c1 img {
+    --drift: -90px;
+  }
+
+  .c2 img {
+    --drift: -50px;
+  }
+}
+
+@keyframes drift-up {
+  to {
+    translate: 0 var(--drift, -20px);
+  }
+}
+
+// One heading style for every section, so no section reads as a label.
+.statement h2,
+.pinned-side h2,
+.lead-cards h2,
+.tags h2,
+.section-head {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--text);
+  font: 500 clamp(2rem, 3.6vw, 2.9rem) / 1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.statement {
+  padding-block: clamp(5rem, 12vw, 9rem);
+
+  .statement-text p {
+    max-width: 56rem;
+    margin: 0 0 0.6em;
+    font: 400 clamp(1.45rem, 2.5vw, 2rem) / 1.35 var(--serif);
+  }
+}
+
+.pinned {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: 2rem clamp(5rem, 10vw, 8rem);
+}
+
+.pinned-side {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+
+  ul {
+    display: grid;
+    gap: 1.2rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-left: 1rem;
+    border-left: 2px solid var(--line);
+    color: var(--muted);
+    font-size: 1.1rem;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+
+    &.on {
+      border-color: var(--p-accent-text, var(--accent));
+      color: var(--text);
+    }
+  }
+}
+
+.pinned-main {
+  display: grid;
+  gap: 2rem;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 34rem;
+  margin: 0;
+  padding: clamp(2rem, 5vw, 4rem);
+  border-radius: 24px;
+  background: var(--p-soft, var(--surface));
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg, var(--surface)) 8%, var(--surface));
+  }
+
+  img {
+    max-height: 40rem;
+  }
+
+  &:has(.window) {
+    min-height: 0;
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  figcaption {
+    display: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .stage > img,
+  .stage > svg {
+    animation: rise-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes rise-grow {
+  from {
+    opacity: 0;
+    translate: 0 70px;
+    scale: 0.92;
+  }
+}
+
+.lead-cards {
+  padding-block: clamp(4rem, 9vw, 7rem);
+  border-top: 1px solid var(--line);
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 1.8rem;
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+  }
+}
+
+.tags {
+  padding-block: 0 clamp(4rem, 9vw, 7rem);
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.95rem;
+  }
+}
+
+.next-band {
+  overflow: hidden;
+  background: var(--p-bg);
+  color: var(--p-ink);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 10%, var(--bg));
+    color: var(--text);
+  }
+}
+
+.next-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: center;
+  gap: 2rem;
+  min-height: 24rem;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+  }
+
+  > span {
+    display: grid;
+    gap: 0.6rem;
+    padding-block: 4rem;
+  }
+
+  &:hover .next-shot {
+    transform: translateY(18%) rotate(-2deg);
+  }
+}
+
+.next-label {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.next-title {
+  font: 500 clamp(2.6rem, 6vw, 5rem) / 1 var(--serif);
+  letter-spacing: -0.02em;
+
+  &::after {
+    content: " →";
+  }
+}
+
+.next-summary {
+  max-width: 32rem;
+  opacity: 0.85;
+}
+
+.next-shot {
+  width: 70%;
+  max-width: 20rem;
+  height: auto;
+  justify-self: center;
+  transform: translateY(26%);
+  transition: transform 0.5s var(--ease);
+}
+
+@media (max-width: 820px) {
+  .band-grid,
+  .pinned,
+  .next-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .pinned-side {
+    position: static;
+
+    ul {
+      display: none;
+    }
+  }
+
+  .stage {
+    min-height: 0;
+
+    figcaption {
+      display: block;
+      margin-top: 1.2rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  }
+
+  .next-shot {
+    display: none;
+  }
+}
+
+// Diagrams (components/Diagram.tsx), drawn in the page's own colors.
+.diagram svg {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  text {
+    font-family: var(--sans);
+    fill: var(--text);
+  }
+
+  .t {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .s,
+  .lab {
+    font-size: 12.5px;
+    fill: var(--muted);
+  }
+
+  .b {
+    fill: var(--surface);
+    stroke: var(--line);
+    stroke-width: 1.5;
+  }
+
+  .k {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+
+  .a,
+  .a2 {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.5;
+    marker-end: url("#arr");
+  }
+
+  .a2 {
+    marker-start: url("#arrs");
+  }
+
+  .zone {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+  }
+
+  .gate {
+    fill: var(--accent);
+    stroke: var(--bg);
+    stroke-width: 2;
+  }
+
+  marker path {
+    fill: var(--muted);
+  }
+}
+
+// A diagram sits on the page's own background, even inside a dark band.
+.diagram-card {
+  margin: 0;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 60%);
+  animation: settle 1.1s var(--ease) both;
+}
+
+.h1-long {
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem) !important;
+  line-height: 1.02 !important;
+}
+
+.band-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem 2rem;
+  margin: 2rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+
+  dt {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+  }
+}
+
+.text-panel {
+  padding: clamp(1.8rem, 4vw, 3rem);
+  border-radius: 24px;
+  background: var(--surface);
+
+  h3 {
+    margin-top: 0;
+    font-size: 1.8rem;
+  }
+
+  p,
+  li {
+    font-size: 1.1rem;
+  }
+}
+
+.stack-line {
+  padding-bottom: 2rem;
+
+  p {
+    max-width: 52rem;
+  }
+}
+
+.showcase {
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+}
+
+.showcase-stage {
+  padding: clamp(1.2rem, 4vw, 3.5rem);
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+.side-headings {
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.sh-section {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+
+  h2 {
+    margin: 0;
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+  }
+
+  p,
+  li {
+    max-width: 44rem;
+    font-size: 1.12rem;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: 0.7rem;
+  }
+}
+
+.big-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-top: 1rem;
+    border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+  }
+
+  b {
+    display: block;
+    font: 500 clamp(2.8rem, 5vw, 4.4rem) / 1 var(--serif);
+    letter-spacing: -0.02em;
+  }
+
+  span {
+    display: block;
+    margin-top: 0.6rem;
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 820px) {
+  .sh-section {
+    grid-template-columns: 1fr;
+
+    h2 {
+      position: static;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .rise-in {
+    animation: rise-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.statement .statement-text p.statement-body {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font: 400 1.2rem / 1.6 var(--sans);
+}
+
+// Case studies as wide rows, alternating sides.
+.work-rows {
+  display: grid;
+}
+
+.work-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line);
+
+  &.flip {
+    grid-template-columns: 7fr 5fr;
+
+    .work-row-text {
+      order: 2;
+    }
+  }
+
+  h3 {
+    margin: 0.3rem 0 0.8rem;
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    line-height: 1.1;
+  }
+
+  p {
+    max-width: 34rem;
+  }
+
+  .card-link {
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &:hover .more {
+    color: var(--accent);
+  }
+
+  &:hover .work-row-media {
+    transform: translateY(-6px);
+  }
+}
+
+
+.more {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.work-row-media {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: transform 0.4s var(--ease);
+}
+
+// Personal projects as tiles in each product's colors.
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem;
+}
+
+.project-tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  min-height: 30rem;
+  border-radius: 24px;
+  background: var(--p-bg);
+  color: var(--p-ink);
+  transition: transform 0.4s var(--ease);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 14%, var(--surface));
+    color: var(--text);
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+  }
+
+  // Every screen starts turned and a little dim, then straightens and
+  // brightens on hover. --tilt-fix cancels a tilt baked into the image itself.
+  .tile-shot img {
+    transform: rotate(calc(-3deg + var(--tilt-fix, 0deg)));
+    filter: brightness(0.9) saturate(0.9);
+    transition:
+      transform 0.6s var(--ease),
+      filter 0.6s var(--ease);
+  }
+
+  &:hover .tile-shot img {
+    transform: translateY(-10px) rotate(var(--tilt-fix, 0deg));
+    filter: none;
+  }
+
+  .card-link {
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+  }
+
+  &.wide {
+    grid-column: 1 / -1;
+    min-height: 26rem;
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-rows: auto;
+    align-items: center;
+  }
+}
+
+.tile-text {
+  padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1.6rem, 3vw, 2.4rem) 0;
+
+  h3 {
+    margin: 0.6rem 0 0.5rem;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  p {
+    max-width: 30rem;
+    margin: 0;
+    opacity: 0.85;
+  }
+}
+
+.tile-shot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 2rem 2rem 0;
+
+  img {
+    width: auto;
+    max-width: 80%;
+    max-height: 19rem;
+    margin-bottom: -3rem;
+    transition: transform 0.5s var(--ease);
+  }
+}
+
+.tile-collage {
+  padding: 2rem;
+}
+
+// About, on the home page.
+.about {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(5rem, 10vw, 8rem) 2rem;
+}
+
+.about-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+
+  img {
+    object-position: 60% center;
+  }
+}
+
+.about-text p {
+  max-width: 40rem;
+  font-size: 1.15rem;
+}
+
+.band-cta {
+  background: var(--p-bg);
+  color: var(--p-ink);
+  text-align: center;
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 10%, var(--bg));
+    color: var(--text);
+  }
+
+  .wrap {
+    padding-block: clamp(5rem, 11vw, 8rem);
+  }
+
+  h2 {
+    max-width: 48rem;
+    margin-inline: auto;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  }
+
+  .actions {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 820px) {
+  .work-row,
+  .work-row.flip,
+  .about,
+  .project-tile.wide {
+    grid-template-columns: 1fr;
+  }
+
+  .work-row.flip .work-row-text {
+    order: 0;
+  }
+
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+.band h1.h1-hero {
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+  line-height: 1.02;
+}
+
+// Experience: the resume, and a timeline with each employer pinned beside its story.
+.resume-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  max-height: 30rem;
+  padding: 1.6rem 1.6rem 0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 55%);
+  rotate: 2deg;
+  text-decoration: none;
+  transition:
+    rotate 0.4s var(--ease),
+    transform 0.4s var(--ease);
+  animation: settle 1.1s var(--ease) both;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 45%;
+    background: linear-gradient(transparent, #fff 85%);
+  }
+
+  &:hover {
+    rotate: 0deg;
+    transform: translateY(-6px);
+  }
+}
+
+.resume-card-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 1.4rem;
+  left: 50%;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: #151a22;
+  color: #fff;
+  font-weight: 500;
+  translate: -50% 0;
+}
+
+.timeline {
+  margin-block: 0;
+  padding-block: clamp(3rem, 7vw, 5rem);
+  list-style: none;
+}
+
+.role {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.role-side {
+  position: sticky;
+  top: 6.5rem;
+  align-self: start;
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+  }
+}
+
+.role-when {
+  margin: 0.3rem 0 1rem;
+  color: var(--muted);
+}
+
+.role-titles {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role-body {
+  p,
+  li {
+    max-width: 44rem;
+    font-size: 1.1rem;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: 0.6rem;
+  }
+}
+
+.credentials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: 0 clamp(5rem, 10vw, 7rem);
+}
+
+@media (max-width: 820px) {
+  .role {
+    grid-template-columns: 1fr;
+  }
+
+  .role-side {
+    position: static;
+  }
+}
+
+// Contact: the form sits on its own card inside the band.
+.contact-band .band-grid {
+  align-items: start;
+}
+
+.form-card {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 60%);
+
+  .contact-form {
+    margin: 0;
+  }
+
+}
+
+.band .form-card .btn,
+.band .form-card .btn:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+  filter: none;
+}
+
+.direct-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  margin: 2.5rem 0 0;
+  padding: 1.2rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+  list-style: none;
+
+  a {
+    font: 500 1.4rem var(--serif);
+    text-decoration: none;
+
+    &::after {
+      content: " →";
+    }
+  }
+}
+
+// Writing
+
+.band-meta {
+  margin: 1.5rem 0 0;
+  font-size: 0.95rem;
+  opacity: 0.75;
+}
+
+.essay-layout {
+  display: grid;
+  grid-template-columns: 3fr 8fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(5rem, 10vw, 8rem);
+
+  &.solo {
+    grid-template-columns: minmax(0, 46rem);
+    justify-content: center;
+  }
+}
+
+.contents {
+  position: sticky;
+  top: 6.5rem;
+  align-self: start;
+
+  ul {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--line);
+    transition: border-color 0.3s;
+
+    &.on {
+      border-color: var(--accent);
+
+      a {
+        color: var(--text);
+      }
+    }
+  }
+
+  a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+}
+
+.essay-body {
+  max-width: 46rem;
+  font-size: 1.15rem;
+  line-height: 1.7;
+
+  h2 {
+    margin-top: 3.5rem;
+    scroll-margin-top: 6rem;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+  }
+
+  h3 {
+    margin-top: 2.2rem;
+  }
+
+  > p:first-child {
+    font: 400 clamp(1.4rem, 2.4vw, 1.75rem) / 1.4 var(--serif);
+  }
+
+  blockquote {
+    margin: 2rem 0;
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    border-left: 3px solid var(--accent);
+    font: italic 400 1.3rem / 1.5 var(--serif);
+  }
+
+  ul,
+  ol {
+    padding-left: 1.3rem;
+  }
+
+  li + li {
+    margin-top: 0.5rem;
+  }
+}
+
+.essay-body .code {
+  margin: 2rem 0;
+  padding: 1.4rem 1.6rem;
+  border-radius: 14px;
+  background: #151a22;
+  color: #e8ecf1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 820px) {
+  .essay-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contents {
+    position: static;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+
+.filter {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid color-mix(in srgb, currentcolor 35%, transparent);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: 500 0.95rem var(--sans);
+  cursor: pointer;
+
+  &[aria-pressed="true"] {
+    border-color: var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-on-accent);
+  }
+}
+
+
+// Writing index
+.writing-band .band-grid {
+  min-height: min(80vh, 46rem);
+}
+
+
+.featured-essay {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+}
+
+.featured-essay h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.essay-row-media {
+  display: grid;
+  place-items: center;
+  min-height: 22rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: transform 0.4s var(--ease);
+}
+
+.work-row:hover .essay-row-media {
+  transform: translateY(-6px);
+}
+
+// An editor window holding the essay's first code sample.
+.code-window {
+  overflow: hidden;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  background: #10141b;
+  color: #d9e0ea;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 60%);
+  rotate: -1.5deg;
+  animation: settle 1.1s var(--ease) both;
+
+  pre {
+    position: relative;
+    max-height: 22rem;
+    margin: 0;
+    overflow: hidden;
+    padding: 1.2rem 1.4rem;
+    font: 400 0.78rem / 1.65 ui-monospace, "SF Mono", Menlo, monospace;
+    white-space: pre;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 40%;
+      background: linear-gradient(transparent, #10141b);
+    }
+  }
+}
+
+.code-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  background: #161b24;
+
+  i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: #3a4250;
+  }
+
+  span {
+    margin-left: auto;
+    color: #8b95a5;
+    font-size: 0.8rem;
+  }
+}
+
+// A page holding the essay's section headings.
+.contents-sheet {
+  width: 100%;
+  max-width: 30rem;
+  margin: 0;
+  padding: 2rem 2.2rem 2.4rem;
+  border-radius: 6px;
+  background: #fbfbfa;
+  color: #232a31;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 50%);
+  rotate: 1.5deg;
+  animation: settle 1.1s var(--ease) both;
+
+  .sheet-title {
+    margin: 0 0 1.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #d5dbe0;
+    font: 500 1.6rem / 1.15 var(--serif);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+    font-size: 0.98rem;
+
+    &::after {
+      content: "";
+      flex: 1;
+      border-bottom: 1px dotted #b8c0c8;
+    }
+  }
+}
+
+.statement .statement-text p.statement-link {
+  margin-top: 1.5rem;
+  font: 500 1.1rem var(--sans);
+
+  a {
+    text-underline-offset: 0.25em;
+  }
+}
+
+.contents-title {
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.leadership p {
+  max-width: 46rem;
+  font-size: 1.12rem;
+}
+
+// Hover motion. Every image that reacts to hover eases into place.
+.collage-item {
+  transition: transform 0.6s var(--ease);
+}
+
+.collage:hover,
+.project-tile:hover {
+  .c0 {
+    transform: translateY(-10px);
+  }
+
+  .c1 {
+    transform: translate(-14px, 6px) rotate(-3deg);
+  }
+
+  .c2 {
+    transform: translate(14px, 6px) rotate(3deg);
+  }
+}
+
+.stage img {
+  transition: transform 0.6s var(--ease);
+}
+
+.stage:hover img {
+  transform: translateY(-8px) scale(1.02);
+}
+
+.work-row-media .diagram,
+.essay-row-media > * {
+  transition:
+    transform 0.6s var(--ease),
+    rotate 0.6s var(--ease);
+}
+
+.work-row:hover .work-row-media .diagram {
+  transform: scale(1.02);
+}
+
+.work-row:hover .essay-row-media > * {
+  rotate: 0deg;
+  transform: translateY(-6px);
+}
+
+
+@supports (animation-timeline: view()) {
+  .tile-shot img {
+    animation: rise-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+}
+
+.code-window,
+.contents-sheet {
+  transition:
+    rotate 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+
+.band-aside:hover {
+  .code-window,
+  .contents-sheet {
+    rotate: 0deg;
+    transform: translateY(-8px);
+  }
+}
+
+// Figures along the bottom of a band.
+.band-below {
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.band-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-top: 1.2rem;
+    border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+  }
+
+  b {
+    display: block;
+    font: 500 clamp(2.4rem, 4.4vw, 3.8rem) / 1 var(--serif);
+    letter-spacing: -0.02em;
+  }
+
+  span {
+    display: block;
+    max-width: 18rem;
+    margin-top: 0.7rem;
+    font-size: 0.95rem;
+    opacity: 0.8;
+  }
+}
+
+.band:has(.band-below) .band-grid {
+  min-height: min(76vh, 46rem);
+}
+
+@media (max-width: 820px) {
+  .band-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// One item per line, divided by hairlines.
+.list-head {
+  margin: 2.5rem 0 0.8rem;
+  font-size: 1.5rem;
+}
+
+.line-list {
+  max-width: 46rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font: 400 clamp(1.15rem, 1.8vw, 1.35rem) / 1.35 var(--serif);
+  }
+
+  li:first-child {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 820px) {
+  .credentials {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Case study header: a full-width title, the summary beside the facts, and the
+// figures along the bottom.
+.band.case-hero {
+  .band-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-block: clamp(4rem, 9vw, 6.5rem) clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  h1 {
+    max-width: 18ch;
+    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    line-height: 1;
+  }
+}
+
+.case-hero-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: 1.5rem;
+
+  .band-lede p {
+    max-width: 42rem;
+  }
+}
+
+.case-facts {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+
+  div {
+    padding-top: 0.8rem;
+    border-top: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+  }
+
+  dt {
+    font-size: 0.85rem;
+    opacity: 0.75;
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .case-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// A section with its own full-width background, to break up long pages.
+.tone {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+  border-top: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(50% - 50vw);
+    background: var(--surface);
+  }
+
+  // Cards and panels inside a soft section sit on the page color.
+  & .lead-cards li,
+  &.lead-cards li,
+  & .stage,
+  & .text-panel {
+    background: var(--bg);
+  }
+}
+
+.tone-dark {
+  color: #e8ecf1;
+
+  &::before {
+    background: #151a22;
+  }
+
+  h2 {
+    color: #e8ecf1;
+  }
+
+  @include when-dark {
+    &::before {
+      background: color-mix(in srgb, #151a22 40%, var(--surface));
+    }
+  }
+}
+
+.side-headings.tone .sh-section {
+  border-color: color-mix(in srgb, var(--text) 12%, transparent);
+
+  &:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+
+.case-hero-body .band-lede p {
+  max-width: 46rem;
+}
+
+// Supporting photos: grayscale, blended into the page color, edges faded out,
+// drifting slightly with the scroll. Texture, not the main attraction.
+.broll-item {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--bg);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(0.9) brightness(1.05);
+    mix-blend-mode: multiply;
+    opacity: 0.7;
+    mask-image: radial-gradient(ellipse 75% 75% at center, #000 45%, transparent 100%);
+    transition:
+      filter 0.8s var(--ease),
+      opacity 0.8s var(--ease);
+
+    @include when-dark {
+      mix-blend-mode: luminosity;
+      opacity: 0.32;
+    }
+  }
+
+  &:hover img {
+    filter: grayscale(0.6) contrast(0.95) brightness(1.05);
+    opacity: 0.85;
+
+    @include when-dark {
+      opacity: 0.45;
+    }
+  }
+}
+
+.broll-strip {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.1fr;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding-block: 0 clamp(1rem, 3vw, 2rem);
+
+  .broll-item {
+    aspect-ratio: 4 / 3;
+  }
+
+  .broll-item:nth-child(2) {
+    aspect-ratio: 3 / 4;
+    translate: 0 12%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .broll-item {
+    animation: broll-drift linear both;
+    animation-timeline: view();
+  }
+
+  .broll-item:nth-child(2) {
+    animation-name: broll-drift-alt;
+  }
+}
+
+@keyframes broll-drift {
+  from {
+    translate: 0 40px;
+  }
+
+  to {
+    translate: 0 -40px;
+  }
+}
+
+@keyframes broll-drift-alt {
+  from {
+    translate: 0 calc(12% + 70px);
+  }
+
+  to {
+    translate: 0 calc(12% - 70px);
+  }
+}
+
+// A photo set off to the side of a text section.
+.with-broll {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(2rem, 6vw, 5rem);
+
+  > :not(.broll) {
+    grid-column: 1;
+  }
+
+  .broll-side {
+    grid-column: 2;
+    grid-row: 1 / span 20;
+    align-self: center;
+  }
+
+  .broll-item {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (max-width: 820px) {
+  .broll-strip {
+    grid-template-columns: 1fr 1fr;
+
+    .broll-item:nth-child(3) {
+      display: none;
+    }
+  }
+
+  .with-broll {
+    grid-template-columns: 1fr;
+
+    .broll-side {
+      display: none;
+    }
+  }
+}
+
+// A strip right after a section pulls up into its bottom padding.
+.section + .wrap:has(> .broll-strip) {
+  margin-top: calc(-1 * clamp(2rem, 6vw, 4rem));
+}
+
+// Two photos: a wide one and a tall one, offset.
+.broll-strip:has(> :nth-child(2):last-child) {
+  grid-template-columns: 1.5fr 1fr;
+  width: min(100%, 52rem);
+  margin-left: auto;
+}
+
+// Room for the offset middle photo.
+.broll-strip {
+  margin-bottom: clamp(2rem, 6vw, 4.5rem);
+}
+
+// The About portrait gets a lighter version of the same softening.
+.about-photo img {
+  filter: saturate(0.6) contrast(0.95);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+
+// Home hero: a photo of Ryan leads, a softened team photo sits behind it, and
+// one product card overlaps the corner.
+.hero-photos {
+  position: relative;
+  height: clamp(26rem, 46vw, 38rem);
+}
+
+.hero-photo {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  animation: settle 1.1s var(--ease) both;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &.main {
+    z-index: 2;
+    top: 6%;
+    right: 4%;
+    width: 64%;
+    height: 82%;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 60%);
+
+    img {
+      object-position: 80% center;
+      filter: saturate(0.85);
+    }
+  }
+
+  &.back {
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 46%;
+    height: 54%;
+    animation-delay: 0.15s;
+
+    img {
+      filter: grayscale(1) contrast(0.9);
+      opacity: 0.45;
+      mix-blend-mode: luminosity;
+    }
+  }
+
+  &.screen-card {
+    z-index: 3;
+    bottom: 0;
+    left: 6%;
+    width: 38%;
+    overflow: visible;
+    border-radius: 0;
+    rotate: -4deg;
+    animation-delay: 0.3s;
+
+    img {
+      height: auto;
+      filter: drop-shadow(0 30px 40px rgb(0 0 0 / 45%));
+    }
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero-photo.main img {
+    animation: hero-zoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  .hero-photo.screen-card img {
+    animation: drift-up linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+    --drift: -60px;
+  }
+}
+
+@keyframes hero-zoom {
+  to {
+    scale: 1.08;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-photos {
+    height: 24rem;
+  }
+}
+
+// Offset Spending's capture is already turned about 2 degrees clockwise.
+.project-tile[data-slug="offset"] {
+  --tilt-fix: -2deg;
+}
+
+// Toned sections keep the same breathing room above and below as any section,
+// and the section after one never starts flush against its edge.
+.tone + .side-headings,
+.tone + .lead-cards,
+.tone + .tags,
+.tone + .wrap:not(.tone) {
+  padding-top: clamp(4.5rem, 10vw, 7.5rem);
+}
+
+.lead-cards {
+  border-top: 0;
+}
+
+.tone.credentials {
+  padding-block: clamp(4.5rem, 10vw, 7.5rem);
+}
+
+// Photos inside or beside a toned section blend into that tone.
+.tone .broll-item {
+  background: var(--surface);
+}
+
+// The serif sits high in its line box; nudge it to the bar's optical center.
+.site-name {
+  display: inline-flex;
+  align-items: center;
+  padding-top: 0.12em;
+}
+
+// A quiet edge where a page's opening band meets its content: a hairline that
+// fades out at both ends, and a soft shadow cast onto the page below.
+.band {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 18px 32px -28px rgb(0 0 0 / 18%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--p-accent) 55%, transparent) 30%,
+      color-mix(in srgb, var(--p-accent) 55%, transparent) 70%,
+      transparent
+    );
+    opacity: 0.3;
+  }
+
+  @include when-dark {
+    box-shadow: 0 22px 40px -28px rgb(0 0 0 / 45%);
+
+    &::after {
+      opacity: 0.25;
+    }
+  }
+}
+
+// Work hero: a client diagram behind, two product screens in front, so the
+// picture shows both kinds of work.
+.work-hero .band-grid {
+  min-height: min(70vh, 40rem);
+}
+
+.work-hero-visual {
+  position: relative;
+  height: clamp(22rem, 36vw, 30rem);
+
+  > * {
+    position: absolute;
+    animation: settle 1.1s var(--ease) both;
+  }
+}
+
+.work-hero-diagram {
+  top: 6%;
+  right: 0;
+  width: 88%;
+  padding: 1rem;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 60%);
+  rotate: 2deg;
+  opacity: 0.9;
+}
+
+.work-hero-phone {
+  z-index: 2;
+  bottom: 0;
+  left: 4%;
+  width: 26%;
+  rotate: -5deg;
+  animation-delay: 0.15s;
+}
+
+.work-hero-card {
+  z-index: 3;
+  right: 6%;
+  bottom: 4%;
+  width: 32%;
+  rotate: 3deg;
+  animation-delay: 0.3s;
+}
+
+@supports (animation-timeline: scroll()) {
+  .work-hero-phone,
+  .work-hero-card {
+    translate: 0 0;
+  }
+}
+
+.work-hero-phone,
+.work-hero-card {
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 45%));
+}
+
+.work-hero-phone {
+  width: 24%;
+}
+
+.work-hero-card {
+  width: 30%;
+  bottom: 2%;
+}
+
+// Wide cards (no phone frame or app window) read small at phone sizes.
+.collage-item.c0:not(:has(.phone, .window)) {
+  width: 68%;
+}
+
+.collage-item.c1:not(:has(.phone, .window)),
+.collage-item.c2:not(:has(.phone, .window)) {
+  width: 52%;
+}
+
+// The studio portrait has a black backdrop: frame it as a dark card, keep him
+// in view, and let the bottom fade.
+.about-photo {
+  background: #0b0b0c;
+
+  img {
+    object-position: 50% 30%;
+    filter: none;
+  }
+}
+
+.broll-gap {
+  padding-top: clamp(3rem, 7vw, 5rem);
+}
+
+// The sunset is dark and moody; let more of it through.
+.broll-side .broll-item img[src*="sunset"] {
+  filter: grayscale(0.4) saturate(0.8);
+  mix-blend-mode: normal;
+  opacity: 0.8;
+  object-position: 70% center;
+}
+
+// Home hero, all photos: the office shot leads, a softened desk photo sits
+// behind, and the talk overlaps the corner.
+.hero-photo.inset {
+  z-index: 3;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  aspect-ratio: 3 / 2;
+  height: auto;
+  border: 4px solid color-mix(in srgb, var(--p-bg) 70%, #fff);
+  border-radius: 14px;
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 60%);
+  rotate: -3deg;
+  animation-delay: 0.3s;
+
+  img {
+    object-position: center 40%;
+    filter: saturate(0.85);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero-photo.inset img {
+    animation: hero-zoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+// Home hero: three photos treated as one set. Each is a cobalt duotone in the
+// same frame, laid out as a tall photo beside two stacked ones, and each
+// warms to full color on hover.
+.hero-set {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: clamp(0.6rem, 1.4vw, 1rem);
+  height: clamp(24rem, 40vw, 34rem);
+}
+
+.set-photo {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #2b3a78;
+  animation: settle 1.1s var(--ease) both;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05) brightness(1.1);
+    mix-blend-mode: luminosity;
+    opacity: 0.8;
+    transition:
+      filter 0.7s var(--ease),
+      mix-blend-mode 0.7s,
+      opacity 0.7s var(--ease),
+      scale 0.9s var(--ease);
+  }
+
+  // A soft vignette ties the three together.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(160deg, transparent 55%, rgb(10 14 30 / 45%));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+    pointer-events: none;
+  }
+
+  &:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 1;
+    scale: 1.04;
+  }
+
+  &.tall {
+    grid-row: 1 / span 2;
+    translate: 0 1.5rem;
+
+    img {
+      object-position: 80% center;
+    }
+  }
+
+  &.top {
+    animation-delay: 0.12s;
+
+    img {
+      object-position: 30% 30%;
+    }
+  }
+
+  &.bottom {
+    animation-delay: 0.24s;
+    translate: 0 1.5rem;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .set-photo.tall img {
+    animation: hero-zoom linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+}
+
+// Diagrams: arrows flow in the direction of travel, gates pulse in turn, and
+// accented boxes carry a faint fill, on a dotted grid.
+.showcase-stage,
+.work-row-media,
+.diagram-card {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 9%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 18px 18px;
+}
+
+.diagram svg {
+  .a,
+  .a2 {
+    stroke-dasharray: 5 5;
+    animation: dash-flow 1.6s linear infinite;
+  }
+
+  .k {
+    fill: color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+
+  .gate {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gate-pulse 3.6s ease-in-out infinite;
+  }
+
+  @for $n from 1 through 6 {
+    .gate:nth-of-type(#{$n}) {
+      animation-delay: ($n - 1) * 0.6s;
+    }
+  }
+
+  .b {
+    transition: fill 0.3s;
+  }
+
+  rect.b:hover {
+    fill: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes gate-pulse {
+  0%,
+  70%,
+  100% {
+    scale: 1;
+    opacity: 0.85;
+  }
+
+  20% {
+    scale: 1.35;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 820px) {
+  .hero-set {
+    height: 22rem;
+  }
+}
+
+// One photo treatment for the whole site: colors softened, then toned toward
+// the page palette (slate shadows, cobalt mids). Product screens are left as is.
+:root {
+  --photo-tone: linear-gradient(155deg, #8fa0e8 0%, #3c4f9e 55%, #1d2433 100%);
+  --photo-tone-opacity: 0.38;
+}
+
+.set-photo,
+.broll-item,
+.about-photo {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--photo-tone);
+    mix-blend-mode: color;
+    opacity: var(--photo-tone-opacity);
+    pointer-events: none;
+    transition: opacity 0.7s var(--ease);
+  }
+
+  img {
+    filter: saturate(0.55) contrast(0.94) brightness(1.04);
+  }
+
+  &:hover::before {
+    opacity: calc(var(--photo-tone-opacity) * 0.45);
+  }
+
+  &:hover img {
+    filter: saturate(0.8) contrast(0.97) brightness(1.03);
+  }
+
+  @include when-dark {
+    --photo-tone-opacity: 0.4;
+
+    img {
+      filter: saturate(0.5) contrast(0.92) brightness(0.88);
+    }
+  }
+}
+
+// The hero set drops its hard duotone for the shared tone.
+.set-photo {
+  background: #1d2433;
+
+  img {
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+
+  &:hover img {
+    mix-blend-mode: normal;
+  }
+}
+
+// Supporting photos keep their quiet blend into the page, now in soft color.
+.broll-item img {
+  opacity: 0.8;
+
+  @include when-dark {
+    mix-blend-mode: normal;
+    opacity: 0.55;
+  }
+}
+
+.broll-side .broll-item img[src*="sunset"] {
+  filter: saturate(0.6) contrast(0.95);
+  opacity: 0.85;
+}
+
+.about-photo img {
+  filter: saturate(0.6) contrast(0.95);
+}
+
+// The hero triptych shows the photos' own color.
+.set-photo {
+  &::before {
+    content: none;
+  }
+
+  img,
+  &:hover img {
+    filter: none;
+  }
+
+  @include when-dark {
+    img {
+      filter: none;
+    }
+  }
+}
+
+// Home hero: the stacked layout, still photos in their own color. No hover,
+// scroll or entrance effects.
+.hero-photo,
+.hero-photo img {
+  animation: none !important;
+  transition: none;
+}
+
+.hero-photo.main img,
+.hero-photo.back img,
+.hero-photo.inset img {
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+  scale: none;
+  translate: none;
+}
+
+.hero-photo.back img {
+  object-position: 30% 30%;
+}
+
+// Heading scale. Each level is clearly smaller than the one above it:
+// page title 66px, section 56px, item titles 30px, details 22px.
+.statement h2,
+.pinned-side h2,
+.lead-cards h2,
+.tags h2,
+.section-head {
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.work-row h3,
+.tile-text h3 {
+  font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+.statement .statement-text p {
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  line-height: 1.4;
+}
+
+.lead-cards h3 {
+  font-size: 1.25rem;
+}
+
+.list-head {
+  font-size: 1.35rem;
+}
+
+.band-cta h2 {
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  letter-spacing: -0.02em;
+}
+
+// Supporting photos: no hover. The blue tone clears as each photo scrolls into
+// view, leaving it in soft, muted color.
+.broll-item:hover img,
+.about-photo:hover img {
+  filter: saturate(0.55) contrast(0.94) brightness(1.04);
+  opacity: 0.8;
+}
+
+.about-photo:hover img {
+  filter: saturate(0.6) contrast(0.95);
+  opacity: 1;
+}
+
+.broll-item:hover::before,
+.about-photo:hover::before {
+  opacity: calc(var(--photo-tone-opacity) * var(--tone));
+}
+
+// --tone runs from 1 to 0 as the photo scrolls into view; the tint reads it.
+@property --tone {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.broll-item::before,
+.about-photo::before {
+  opacity: calc(var(--photo-tone-opacity) * var(--tone));
+  transition: none;
+}
+
+@supports (animation-timeline: view()) {
+  .broll-item {
+    animation:
+      broll-drift linear both,
+      tone-clear linear both;
+    animation-timeline: view(), view();
+    animation-range:
+      normal,
+      entry 10% cover 45%;
+  }
+
+  .broll-item:nth-child(2) {
+    animation-name: broll-drift-alt, tone-clear;
+  }
+
+  .about-photo {
+    animation: tone-clear linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+}
+
+@keyframes tone-clear {
+  from {
+    --tone: 1;
+  }
+
+  to {
+    --tone: 0;
+  }
+}
+
+.broll-item:hover img {
+  @include when-dark {
+    filter: saturate(0.5) contrast(0.92) brightness(0.88);
+    opacity: 0.55;
+  }
+}
+
+// The meeting photo beside Leadership: keep Ryan (left of frame) in view.
+.broll-side .broll-item img[src*="CC33924"] {
+  object-position: 22% center;
+}
+
+// Hero stack: the top-left photo sits over the main one, the small photo has
+// no frame, and all three are muted.
+.hero-photo.back {
+  z-index: 3;
+  box-shadow: 0 30px 50px -24px rgb(0 0 0 / 55%);
+}
+
+.hero-photo.inset {
+  z-index: 4;
+  border: 0;
+}
+
+.hero-photo.main img,
+.hero-photo.back img,
+.hero-photo.inset img {
+  filter: saturate(0.55) contrast(0.94) brightness(1.02);
+}
+
+// Project tile screens sit fully inside the tile, with room to lift on hover.
+.tile-shot {
+  align-items: center;
+  padding: 1.5rem 2rem 2.5rem;
+
+  img {
+    max-height: 17rem;
+    margin-bottom: 0;
+  }
+}
+
+// The whiteboard portrait is square; show it whole.
+.with-broll .broll-item:has(img[src*="whiteboard"]) {
+  aspect-ratio: 1;
+}
+
+// Hero, top-left photo: frame Ryan, not the door.
+.hero-photo.back img {
+  object-position: 66% 60%;
+}
+
+// Supporting photos, crisper: no faded edges, no wash, normal contrast, only
+// lightly muted. The tint still clears as they scroll in.
+.broll-item img,
+.broll-item:hover img {
+  mask-image: none;
+  mix-blend-mode: normal;
+  opacity: 1;
+  filter: saturate(0.75) contrast(1.02);
+}
+
+.broll-item {
+  box-shadow: 0 24px 48px -32px rgb(0 0 0 / 45%);
+
+  @include when-dark {
+    img,
+    &:hover img {
+      mix-blend-mode: normal;
+      opacity: 1;
+      filter: saturate(0.7) brightness(0.92);
+    }
+  }
+}
+
+.broll-side .broll-item img[src*="sunset"] {
+  filter: saturate(0.8);
+  opacity: 1;
+}
+
+// Talk strip: the middle photo is landscape, framed on Ryan (left of frame),
+// and overlaps its neighbors.
+.broll-strip .broll-item:nth-child(2):has(img[src*="speaking"]) {
+  z-index: 2;
+  aspect-ratio: 4 / 3;
+  margin-inline: -18%;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 60%);
+
+  img {
+    object-position: 8% center;
+  }
+}
+
+.broll-strip .broll-item:nth-child(2):has(img[src*="speaking"]) {
+  translate: none;
+  animation-name: broll-drift, tone-clear;
+}
+
+// Talk strip, muted.
+.broll-strip:has(img[src*="talk-"]) .broll-item img {
+  filter: saturate(0.45) contrast(0.98);
+}
+
+// Parallax: the middle photo moves faster than its neighbors as the page
+// scrolls, without the vertical offset.
+.broll-strip .broll-item:nth-child(2):has(img[src*="speaking"]) {
+  animation-name: broll-drift-far, tone-clear;
+}
+
+@keyframes broll-drift-far {
+  from {
+    translate: 0 90px;
+  }
+
+  to {
+    translate: 0 -90px;
+  }
+}
+
+// Hero: a subtle parallax. Each photo drifts up at its own pace as the page
+// scrolls; nothing else moves.
+@supports (animation-timeline: scroll()) {
+  .hero-photo.main,
+  .hero-photo.back,
+  .hero-photo.inset {
+    animation: hero-drift linear both !important;
+    animation-timeline: scroll(root) !important;
+    animation-range: 0 100vh !important;
+  }
+
+  .hero-photo.main {
+    --hero-drift: -24px;
+  }
+
+  .hero-photo.back {
+    --hero-drift: -56px;
+  }
+
+  .hero-photo.inset {
+    --hero-drift: -90px;
+  }
+}
+
+@keyframes hero-drift {
+  to {
+    translate: 0 var(--hero-drift, -30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo.main,
+  .hero-photo.back,
+  .hero-photo.inset {
+    animation: none !important;
+  }
+}
+
+// An essay shown by a photo.
+.essay-photo {
+  width: 100%;
+  max-width: 30rem;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 20px;
+}
+
+// Essay tiles: the project tile layout on the site's own surface.
+.essay-tile {
+  background: var(--surface);
+  color: var(--text);
+
+  @include when-dark {
+    background: var(--surface);
+  }
+
+  .tile-text p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
+  .tile-meta {
+    margin-top: 0.8rem !important;
+    color: var(--muted);
+    font-size: 0.9rem;
+    -webkit-line-clamp: none !important;
+    line-clamp: none !important;
+  }
+}
+
+.essay-tile-visual {
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 1.5rem 2rem 0;
+
+  > * {
+    max-width: 85%;
+    max-height: 17rem;
+    margin-bottom: -2rem;
+    rotate: -2deg;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .code-window pre {
+    max-height: 13rem;
+  }
+
+  .essay-photo {
+    aspect-ratio: 4 / 3;
+    height: 15rem;
+  }
+}
+
+.essay-tile:hover .essay-tile-visual > * {
+  transform: translateY(-10px);
+}
+
+// Writing hero: the desk set, muted, overlapping.
+.writing-photos {
+  position: relative;
+  height: clamp(16rem, 26vw, 22rem);
+
+  img {
+    position: absolute;
+    height: auto;
+    object-fit: cover;
+    border-radius: 16px;
+    filter: saturate(0.55) contrast(0.96);
+    box-shadow: 0 30px 50px -26px rgb(0 0 0 / 60%);
+  }
+
+  .wp-main {
+    top: 0;
+    right: 0;
+    width: 74%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .wp-inset {
+    bottom: 0;
+    left: 0;
+    width: 42%;
+    aspect-ratio: 4 / 3;
+    object-position: 30% center;
+  }
+}
+
+// Work list: one grid of cards, each tagged client or personal.
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.case-tile {
+  background: var(--surface);
+  color: var(--text);
+
+  @include when-dark {
+    background: var(--surface);
+  }
+}
+
+.case-tile-visual {
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.case-tile-diagram {
+  width: 100%;
+  margin-bottom: -2rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 24px 44px -28px rgb(0 0 0 / 45%);
+  rotate: -1.5deg;
+  transition: transform 0.6s var(--ease);
+}
+
+.case-tile:hover .case-tile-diagram {
+  transform: translateY(-10px) rotate(1.5deg);
+}
+
+// Work: one column of wide cards.
+.tiles-single {
+  grid-template-columns: 1fr;
+}
+
+.case-tile-visual {
+  align-items: center;
+  padding: 2rem;
+
+  .case-tile-diagram {
+    margin-bottom: 0;
+  }
+}
+
+// Kinds of work on the home page: a picture, what the work is, and links to
+// each project behind it.
+.type-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 1rem 4rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+
+  .section-head {
+    margin: 0;
+  }
+
+  .lede {
+    margin: 0;
+  }
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.type-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+
+  &.product {
+    background: var(--p-bg);
+    color: var(--p-ink);
+
+    @include when-dark {
+      background: color-mix(in srgb, var(--p-bg) 14%, var(--surface));
+      color: var(--text);
+    }
+  }
+}
+
+.type-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 13rem;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 0;
+
+  > img,
+  .type-diagram {
+    max-height: 100%;
+    margin-bottom: -1.5rem;
+    rotate: -2deg;
+    transition: transform 0.6s var(--ease);
+  }
+
+  > img {
+    width: auto;
+    max-width: 80%;
+  }
+}
+
+.type-diagram {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 20px 40px -26px rgb(0 0 0 / 45%);
+}
+
+.type-card:hover .type-visual > * {
+  transform: translateY(-8px);
+}
+
+.type-text {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.8rem 1.8rem;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  }
+
+  p {
+    margin: 0 0 1.2rem;
+    opacity: 0.85;
+  }
+}
+
+.type-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: auto 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+  list-style: none;
+
+  a {
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}
+
+.type-all {
+  margin: 1.8rem 0 0;
+}
+
+@media (max-width: 960px) {
+  .type-grid,
+  .type-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+.with-broll {
+  align-content: start;
+
+  > .section-head {
+    align-self: end;
+  }
+}
+
+// Grid items don't collapse margins, so set the rhythm directly.
+.leadership.with-broll {
+  > .section-head {
+    margin-bottom: 1.5rem;
+  }
+
+  > p {
+    margin: 0 0 1.1rem;
+  }
+}
+
+// The talk photos get room of their own above and below.
+.wrap.talk-strip {
+  margin-top: 0;
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+// Background: the portrait lines up with the top of the text.
+.about {
+  align-items: start;
+
+  .about-photo {
+    margin-top: 0.4rem;
+  }
+}
+
+// Outside of work: regular reading text, two columns on wide screens.
+.statement .outside-text {
+  columns: 2 22rem;
+  column-gap: clamp(2rem, 5vw, 4rem);
+
+  p {
+    margin: 0 0 1.1rem;
+    font: 400 1.12rem / 1.65 var(--sans);
+    break-inside: avoid;
+  }
+}
+
+// Even out line lengths on large text so no line ends with a stray word.
+h1,
+h2,
+h3,
+.statement .statement-text p:first-child,
+.band-lede {
+  text-wrap: balance;
+}
+
+// Leadership: photo lines up with the top of the text.
+.leadership.with-broll .broll-side {
+  align-self: start;
+  margin-top: 0.4rem;
+}
+
+// Milestones: a vertical timeline, newest first.
+.milestones {
+  position: relative;
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 5.25rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--text) 18%, transparent);
+  }
+
+  > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 2rem;
+    padding-block: 0.9rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.45rem;
+      left: calc(5.25rem - 5px);
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      background: var(--surface);
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0 0 0 0.5rem;
+    list-style: none;
+  }
+
+  ul li {
+    font: 400 clamp(1.15rem, 1.8vw, 1.35rem) / 1.35 var(--serif);
+  }
+}
+
+.m-year {
+  padding-top: 0.15rem;
+  color: var(--muted);
+  font: 500 1.05rem var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+
+// Every work card in its own soft color. Client cards take their palette like
+// the products do, and all of them warm toward their accent on hover.
+.case-tile.themed {
+  background: var(--p-bg);
+  color: var(--p-ink);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 14%, var(--surface));
+    color: var(--text);
+  }
+}
+
+.project-tile,
+.type-card.product {
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.project-tile:hover,
+.type-card.product:hover {
+  background: color-mix(in srgb, var(--p-bg) 90%, var(--p-accent));
+  box-shadow: 0 30px 60px -40px color-mix(in srgb, var(--p-accent) 70%, transparent);
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-bg) 20%, var(--surface));
+  }
+}
+
+// Tags pick up the card's accent.
+.project-tile .badge,
+.type-card .badge {
+  border-color: color-mix(in srgb, var(--p-accent, currentcolor) 55%, transparent);
+  color: var(--p-accent-text, currentcolor);
+
+  @include when-dark {
+    color: inherit;
+  }
+}
+
+.type-card.product .type-links {
+  border-color: color-mix(in srgb, var(--p-accent) 30%, transparent);
+}
+
+// Dark mode: tint each card with its accent, so the colors stay distinct.
+.project-tile,
+.type-card.product,
+.case-tile.themed {
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-accent) 13%, var(--surface));
+    color: var(--text);
+  }
+
+  &:hover {
+    @include when-dark {
+      background: color-mix(in srgb, var(--p-accent) 20%, var(--surface));
+    }
+  }
+}
+
+.essay-tile {
+  @include when-dark {
+    background: var(--surface);
+  }
+}
+
+// Quorum's card is dark in light mode; its tags stay in its light ink.
+.project-tile[data-slug="quorum"] .badge,
+.type-card[style*="#0e1311"] .badge {
+  color: inherit;
+}
+
+// Tags keep the card's ink for text and take the accent only in the border.
+.project-tile .badge,
+.type-card .badge {
+  color: inherit;
+}
+
+.essay-tile .tile-meta {
+  color: color-mix(in srgb, var(--text) 82%, var(--surface));
+}
+
+// Client cards match the project cards' height, and the diagram fills it.
+.case-tile.wide {
+  min-height: clamp(30rem, 48vw, 44rem);
+}
+
+.case-tile .case-tile-visual {
+  height: 100%;
+  padding: clamp(2rem, 4vw, 3.5rem);
+
+  .case-tile-diagram {
+    padding: clamp(1rem, 2vw, 1.6rem);
+    rotate: -1.5deg;
+  }
+}
+
+.case-tile .case-tile-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+
+  .case-tile-diagram {
+    width: 112%;
+    max-width: none;
+  }
+}
+
+// Diagrams are wide, so give them the wider column and let them run off the
+// card's right edge, the way the product screens fill theirs.
+.project-tile.wide.case-tile {
+  grid-template-columns: 0.85fr 1.4fr;
+}
+
+.case-tile .case-tile-visual {
+  justify-content: flex-start;
+  padding-right: 0;
+
+  .case-tile-diagram {
+    width: 135%;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .case-tile .case-tile-visual .case-tile-diagram {
+    width: 100%;
+  }
+}
+
+// Work cards share one quiet base color, with only a trace of each card's own
+// accent. No glow on hover: the cards just lift.
+.project-tile:not(.essay-tile),
+.type-card.product {
+  background: color-mix(in srgb, var(--p-accent) 8%, var(--surface));
+  color: var(--text);
+  box-shadow: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--p-accent) 8%, var(--surface));
+    box-shadow: none;
+  }
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-accent) 9%, var(--surface));
+
+    &:hover {
+      background: color-mix(in srgb, var(--p-accent) 9%, var(--surface));
+    }
+  }
+}
+
+.case-tile.themed,
+.case-tile.themed:hover {
+  box-shadow: none;
+}
+
+// Cards below the first screen don't render, and so don't fetch their images,
+// until they scroll close. Keeps the first paint light on slow phones.
+.tiles > .project-tile:nth-child(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44rem;
+}
+
+// On phones the header photos are accents beside the title, not the main
+// content, so they stay small.
+@media (max-width: 820px) {
+  .writing-photos {
+    height: clamp(11rem, 44vw, 14rem);
+
+    .wp-main {
+      width: 54%;
+    }
+
+    .wp-inset {
+      width: 36%;
+    }
+  }
+}

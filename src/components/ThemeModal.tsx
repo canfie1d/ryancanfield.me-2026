@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { useOrientation } from "~/hooks/useOrientation";
 import { useUiStrings } from "~/hooks/useSanityContent";
 import ThemeMenu from "~/components/ThemePanel/ThemeMenu";
@@ -15,7 +15,7 @@ const ThemeModal = ({
   open: boolean;
   handleCloseClick: () => void;
 }) => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const orientation = useOrientation();
   const isPortrait = orientation === "portrait";
   const { data: ui } = useUiStrings();

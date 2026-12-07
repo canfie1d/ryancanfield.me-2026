@@ -39,9 +39,6 @@ const ThemeMenu = ({ showHeader }: { showHeader: boolean }) => {
 
   // TODO: Theme creation API (/api/theme-picker) is not working; restore when fixed.
   // const handleSelectNewTheme = async () => {
-  //   if (!hasAchievement("brand_spankin")) {
-  //     addAchievement("brand_spankin");
-  //   }
   //   // Avail. models: "ui", "makoto_shinkai","metroid_fusion","akira_film","flower_photography"
   //   // Use N to get suggested colors [[44,43,44],[90,83,82],"N","N","N"]
   //   const lockedColorPayload: (string | (number[] | null))[] = backgroundColors
@@ -107,9 +104,6 @@ const ThemeMenu = ({ showHeader }: { showHeader: boolean }) => {
     if (!hasAchievement("fresh_coat")) {
       addAchievement("fresh_coat");
     }
-    if (!hasAchievement("eryndor_mode")) {
-      addAchievement("eryndor_mode");
-    }
     setTheme(loreTheme);
   };
 
@@ -133,7 +127,7 @@ const ThemeMenu = ({ showHeader }: { showHeader: boolean }) => {
       );
     });
 
-    if (hasAchievement("reward_determination")) {
+    if (hasAchievement("eryndor_mode")) {
       themeOptions.push(
         <li key="eryndor">
           <Button

@@ -30,13 +30,6 @@ export const ACHIEVEMENTS: AchievementType[] = [
     icon: "paint-roller",
   },
   {
-    id: "brand_spankin", // ✔️
-    title: "Brand Spankin'",
-    description: "Create a new theme",
-    collectedDate: null,
-    icon: "paint-bucket",
-  },
-  {
     id: "custom", // ✔️
     title: "Custom",
     description: "Choose a custom color",
@@ -53,14 +46,14 @@ export const ACHIEVEMENTS: AchievementType[] = [
   {
     id: "reward_determination", // ✔️
     title: "Determination is Rewarded",
-    description: "Unlock Eryndor",
+    description: "Enter the journey code",
     collectedDate: null,
     icon: "ribbon",
   },
   {
     id: "eryndor_mode", // ✔️
     title: "Eryndor Mode",
-    description: "Switch to Eryndor for the first time",
+    description: "Open the chest and unlock Eryndor",
     collectedDate: null,
     icon: "switch",
   },
@@ -200,7 +193,7 @@ export const ACHIEVEMENTS: AchievementType[] = [
   {
     id: "picky_picky", // ✔️
     title: "Captain Curious",
-    description: "Open the inventory modal",
+    description: "Inspect an inventory item",
     collectedDate: null,
     icon: "gamepad",
   },
@@ -224,20 +217,6 @@ export const ACHIEVEMENTS: AchievementType[] = [
     description: "Unlock all themes",
     collectedDate: null,
     icon: "magnifying-glass",
-  },
-  {
-    id: "every_nook_and_cranny",
-    title: "Every Nook and Cranny",
-    description: "Visit all pages",
-    collectedDate: null,
-    icon: "map",
-  },
-  {
-    id: "big_reader",
-    title: "Big Reader",
-    description: "Scroll all main pages to the bottom",
-    collectedDate: null,
-    icon: "big-reader",
   },
   {
     id: "twenty_five",
@@ -278,7 +257,7 @@ export const ACHIEVEMENTS: AchievementType[] = [
   {
     id: "crown",
     title: "Crown",
-    description: "Return to Eryndor after activating the Eryndor theme",
+    description: "Open the chest and claim Eryndor",
     collectedDate: null,
     icon: "crown",
   },
@@ -292,7 +271,7 @@ export const ACHIEVEMENTS: AchievementType[] = [
   {
     id: "wield",
     title: "Wield",
-    description: "Activate all game modes",
+    description: "Fill all four sockets and earn the Blade of Eryndor",
     collectedDate: null,
     icon: "satchel",
   },
@@ -325,3 +304,33 @@ export const ACHIEVEMENTS: AchievementType[] = [
     icon: "map",
   },
 ];
+
+export const ACHIEVEMENT_MILESTONES = [
+  { id: "twenty_five", threshold: 0.25 },
+  { id: "fifty_percent", threshold: 0.5 },
+  { id: "seventy_five", threshold: 0.75 },
+  { id: "one_hundred", threshold: 1 },
+] as const;
+
+const ACHIEVEMENT_MILESTONE_IDS = new Set<string>(
+  ACHIEVEMENT_MILESTONES.map(({ id }) => id),
+);
+
+export const ACHIEVEMENT_IDS = new Set(ACHIEVEMENTS.map(({ id }) => id));
+
+export function isAchievementId(id: string): boolean {
+  return ACHIEVEMENT_IDS.has(id);
+}
+
+export function getReachedAchievementMilestones(earnedIds: Iterable<string>): string[] {
+  const earned = new Set(earnedIds);
+  const progressIds = ACHIEVEMENTS
+    .map(({ id }) => id)
+    .filter((id) => !ACHIEVEMENT_MILESTONE_IDS.has(id));
+  const earnedProgress = progressIds.filter((id) => earned.has(id)).length;
+  const progress = progressIds.length === 0 ? 0 : earnedProgress / progressIds.length;
+
+  return ACHIEVEMENT_MILESTONES
+    .filter(({ threshold }) => progress >= threshold)
+    .map(({ id }) => id);
+}

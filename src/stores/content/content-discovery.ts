@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import { getSSRSafeStorage } from "~/lib/ssrStorage";
+import { scheduleUserStateSync } from "~/lib/userStateSyncScheduler";
 
 type ContentDiscoveryState = {
   viewedCaseStudyIds: string[];
@@ -21,17 +22,21 @@ export const useContentDiscoveryStore = create<ContentDiscoveryState>()(
         const current = get().viewedCaseStudyIds;
         if (current.includes(id)) return;
         set({ viewedCaseStudyIds: [...current, id] });
+        scheduleUserStateSync();
       },
       markArticleViewed: (id: string) => {
         const current = get().viewedArticleIds;
         if (current.includes(id)) return;
         set({ viewedArticleIds: [...current, id] });
+        scheduleUserStateSync();
       },
-      reset: () =>
+      reset: () => {
         set({
           viewedCaseStudyIds: [],
           viewedArticleIds: [],
-        }),
+        });
+        scheduleUserStateSync();
+      },
 
       setViewedCaseStudyIdsDev: (ids: string[]) => {
         const seen = new Set<string>();
@@ -43,6 +48,7 @@ export const useContentDiscoveryStore = create<ContentDiscoveryState>()(
           deduped.push(t);
         }
         set({ viewedCaseStudyIds: deduped });
+        scheduleUserStateSync();
       },
 
       setViewedArticleIdsDev: (ids: string[]) => {
@@ -55,11 +61,13 @@ export const useContentDiscoveryStore = create<ContentDiscoveryState>()(
           deduped.push(t);
         }
         set({ viewedArticleIds: deduped });
+        scheduleUserStateSync();
       },
     }),
     {
       name: "content-discovery-storage",
       storage: createJSONStorage(getSSRSafeStorage),
+      skipHydration: true,
     }
   )
 );

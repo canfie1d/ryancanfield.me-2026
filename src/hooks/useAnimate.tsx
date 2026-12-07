@@ -1,11 +1,11 @@
 "use client";
 
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { useOrientation } from "~/hooks/useOrientation";
 import { useCaseStudies } from "~/hooks/useSanityContent";
 
 export const useAnimate = () => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const { data: caseStudies } = useCaseStudies();
   const caseStudyPaths = caseStudies?.map((c) => `/work/${c.id}`) ?? [];
 

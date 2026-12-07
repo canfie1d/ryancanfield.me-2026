@@ -1,6 +1,6 @@
 import { type ReactNode, useRef, useEffect } from "react";
 import classNames from "classnames";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { useOrientation } from "~/hooks/useOrientation";
 import { usePageScrollStore } from "~/stores/scroll";
 import { corePages, pagesUsingThemeColor, PageNames, pageNames } from "~/data/themeConfig";
@@ -34,7 +34,7 @@ const PageContent = ({
   const setRef = (node: HTMLElement | null) => {
     ref.current = node;
   };
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const gameRoute = GAME_ROUTE_FOR_PAGE[pageName as GamePageName];
   const gameModeActive = gameRoute ? pathname === gameRoute : false;
   const orientation = useOrientation();

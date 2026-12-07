@@ -1,10 +1,8 @@
-/// <reference types="vitest" />
 import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import netlify from "@netlify/vite-plugin-tanstack-start";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
-import { VitePWA } from "vite-plugin-pwa";
 import mkcert from "vite-plugin-mkcert";
 import eslintPlugin from "@nabla/vite-plugin-eslint";
 
@@ -37,38 +35,39 @@ export default defineConfig(({ command, isPreview }) => ({
     previewSetHeadersPolyfill(),
     tanstackStart({
       srcDirectory: "src",
-      spa: {
+      // Portfolio pages become real HTML at build time. /play opts out with ssr: false.
+      prerender: {
         enabled: true,
-        prerender: { enabled: false },
+        crawlLinks: true,
+        failOnError: true,
+        // Section links (/#work) are the same page, so skip them too.
+        filter: ({ path }) =>
+          !path.includes("#") && !/^\/(play|studio|api)(\/|$)/.test(path),
       },
     }),
-    netlify(),
+    // The site has no edge functions. Emulating them needs a recent Deno, and crashes without one.
+    netlify({ dev: { edgeFunctions: { enabled: false } } }),
     react({
       babel: {
         plugins: ["babel-plugin-react-compiler"],
       },
     }),
     svgr(),
-    VitePWA({
-      manifest: {
-        theme_color: "#d3d3d3",
-      },
-    }),
     // mkcert only for dev server – excluded from build/preview/Playwright/Netlify to avoid cert issues
     // (Netlify Dev has no sudo; mkcert -install fails with "Permission denied")
     ...(command === "serve" &&
-      !isPreview &&
-      !process.env.PLAYWRIGHT_TEST &&
-      !process.env.VITEST &&
-      !process.env.NETLIFY
+    !isPreview &&
+    !process.env.PLAYWRIGHT_TEST &&
+    !process.env.VITEST &&
+    !process.env.NETLIFY
       ? [
-        mkcert({
-          savePath: "./certs",
-          force: true,
-          keyFileName: "net-fn-key.pem",
-          certFileName: "net-fn.pem",
-        }),
-      ]
+          mkcert({
+            savePath: "./certs",
+            force: true,
+            keyFileName: "net-fn-key.pem",
+            certFileName: "net-fn.pem",
+          }),
+        ]
       : []),
     eslintPlugin(),
   ],
@@ -92,11 +91,6 @@ export default defineConfig(({ command, isPreview }) => ({
       },
     },
     sourcemap: true, // Enable source maps for debugging and Lighthouse insights
-  },
-  test: {
-    globals: true,
-    environment: "jsdom",
-    include: ["src/**/*.spec.{ts,tsx}"],
   },
   server: {
     port: 3000,

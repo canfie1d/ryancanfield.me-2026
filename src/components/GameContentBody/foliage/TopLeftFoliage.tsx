@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { getFoliageVariant } from "~/helpers/foliageVariant";
 import { TL_FOLIAGE } from "~/data/foliageConfig";
 import { FoliageLeaves } from "./FoliageLeaves";
@@ -7,7 +7,7 @@ import { segmentCutStyle, VINE_STROKE } from "./constants";
 import type { FoliageCornerProps } from "./types";
 
 export const TopLeftFoliage = ({ className, vineCut = false }: FoliageCornerProps) => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const variant = useMemo(() => getFoliageVariant(pathname, "tl"), [pathname]);
   const leaves = useMemo(
     () => TL_FOLIAGE.getLeaves(variant.locationIndex, variant.stemLengthIndex, variant.leafCount),

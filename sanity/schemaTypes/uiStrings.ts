@@ -191,8 +191,13 @@ export const uiStrings = defineType({
     defineField({
       name: 'inventoryButtonUse',
       type: 'string',
-      title: 'Inventory: Button Use',
-      initialValue: 'Inspect',
+      title: 'Inventory: Button Use (Deprecated)',
+      deprecated: {
+        reason: 'Inventory items are inspected directly; this label is no longer rendered.',
+      },
+      readOnly: true,
+      hidden: ({ value }) => value === undefined,
+      initialValue: undefined,
     }),
     defineField({
       name: 'themeModalTitle',

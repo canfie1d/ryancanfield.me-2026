@@ -10,17 +10,17 @@ export const queries = {
       link,
       problem {
         content,
-        images[] { src, caption }
+        images[] { _key, src, caption }
       },
       solution {
         content,
-        images[] { src, caption }
+        images[] { _key, src, caption }
       },
       result {
         content,
-        images[] { src, caption }
+        images[] { _key, src, caption }
       },
-      additionalImages[] { src, caption },
+      additionalImages[] { _key, src, caption },
       videoUrl,
       videoPoster
     }
@@ -41,7 +41,7 @@ export const queries = {
   `,
 
   openSource: `
-    *[_type == "openSource"] | order(order asc) {
+    *[_type == "openSourceProject"] | order(title asc) {
       title, githubUrl, npmUrl, description
     }
   `,
@@ -86,8 +86,8 @@ export const queries = {
     }
   `,
 
-  pageContent: (pageSlug: string) => `
-    *[_type == "pageContent" && pageSlug == "${pageSlug}"][0] {
+  pageContent: `
+    *[_type == "pageContent" && pageSlug == $pageSlug][0] {
       _id,
       pageSlug,
       title,
@@ -179,7 +179,6 @@ export const queries = {
       inventoryEmptyTitle,
       inventoryEmptyMessage,
       inventoryButtonBack,
-      inventoryButtonUse,
       themeModalTitle,
       themeLockedTooltip,
       themeLockMessage,

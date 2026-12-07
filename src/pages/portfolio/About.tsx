@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { useAchievementStore } from "~/stores/achievements";
 import { GAME_ROUTE_FOR_PAGE } from "~/constants/gameRoutes";
 import { usePageMeta } from "~/hooks/usePageMeta";
@@ -10,7 +10,7 @@ import ScrollGameContent from "~/content/game/ScrollGameContent";
 import Loader from "~/components/Loader";
 
 const About = () => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const showGameBody = pathname === GAME_ROUTE_FOR_PAGE.about;
   const metaData = usePageMeta("about");
   const { isLoading } = useAbout();

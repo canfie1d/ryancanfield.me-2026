@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLocation } from "@tanstack/react-router";
+import { usePlayLocation } from "~/play/routing";
 import { useAchievementStore } from "~/stores/achievements";
 import { GAME_ROUTE_FOR_PAGE } from "~/constants/gameRoutes";
 import { usePageMeta } from "~/hooks/usePageMeta";
@@ -10,7 +10,7 @@ import SignetGameContent from "~/content/game/SignetGameContent";
 import Loader from "~/components/Loader";
 
 const Contact = () => {
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const showGameBody = pathname === GAME_ROUTE_FOR_PAGE.contact;
   const metaData = usePageMeta("contact");
   const { isLoading } = usePageContent("contact");

@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from "react";
-import { Link, Outlet, useLocation } from "@tanstack/react-router";
+import { Outlet } from "@tanstack/react-router";
+import { PlayLink, usePlayLocation } from "~/play/routing";
 import { motion, useReducedMotion } from "motion/react";
 import {
   useCaseStudies,
@@ -20,7 +21,7 @@ const Work = () => {
   const { data: ui } = useUiStrings();
   const metaData = usePageMeta("work");
   const prefersReducedMotion = useReducedMotion();
-  const { pathname } = useLocation();
+  const { pathname } = usePlayLocation();
   const loadingAchievements = useAchievementStore((store) => store.loadingAchievements);
   const hasAchievement = useAchievementStore((store) => store.hasAchievement);
   const addAchievement = useAchievementStore((store) => store.addAchievement);
@@ -56,10 +57,10 @@ const Work = () => {
           caseStudy ?
             {
               meta: (
-                <Link to="/work">
+                <PlayLink to="/work">
                   <Icon name="circle-x" />
                   <span className="visually-hidden">{ui?.ariaClose ?? ""}</span>
-                </Link>
+                </PlayLink>
               ),
               title: caseStudy.title ?? "",
               subtitle: caseStudy.subtitle ?? "",

@@ -312,12 +312,6 @@
   border: 2px dashed rgba(139, 90, 43, 0.3);
   border-radius: var(--border-radius-medium);
   position: relative;
-}
-
-.itemSocketEmpty::after {
-  content: "?";
-  font-size: 0.7rem;
-  font-weight: 600;
   color: rgba(42, 31, 20, 0.5);
 }
 
@@ -367,6 +361,13 @@
   font-size: var(--font-small);
   font-weight: 700;
   color: #2a1f14;
+}
+
+.inspectingDescription {
+  margin: 0;
+  font-size: var(--font-x-small);
+  line-height: 1.6;
+  color: rgba(42, 31, 20, 0.75);
 }
 
 .useContent {

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { usePlayNavigate } from "~/play/routing";
 import { useAchievementStore } from "~/stores/achievements";
 
 export const useShortcuts = () => {
-  const navigate = useNavigate();
+  const navigate = usePlayNavigate();
   const [kCode, setKCode] = useState<string>("");
   const hasAchievement = useAchievementStore((store) => store.hasAchievement);
   const addAchievement = useAchievementStore((store) => store.addAchievement);
