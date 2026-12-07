@@ -118,7 +118,7 @@ export const projects: readonly Project[] = [
 ];
 
 export const leadership = {
-  title: "Leadership",
+  title: "How I lead",
   paragraphs: [
     "I've managed engineers since 2020 and kept writing code the whole time. Most recently I led 2 team leads and 2 architects. One of those leads started as a junior engineer with the same bar for quality I hold, and I helped them learn to lift others up to it.",
     "I led the AI guild at ASMBL and wrote its charter. I also started the RFx Guild, where we built an LLM workflow to find, qualify and answer proposals, work usually done by a whole team.",
@@ -150,6 +150,48 @@ export const portrait = {
     "/images/ryan-portrait-600.jpg 600w, /images/ryan-portrait-1200.jpg 1200w",
   alt: "Portrait of Ryan in a gray blazer, smiling.",
 } as const;
+
+/**
+ * The kinds of work, each leading to the projects behind it. Wording is drawn
+ * from the case studies and project write-ups.
+ */
+export type WorkType = { title: string; body: string; slugs: string[] };
+
+export const clientTypes: readonly WorkType[] = [
+  {
+    title: "Agentic systems",
+    body: "Workflows where agents plan and build, and people approve every phase.",
+    slugs: ["asdlc"],
+  },
+  {
+    title: "Systems integration",
+    body: "Two-way sync between systems with no API between them, where every record has to arrive and be traceable.",
+    slugs: ["pharma-sync"],
+  },
+  {
+    title: "Platform rebuilds",
+    body: "A production platform rebuilt alone, used by about 20,000 people a day.",
+    slugs: ["shuttle"],
+  },
+];
+
+export const personalTypes: readonly WorkType[] = [
+  {
+    title: "Software for households",
+    body: "Tools I built for my own household, then rewrote for general use.",
+    slugs: ["panside", "offset"],
+  },
+  {
+    title: "Tools for agentic work",
+    body: "A visual editor for the configuration that agentic work runs on.",
+    slugs: ["quorum"],
+  },
+  {
+    title: "Reflection",
+    body: "A reflection app eight years in the making.",
+    slugs: ["pause-reset"],
+  },
+];
 
 /** The resume PDF in Sanity. Replace the file in the Profile to update it. */
 export const RESUME_URL =

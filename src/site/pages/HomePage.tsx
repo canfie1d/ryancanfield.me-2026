@@ -9,8 +9,13 @@ import {
 } from "~/site/components/design";
 import { Prose } from "~/site/components/Prose";
 import { broll } from "~/site/content/broll";
-import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
-import { portrait, RESUME_URL } from "~/site/content/home";
+import { WorkTypes } from "~/site/components/WorkTypes";
+import {
+  clientTypes,
+  personalTypes,
+  portrait,
+  RESUME_URL,
+} from "~/site/content/home";
 
 const LINKEDIN_RECOMMENDATIONS =
   "https://www.linkedin.com/in/ryanmcanfield/details/recommendations/";
@@ -64,25 +69,6 @@ export function HomePage({
         </div>
       </Band>
 
-      <section id="work" className="wrap section" aria-labelledby="work-title">
-        <h2 id="work-title" className="section-head">
-          Client work
-        </h2>
-        <div className="work-rows">
-          {clientWork.map((card, i) => (
-            <CaseStudyRow
-              key={card.slug}
-              slug={card.slug}
-              tag={card.tag}
-              title={card.title}
-              summary={card.summary}
-              href={card.href}
-              flip={i % 2 === 1}
-            />
-          ))}
-        </div>
-      </section>
-
       <div className="wrap">
         <Broll images={[...broll.speaking]} />
       </div>
@@ -102,27 +88,18 @@ export function HomePage({
         )}
       </Statement>
 
-      <section
-        id="projects"
-        className="wrap section"
-        aria-labelledby="projects-title"
-      >
-        <h2 id="projects-title" className="section-head">
-          Personal projects
-        </h2>
-        <div className="tiles">
-          {projects.map((project) => (
-            <ProjectTile
-              key={project.slug}
-              slug={project.slug}
-              name={project.name}
-              summary={project.summary}
-              status={project.status}
-              href={project.href}
-            />
-          ))}
-        </div>
-      </section>
+      <WorkTypes
+        id="work"
+        title="Client work"
+        types={clientTypes}
+        items={clientWork.map((c) => ({
+          slug: c.slug,
+          name: c.title,
+          href: c.href,
+        }))}
+        allHref="/work?show=client"
+        allLabel="See all client work"
+      />
 
       <section id="about" className="about wrap" aria-labelledby="about-title">
         <figure className="about-photo reveal">
@@ -138,7 +115,7 @@ export function HomePage({
         </figure>
         <div className="about-text">
           <h2 id="about-title" className="section-head">
-            About
+            Background
           </h2>
           {about.body.length ? (
             <Prose value={about.body} />
@@ -156,6 +133,19 @@ export function HomePage({
           lead: item.title,
           body: <p>{item.body}</p>,
         }))}
+      />
+
+      <WorkTypes
+        id="projects"
+        title="Personal projects"
+        types={personalTypes}
+        items={projects.map((p) => ({
+          slug: p.slug,
+          name: p.name,
+          href: p.href,
+        }))}
+        allHref="/work?show=personal"
+        allLabel="See all projects"
       />
 
       <section

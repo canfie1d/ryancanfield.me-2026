@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CaseStudyCard, ProjectCard } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
 import { Diagram } from "~/site/components/Diagram";
@@ -21,6 +21,11 @@ export function WorkPage({
   projects: ProjectCard[];
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+  // Links like /work?show=client open with that filter on.
+  useEffect(() => {
+    const show = new URLSearchParams(location.search).get("show");
+    if (show === "client" || show === "personal") setFilter(show);
+  }, []);
   const showClient = filter !== "personal";
   const showPersonal = filter !== "client";
 

@@ -3200,3 +3200,146 @@ p.band-lede {
     margin-bottom: 0;
   }
 }
+
+// Kinds of work on the home page: a picture, what the work is, and links to
+// each project behind it.
+.type-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 1rem 4rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+
+  .section-head {
+    margin: 0;
+  }
+
+  .lede {
+    margin: 0;
+  }
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+.type-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+
+  &.product {
+    background: var(--p-bg);
+    color: var(--p-ink);
+
+    @include when-dark {
+      background: color-mix(in srgb, var(--p-bg) 14%, var(--surface));
+      color: var(--text);
+    }
+  }
+}
+
+.type-visual {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 13rem;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 0;
+
+  > img,
+  .type-diagram {
+    max-height: 100%;
+    margin-bottom: -1.5rem;
+    rotate: -2deg;
+    transition: transform 0.6s var(--ease);
+  }
+
+  > img {
+    width: auto;
+    max-width: 80%;
+  }
+}
+
+.type-diagram {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 20px 40px -26px rgb(0 0 0 / 45%);
+}
+
+.type-card:hover .type-visual > * {
+  transform: translateY(-8px);
+}
+
+.type-text {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.8rem 1.8rem;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.45rem, 2.1vw, 1.85rem);
+  }
+
+  p {
+    margin: 0 0 1.2rem;
+    opacity: 0.85;
+  }
+}
+
+.type-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  margin: auto 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid color-mix(in srgb, currentcolor 18%, transparent);
+  list-style: none;
+
+  a {
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+}
+
+.type-all {
+  margin: 1.8rem 0 0;
+}
+
+@media (max-width: 960px) {
+  .type-grid,
+  .type-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+.with-broll {
+  align-content: start;
+
+  > .section-head {
+    align-self: end;
+  }
+}
+
+// Grid items don't collapse margins, so set the rhythm directly.
+.leadership.with-broll {
+  > .section-head {
+    margin-bottom: 1.5rem;
+  }
+
+  > p {
+    margin: 0 0 1.1rem;
+  }
+}
