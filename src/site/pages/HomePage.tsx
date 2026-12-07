@@ -69,38 +69,6 @@ export function HomePage({
         </div>
       </Band>
 
-      <div className="wrap">
-        <Broll images={[...broll.speaking]} />
-      </div>
-
-      <Statement
-        id="ai-title"
-        title={howIWork.title}
-        tone="soft"
-        aside={<Broll images={[broll.whiteboard]} variant="side" />}
-      >
-        <p>{howIWork.quote}</p>
-        <p className="statement-body">{howIWork.body}</p>
-        {howIWork.essayHref && (
-          <p className="statement-link">
-            <a href={howIWork.essayHref}>Read the full essay →</a>
-          </p>
-        )}
-      </Statement>
-
-      <WorkTypes
-        id="work"
-        title="Client work"
-        types={clientTypes}
-        items={clientWork.map((c) => ({
-          slug: c.slug,
-          name: c.title,
-          href: c.href,
-        }))}
-        allHref="/work?show=client"
-        allLabel="See all client work"
-      />
-
       <section id="about" className="about wrap" aria-labelledby="about-title">
         <figure className="about-photo reveal">
           <img
@@ -133,6 +101,38 @@ export function HomePage({
           lead: item.title,
           body: <p>{item.body}</p>,
         }))}
+      />
+
+      <div className="wrap">
+        <Broll images={[...broll.speaking]} />
+      </div>
+
+      <Statement
+        id="ai-title"
+        title={howIWork.title}
+        tone="soft"
+        aside={<Broll images={[broll.whiteboard]} variant="side" />}
+      >
+        <p>{howIWork.quote}</p>
+        <p className="statement-body">{howIWork.body}</p>
+        {howIWork.essayHref && (
+          <p className="statement-link">
+            <a href={howIWork.essayHref}>Read the full essay →</a>
+          </p>
+        )}
+      </Statement>
+
+      <WorkTypes
+        id="work"
+        title="Client work"
+        types={clientTypes}
+        items={clientWork.map((c) => ({
+          slug: c.slug,
+          name: c.title,
+          href: c.href,
+        }))}
+        allHref="/work?show=client"
+        allLabel="See all client work"
       />
 
       <WorkTypes
