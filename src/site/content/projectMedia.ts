@@ -65,18 +65,18 @@ export const projectMedia: Record<string, ProjectMedia> = {
     use: { hero: 0, tile: 1, card: 2, inside: [] },
     screens: [
       {
-        src: `${dir}/pause-reset-0.png`,
+        src: `${dir}/pause-reset-0.webp`,
         alt: "This week's card, with a Pause saved: Coffee with Jo. Needed that.",
         caption: "A Pause takes a few seconds. The week fills in as you go.",
       },
       {
-        src: `${dir}/pause-reset-1.png`,
+        src: `${dir}/pause-reset-1.webp`,
         alt: "Last week's goals, each marked Victory, Challenge or Still going",
         caption:
           "Last period's goals come back, to mark as a victory, a challenge or still going.",
       },
       {
-        src: `${dir}/pause-reset-2.png`,
+        src: `${dir}/pause-reset-2.webp`,
         alt: "A Reset answering what went well this week, in the Dawn theme",
         caption: "The Reset, in a theme picked to suit the mood.",
       },
@@ -93,19 +93,19 @@ export const projectMedia: Record<string, ProjectMedia> = {
     use: { hero: 0, tile: 2, inside: [1] },
     screens: [
       {
-        src: `${dir}/offset-spending-0.png`,
+        src: `${dir}/offset-spending-0.webp`,
         alt: "October settled: Jordan pays Sam $1,383.08, split by income, everyone accepted",
         caption: "The month ends with one number: who pays whom.",
       },
       {
-        src: `${dir}/offset-spending-1.png`,
+        src: `${dir}/offset-spending-1.webp`,
         alt: "October's transactions, sorted into shared and personal, with one needing a look",
         caption:
           "Transactions are sorted into shared and personal. Only the unclear ones need a look.",
         phone: true,
       },
       {
-        src: `${dir}/offset-spending-2.png`,
+        src: `${dir}/offset-spending-2.webp`,
         alt: "A calculator comparing a split by income with an even split",
         caption: "Split by income or evenly, applied the same way every month.",
       },
@@ -122,31 +122,31 @@ export const projectMedia: Record<string, ProjectMedia> = {
     use: { hero: 0, tile: 4, card: 3, inside: [1, 2] },
     screens: [
       {
-        src: `${dir}/panside-0.png`,
+        src: `${dir}/panside-0.webp`,
         alt: "This week's seven dinners, confirmed",
         caption: "Seven dinners for the week, confirmed in one tap.",
         phone: true,
       },
       {
-        src: `${dir}/panside-2.png`,
+        src: `${dir}/panside-2.webp`,
         alt: "Planning a new week with Nell, the AI chef",
         caption: "Nell, the AI chef, asks about the week before drafting it.",
         phone: true,
       },
       {
-        src: `${dir}/panside-7.png`,
+        src: `${dir}/panside-7.webp`,
         alt: "The shared grocery list, sorted by store section",
         caption: "One grocery list the whole household shops from.",
         phone: true,
       },
       {
-        src: `${dir}/panside-1.png`,
+        src: `${dir}/panside-1.webp`,
         alt: "Setup: each person the household cooks for, with their diets and allergies",
         caption: "Everyone you cook for, with their diets and allergies.",
         phone: true,
       },
       {
-        src: `${dir}/panside-3.png`,
+        src: `${dir}/panside-3.webp`,
         alt: "Tonight's dinner, maple salmon, with a nudge to prep ahead for tomorrow",
         caption: "Tonight's dinner waits on the home screen.",
         phone: true,

@@ -27,3 +27,13 @@ export const broll = {
   candid: `${dir}/candid.jpg`,
   sunset: `${dir}/sunset.jpg`,
 } as const;
+
+/** A photo's 640 pixel wide copy, for places where it shows small. */
+export const small = (src: string) => src.replace(/\.jpg$/, "-640.jpg");
+
+/** srcset and sizes so a phone loads the small copy and a wide screen the large one. */
+export const responsive = (src: string, sizes: string) => ({
+  src,
+  srcSet: `${small(src)} 640w, ${src} 1400w`,
+  sizes,
+});

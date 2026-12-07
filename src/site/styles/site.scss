@@ -3604,3 +3604,26 @@ h3,
 .case-tile.themed:hover {
   box-shadow: none;
 }
+
+// Cards below the first screen don't render, and so don't fetch their images,
+// until they scroll close. Keeps the first paint light on slow phones.
+.tiles > .project-tile:nth-child(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44rem;
+}
+
+// On phones the header photos are accents beside the title, not the main
+// content, so they stay small.
+@media (max-width: 820px) {
+  .writing-photos {
+    height: clamp(11rem, 44vw, 14rem);
+
+    .wp-main {
+      width: 54%;
+    }
+
+    .wp-inset {
+      width: 36%;
+    }
+  }
+}

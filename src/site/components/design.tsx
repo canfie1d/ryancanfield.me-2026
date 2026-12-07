@@ -13,6 +13,7 @@ import {
 } from "react";
 import type { Prose as ProseValue } from "~/site/cms/client";
 import { Prose } from "~/site/components/Prose";
+import { responsive } from "~/site/content/broll";
 import type { Screen, Theme } from "~/site/content/projectMedia";
 
 /** The site's own band: near-black with the cobalt accent. */
@@ -42,6 +43,7 @@ export function Shot({ screen, eager }: { screen: Screen; eager?: boolean }) {
       src={screen.src}
       alt={screen.alt}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? undefined : "low"}
       decoding="async"
     />
   );
@@ -399,7 +401,18 @@ export function Broll({
     <div className={`broll broll-${variant}`} aria-hidden="true">
       {images.map((src) => (
         <div className="broll-item" key={src}>
-          <img src={src} alt="" loading="lazy" decoding="async" />
+          <img
+            {...responsive(
+              src,
+              variant === "side"
+                ? "(max-width: 820px) 90vw, 36vw"
+                : "(max-width: 820px) 45vw, 30vw",
+            )}
+            alt=""
+            loading="lazy"
+            fetchPriority="low"
+            decoding="async"
+          />
         </div>
       ))}
     </div>

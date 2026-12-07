@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { EssayCard } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
 import { essayMeta } from "~/site/components/EssayVisual";
-import { broll } from "~/site/content/broll";
+import { broll, responsive } from "~/site/content/broll";
 
 /** An essay as a tile, like the personal project tiles, with its picture peeking in. */
 function EssayTile({ essay }: { essay: EssayCard }) {
@@ -32,8 +32,21 @@ export function WritingPage({ essays }: { essays: EssayCard[] }) {
         compact
         aside={
           <div className="writing-photos" aria-hidden="true">
-            <img className="wp-main" src={broll.desk[0]} alt="" />
-            <img className="wp-inset" src={broll.desk[1]} alt="" />
+            <img
+              className="wp-main"
+              {...responsive(broll.desk[0], "(max-width: 820px) 80vw, 24vw")}
+              alt=""
+              width={1400}
+              height={933}
+              fetchPriority="high"
+            />
+            <img
+              className="wp-inset"
+              {...responsive(broll.desk[1], "(max-width: 820px) 40vw, 12vw")}
+              alt=""
+              width={1400}
+              height={933}
+            />
           </div>
         }
       >

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { CaseStudyCard, ProjectCard } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
-import { broll } from "~/site/content/broll";
+import { broll, responsive } from "~/site/content/broll";
 import { CaseStudyTile, ProjectTile } from "~/site/components/WorkTiles";
 
 const FILTERS = [
@@ -34,8 +34,27 @@ export function WorkPage({
         className="work-hero"
         aside={
           <div className="writing-photos" aria-hidden="true">
-            <img className="wp-main" src={broll.workHero[0]} alt="" />
-            <img className="wp-inset" src={broll.workHero[1]} alt="" />
+            <img
+              className="wp-main"
+              {...responsive(
+                broll.workHero[0],
+                "(max-width: 820px) 80vw, 24vw",
+              )}
+              alt=""
+              width={1400}
+              height={933}
+              fetchPriority="high"
+            />
+            <img
+              className="wp-inset"
+              {...responsive(
+                broll.workHero[1],
+                "(max-width: 820px) 40vw, 12vw",
+              )}
+              alt=""
+              width={1400}
+              height={933}
+            />
           </div>
         }
       >
