@@ -3349,3 +3349,24 @@ p.band-lede {
   margin-top: 0;
   padding-block: clamp(4rem, 9vw, 7rem);
 }
+
+// Background: the portrait lines up with the top of the text.
+.about {
+  align-items: start;
+
+  .about-photo {
+    margin-top: 0.4rem;
+  }
+}
+
+// Outside of work: regular reading text, two columns on wide screens.
+.statement .outside-text {
+  columns: 2 22rem;
+  column-gap: clamp(2rem, 5vw, 4rem);
+
+  p {
+    margin: 0 0 1.1rem;
+    font: 400 1.12rem / 1.65 var(--sans);
+    break-inside: avoid;
+  }
+}

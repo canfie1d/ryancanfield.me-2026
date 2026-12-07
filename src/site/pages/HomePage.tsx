@@ -86,12 +86,20 @@ export function HomePage({
             Background
           </h2>
           {about.body.length ? (
-            <Prose value={about.body} />
+            <Prose value={about.body.slice(0, 3)} />
           ) : (
             <p>{hero.lede}</p>
           )}
         </div>
       </section>
+
+      {about.body.length > 3 && (
+        <Statement id="outside-title" title="Outside of work" tone="soft">
+          <div className="outside-text">
+            <Prose value={about.body.slice(3)} />
+          </div>
+        </Statement>
+      )}
 
       <LeadCards
         id="principles-title"
