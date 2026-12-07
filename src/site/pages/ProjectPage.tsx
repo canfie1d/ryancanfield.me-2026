@@ -50,7 +50,9 @@ export function ProjectPage({
         {link && (
           <div className="actions">
             <a className="btn accent-btn" href={link}>
-              Visit {host(link)}
+              {host(link) === "github.com"
+                ? "View on GitHub"
+                : `Visit ${host(link)}`}
             </a>
           </div>
         )}
