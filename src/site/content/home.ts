@@ -108,6 +108,7 @@ export const projects: readonly Project[] = [
     name: "Quorum",
     summary:
       "Seat AI coworkers at a round table. Quorum writes them into your repo as Claude Code subagents, hooks and config.",
+    status: "Open source",
   },
   {
     slug: "pause-reset",
