@@ -36,7 +36,12 @@ export function readableText(html: string): string {
   const meta = [...html.matchAll(/<(?:title)>([^<]*)<|content="([^"]*)"/g)].map(
     (m) => m[1] ?? m[2],
   );
-  return `${visibleText(html)} ${meta.join(" ")}`;
+  // Web addresses are not prose: /work/pharma-sync is a fine address for a
+  // page about pharmaceutical work.
+  return `${visibleText(html)} ${meta.join(" ")}`.replace(
+    /https?:\/\/\S+/g,
+    " ",
+  );
 }
 
 const escape = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

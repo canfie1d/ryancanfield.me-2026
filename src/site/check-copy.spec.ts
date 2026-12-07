@@ -9,6 +9,14 @@ describe("check-copy", () => {
     expect(findProblems(readableText("<p>2021 - 2026</p>"), {})).toEqual([]);
   });
 
+  it("ignores web addresses", () => {
+    const html =
+      '<meta content="https://ryancanfield.me/work/pharma-sync"><p>Pharmaceutical work</p>';
+    expect(findProblems(readableText(html), { banned: ["pharma"] })).toEqual(
+      [],
+    );
+  });
+
   it("ignores scripts and styles", () => {
     expect(
       findProblems(readableText("<script>a — b</script><p>ok</p>"), {}),
