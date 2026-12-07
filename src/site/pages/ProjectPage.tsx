@@ -29,6 +29,10 @@ export function ProjectPage({
   const media = projectMedia[project.slug];
   const theme = media?.theme ?? defaultTheme;
   const screens = media?.screens ?? [];
+  const hero = media ? screens[media.use.hero] : undefined;
+  const inside = media
+    ? media.use.inside.map((i) => screens[i]).filter((x) => x !== undefined)
+    : [];
   const link = project.link ?? media?.site;
   const nextMedia = next && projectMedia[next.slug];
 
@@ -36,7 +40,7 @@ export function ProjectPage({
     <article style={themeVars(theme)}>
       <Band
         theme={theme}
-        aside={screens.length ? <Collage screens={screens} eager /> : undefined}
+        aside={hero ? <Collage screens={[hero]} eager /> : undefined}
       >
         {project.status && <span className="badge">{project.status}</span>}
         <h1>{project.title}</h1>
@@ -67,11 +71,11 @@ export function ProjectPage({
         </Statement>
       ) : null}
 
-      {screens.length > 1 && (
+      {inside.length > 0 && (
         <Pinned
           id="inside-title"
           title="Inside the app"
-          items={screens.map((screen) => ({
+          items={inside.map((screen) => ({
             key: screen.src,
             label: screen.caption,
             content: <Stage screen={screen} />,
@@ -99,7 +103,6 @@ export function ProjectPage({
           title={next.title}
           summary={next.cardSummary}
           theme={nextMedia?.theme ?? defaultTheme}
-          image={nextMedia?.screens[0]?.src}
           link={{ to: "/projects/$slug", params: { slug: next.slug } }}
         />
       )}

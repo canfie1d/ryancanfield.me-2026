@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { EssayCard } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
-import { EssayVisual, essayMeta } from "~/site/components/EssayVisual";
+import { essayMeta } from "~/site/components/EssayVisual";
 import { broll } from "~/site/content/broll";
 
 /** An essay as a tile, like the personal project tiles, with its picture peeking in. */
@@ -20,9 +20,6 @@ function EssayTile({ essay }: { essay: EssayCard }) {
         </h3>
         <p>{essay.dek ?? essay.excerpt}</p>
         <p className="tile-meta">{essayMeta(essay)}</p>
-      </div>
-      <div className="tile-shot essay-tile-visual">
-        <EssayVisual essay={essay} />
       </div>
     </article>
   );

@@ -23,7 +23,10 @@ function TypeCard({ type, items }: { type: WorkType; items: Item[] }) {
             <Diagram slug={first} />
           </div>
         ) : (
-          media?.screens[0] && <Shot screen={media.screens[0]} />
+          media?.use.card !== undefined &&
+          media.screens[media.use.card] && (
+            <Shot screen={media.screens[media.use.card]!} />
+          )
         )}
       </div>
       <div className="type-text">

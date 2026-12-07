@@ -25,7 +25,23 @@ export type Theme = {
   accentText?: string;
 };
 
-export type ProjectMedia = { site?: string; theme: Theme; screens: Screen[] };
+/**
+ * Where each screen appears, by index into screens. Every screen is shown in
+ * exactly one place on the whole site.
+ */
+export type Placement = {
+  hero: number;
+  tile: number;
+  card?: number;
+  inside: number[];
+};
+
+export type ProjectMedia = {
+  site?: string;
+  theme: Theme;
+  screens: Screen[];
+  use: Placement;
+};
 
 const dir = "/images/projects";
 
@@ -46,6 +62,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
       accent: "#a5461f",
       soft: "#f4f2f5",
     },
+    use: { hero: 0, tile: 1, card: 2, inside: [] },
     screens: [
       {
         src: `${dir}/pause-reset-0.png`,
@@ -73,6 +90,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
       accent: "#0b6e52",
       soft: "#fbf8f2",
     },
+    use: { hero: 0, tile: 2, inside: [1] },
     screens: [
       {
         src: `${dir}/offset-spending-0.png`,
@@ -101,6 +119,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
       accent: "#9a4219",
       soft: "#fcf8f5",
     },
+    use: { hero: 0, tile: 4, card: 3, inside: [1, 2] },
     screens: [
       {
         src: `${dir}/panside-0.png`,
@@ -143,6 +162,7 @@ export const projectMedia: Record<string, ProjectMedia> = {
       onAccent: "#1a140a",
       accentText: "#7d5f28",
     },
+    use: { hero: 0, tile: 1, card: 3, inside: [2] },
     screens: [
       {
         src: `${dir}/quorum-table.jpg`,

@@ -8,6 +8,8 @@ const dir = "/images/broll";
 export const broll = {
   /** Set 1: a team session in the office. */
   team: [`${dir}/XX44733.jpg`, `${dir}/XX45135.jpg`, `${dir}/XX44994.jpg`],
+  /** Set 1, the rest of the session: the Work page hero. */
+  workHero: [`${dir}/XX44940.jpg`, `${dir}/XX45135.jpg`],
   /** Set 2: speaking to a room. */
   speaking: [`${dir}/talk-2.jpg`, `${dir}/speaking.jpg`, `${dir}/talk-1.jpg`],
   /** Set 3: the yellow-wall office, used in the home hero. */

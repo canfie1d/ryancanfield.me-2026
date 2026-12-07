@@ -79,7 +79,7 @@ export function ProjectTile({
 }) {
   const media = projectMedia[slug];
   const theme = media?.theme ?? defaultTheme;
-  const screen = media?.screens[0];
+  const screen = media ? media.screens[media.use.tile] : undefined;
   return (
     <article
       className={`project-tile${wide ? " wide" : ""}`}
@@ -104,17 +104,16 @@ export function ProjectTile({
         </h3>
         {summary && <p>{summary}</p>}
       </div>
-      {wide && media ? (
-        <div className="tile-collage">
-          <Collage screens={media.screens} />
-        </div>
-      ) : (
-        screen && (
+      {screen &&
+        (wide ? (
+          <div className="tile-collage">
+            <Collage screens={[screen]} />
+          </div>
+        ) : (
           <div className="tile-shot">
             <Shot screen={screen} />
           </div>
-        )
-      )}
+        ))}
     </article>
   );
 }
