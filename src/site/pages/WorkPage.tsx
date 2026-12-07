@@ -71,7 +71,7 @@ export function WorkPage({
       </Band>
 
       <section className="wrap section" aria-label="All work">
-        <div className="tiles">
+        <div className="tiles tiles-single">
           {showClient &&
             caseStudies.map((study) => (
               <CaseStudyTile
@@ -86,6 +86,7 @@ export function WorkPage({
           {showPersonal &&
             projects.map((project) => (
               <ProjectTile
+                wide
                 key={project.slug}
                 slug={project.slug}
                 name={project.title}

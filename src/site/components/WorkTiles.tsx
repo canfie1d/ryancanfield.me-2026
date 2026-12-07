@@ -130,7 +130,7 @@ export function CaseStudyTile({
   kind: string;
 }) {
   return (
-    <article className="project-tile case-tile">
+    <article className="project-tile wide case-tile">
       <div className="tile-text">
         <span className="badge">{kind}</span>
         <h3>
@@ -141,7 +141,7 @@ export function CaseStudyTile({
         {summary && <p>{summary}</p>}
       </div>
       {hasDiagram(slug) && (
-        <div className="tile-shot case-tile-visual">
+        <div className="tile-collage case-tile-visual">
           <div className="case-tile-diagram">
             <Diagram slug={slug} />
           </div>

@@ -3186,3 +3186,17 @@ p.band-lede {
 .case-tile:hover .case-tile-diagram {
   transform: translateY(-10px) rotate(1.5deg);
 }
+
+// Work: one column of wide cards.
+.tiles-single {
+  grid-template-columns: 1fr;
+}
+
+.case-tile-visual {
+  align-items: center;
+  padding: 2rem;
+
+  .case-tile-diagram {
+    margin-bottom: 0;
+  }
+}
