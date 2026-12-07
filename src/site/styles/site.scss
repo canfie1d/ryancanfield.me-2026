@@ -3577,3 +3577,30 @@ h3,
     width: 100%;
   }
 }
+
+// Work cards share one quiet base color, with only a trace of each card's own
+// accent. No glow on hover: the cards just lift.
+.project-tile:not(.essay-tile),
+.type-card.product {
+  background: color-mix(in srgb, var(--p-accent) 8%, var(--surface));
+  color: var(--text);
+  box-shadow: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--p-accent) 8%, var(--surface));
+    box-shadow: none;
+  }
+
+  @include when-dark {
+    background: color-mix(in srgb, var(--p-accent) 9%, var(--surface));
+
+    &:hover {
+      background: color-mix(in srgb, var(--p-accent) 9%, var(--surface));
+    }
+  }
+}
+
+.case-tile.themed,
+.case-tile.themed:hover {
+  box-shadow: none;
+}
