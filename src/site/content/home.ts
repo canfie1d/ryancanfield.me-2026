@@ -62,7 +62,7 @@ export const clientWork: readonly WorkCard[] = [
   },
   {
     slug: "shuttle",
-    tag: "Solo rebuild",
+    tag: "Platform modernization",
     title: "Global shuttle platform",
     summary:
       "I rebuilt it alone for a Fortune 5 technology company: campuses in nine regions and about 20,000 daily users.",
