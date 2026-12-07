@@ -196,6 +196,46 @@ export const personalTypes: readonly WorkType[] = [
   },
 ];
 
+/**
+ * Credentials and notable work, newest first. Each item is confirmed in Ryan's
+ * brief, resume or interview answers.
+ */
+export const milestones: readonly { year: string; items: string[] }[] = [
+  {
+    year: "2026",
+    items: [
+      "Claude Certified Architect (CCA-F), Anthropic",
+      "Designed and built the ASDLC",
+      "Led ASMBL's AI guild and wrote its charter",
+    ],
+  },
+  {
+    year: "2025",
+    items: [
+      "Started the RFx Guild with a product owner",
+      "Led the pharmaceutical data sync",
+    ],
+  },
+  { year: "2024", items: ["Expert witness in two software delivery disputes"] },
+  { year: "2023", items: ["Engineering Management certificate, LeadDev"] },
+  { year: "2022", items: ["Management Training certificate, Reverb"] },
+  {
+    year: "2021",
+    items: [
+      "Rebuilt a global commuter shuttle platform for a Fortune 5 technology company",
+    ],
+  },
+  { year: "2020", items: ["Started leading engineering teams"] },
+  {
+    year: "2018",
+    items: [
+      "Interface design featured in the CES keynote",
+      "First front-end developer at Xinova",
+    ],
+  },
+  { year: "2013", items: ["BFA in Graphic Design, Collins College"] },
+];
+
 /** The resume PDF in Sanity. Replace the file in the Profile to update it. */
 export const RESUME_URL =
   "https://cdn.sanity.io/files/8tzt6p0y/production/5e1ba1e4a9b01f318729bc602e42c74fb3da78a8.pdf?dl=Ryan-Canfield-Resume.pdf";

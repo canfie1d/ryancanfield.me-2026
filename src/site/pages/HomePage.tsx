@@ -12,6 +12,7 @@ import { broll } from "~/site/content/broll";
 import { WorkTypes } from "~/site/components/WorkTypes";
 import {
   clientTypes,
+  milestones,
   personalTypes,
   portrait,
   RESUME_URL,
@@ -168,12 +169,27 @@ export function HomePage({
         {leadership.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
-        <h3 className="list-head">Credentials</h3>
-        <ul className="line-list">
-          {leadership.credentials.map((item) => (
-            <li key={item}>{item}</li>
+      </section>
+
+      <section
+        className="wrap section tone tone-soft"
+        aria-labelledby="milestones-title"
+      >
+        <h2 id="milestones-title" className="section-head">
+          Milestones
+        </h2>
+        <ol className="milestones">
+          {milestones.map((m) => (
+            <li key={m.year} className="reveal">
+              <span className="m-year">{m.year}</span>
+              <ul>
+                {m.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
       {testimonials.length > 0 && (

@@ -3379,3 +3379,67 @@ h3,
 .band-lede {
   text-wrap: balance;
 }
+
+// Leadership: photo lines up with the top of the text.
+.leadership.with-broll .broll-side {
+  align-self: start;
+  margin-top: 0.4rem;
+}
+
+// Milestones: a vertical timeline, newest first.
+.milestones {
+  position: relative;
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 5.25rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--text) 18%, transparent);
+  }
+
+  > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: 2rem;
+    padding-block: 0.9rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1.45rem;
+      left: calc(5.25rem - 5px);
+      width: 11px;
+      height: 11px;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      background: var(--surface);
+    }
+  }
+
+  ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0 0 0 0.5rem;
+    list-style: none;
+  }
+
+  ul li {
+    font: 400 clamp(1.15rem, 1.8vw, 1.35rem) / 1.35 var(--serif);
+  }
+}
+
+.m-year {
+  padding-top: 0.15rem;
+  color: var(--muted);
+  font: 500 1.05rem var(--sans);
+  font-variant-numeric: tabular-nums;
+}
