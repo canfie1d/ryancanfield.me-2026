@@ -54,3 +54,14 @@
   from = "/about"
   to = "/#about"
   status = 301
+
+# The playground's address is /play. Both spellings reach it.
+[[redirects]]
+  from = "/playground"
+  to = "/play"
+  status = 301
+
+[[redirects]]
+  from = "/playground/*"
+  to = "/play/:splat"
+  status = 301
