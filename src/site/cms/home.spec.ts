@@ -48,7 +48,7 @@ describe("loadHome", () => {
       ],
     });
     vi.mocked(cms.caseStudies).mockResolvedValue([
-      { slug: "asdlc", title: "ASDLC", tag: "Agentic systems" },
+      { slug: "asdlc", title: "Agentic SDLC", tag: "Agentic systems" },
     ]);
     const home = await loadHome();
     expect(home.hero.title).toBe("New headline");
@@ -58,7 +58,7 @@ describe("loadHome", () => {
       {
         slug: "asdlc",
         tag: "Agentic systems",
-        title: "ASDLC",
+        title: "Agentic SDLC",
         summary: "",
         featured: undefined,
         href: "/work/asdlc",

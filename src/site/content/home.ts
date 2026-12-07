@@ -22,7 +22,7 @@ export const stats: readonly Stat[] = [
   {
     value: "40%",
     label:
-      "Faster development with the agentic software development lifecycle (ASDLC) I designed and built. Planning ran about 75% faster.",
+      "Faster development with the Agentic SDLC I designed and built. Planning ran about 75% faster.",
   },
   { value: "3 hrs", label: "From a signed SOW to a populated Jira backlog." },
   {
@@ -48,7 +48,7 @@ export const clientWork: readonly WorkCard[] = [
   {
     slug: "asdlc",
     tag: "Agentic software development lifecycle",
-    title: "ASDLC",
+    title: "Agentic SDLC",
     summary:
       "A server that walked the team and its agents from a signed SOW to release. Every phase ends at a gate a person has to approve.",
     featured: true,
@@ -205,7 +205,7 @@ export const milestones: readonly { year: string; items: string[] }[] = [
     year: "2026",
     items: [
       "Claude Certified Architect (CCA-F), Anthropic",
-      "Designed and built the ASDLC",
+      "Designed and built the Agentic SDLC",
       "Led ASMBL's AI guild and wrote its charter",
     ],
   },
