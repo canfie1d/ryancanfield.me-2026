@@ -3,7 +3,7 @@ import type { CaseStudyCard, ProjectCard } from "~/site/cms/client";
 import { Band } from "~/site/components/design";
 import { Diagram } from "~/site/components/Diagram";
 import { projectMedia } from "~/site/content/projectMedia";
-import { CaseStudyRow, ProjectTile } from "~/site/components/WorkTiles";
+import { CaseStudyTile, ProjectTile } from "~/site/components/WorkTiles";
 
 const FILTERS = [
   { key: "all", label: "Everything" },
@@ -70,40 +70,21 @@ export function WorkPage({
         </div>
       </Band>
 
-      {showClient && (
-        <section className="wrap section" aria-labelledby="client-title">
-          <h2 id="client-title" className="section-head">
-            Client work
-          </h2>
-          {caseStudies.length === 0 && (
-            <p className="muted">Case studies are on their way.</p>
-          )}
-          <div className="work-rows">
-            {caseStudies.map((study, i) => (
-              <CaseStudyRow
+      <section className="wrap section" aria-label="All work">
+        <div className="tiles">
+          {showClient &&
+            caseStudies.map((study) => (
+              <CaseStudyTile
                 key={study.slug}
                 slug={study.slug}
-                tag={study.tag}
                 title={study.title}
                 summary={study.cardSummary}
                 href={`/work/${study.slug}`}
-                flip={i % 2 === 1}
+                kind="Client work"
               />
             ))}
-          </div>
-        </section>
-      )}
-
-      {showPersonal && (
-        <section
-          className="wrap section tone tone-soft"
-          aria-labelledby="personal-title"
-        >
-          <h2 id="personal-title" className="section-head">
-            Personal projects
-          </h2>
-          <div className="tiles">
-            {projects.map((project) => (
+          {showPersonal &&
+            projects.map((project) => (
               <ProjectTile
                 key={project.slug}
                 slug={project.slug}
@@ -111,12 +92,11 @@ export function WorkPage({
                 summary={project.cardSummary}
                 status={project.status}
                 href={`/projects/${project.slug}`}
-                wide
+                kind="Personal project"
               />
             ))}
-          </div>
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }

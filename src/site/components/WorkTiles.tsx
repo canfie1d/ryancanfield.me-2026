@@ -62,6 +62,7 @@ export function ProjectTile({
   status,
   href,
   wide,
+  kind,
 }: {
   slug: string;
   name: string;
@@ -69,6 +70,8 @@ export function ProjectTile({
   status?: string;
   href?: string;
   wide?: boolean;
+  /** A label like "Personal project", shown with the status. */
+  kind?: string;
 }) {
   const media = projectMedia[slug];
   const theme = media?.theme ?? defaultTheme;
@@ -80,7 +83,12 @@ export function ProjectTile({
       style={themeVars(theme) as CSSProperties}
     >
       <div className="tile-text">
-        {status && <span className="badge">{status}</span>}
+        {(kind || status) && (
+          <div className="badges">
+            {kind && <span className="badge">{kind}</span>}
+            {status && <span className="badge">{status}</span>}
+          </div>
+        )}
         <h3>
           {href ? (
             <a className="card-link" href={href}>
@@ -102,6 +110,42 @@ export function ProjectTile({
             <Shot screen={screen} />
           </div>
         )
+      )}
+    </article>
+  );
+}
+
+/** A case study as a tile, on the site surface with its diagram peeking in. */
+export function CaseStudyTile({
+  slug,
+  title,
+  summary,
+  href,
+  kind,
+}: {
+  slug: string;
+  title: string;
+  summary?: string;
+  href: string;
+  kind: string;
+}) {
+  return (
+    <article className="project-tile case-tile">
+      <div className="tile-text">
+        <span className="badge">{kind}</span>
+        <h3>
+          <a className="card-link" href={href}>
+            {title}
+          </a>
+        </h3>
+        {summary && <p>{summary}</p>}
+      </div>
+      {hasDiagram(slug) && (
+        <div className="tile-shot case-tile-visual">
+          <div className="case-tile-diagram">
+            <Diagram slug={slug} />
+          </div>
+        </div>
       )}
     </article>
   );

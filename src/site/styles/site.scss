@@ -75,7 +75,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -180,14 +180,14 @@ figure {
 // The header floats over the page. Bands at the top of a page slide up under
 // it, so it sits on their color instead of on a strip of page background.
 :root {
-  --dock-h: 5.5rem;
+  --dock-h: 6rem;
 }
 
 .header-dock {
   position: fixed;
   z-index: 5;
   inset: 0 0 auto;
-  padding: 0.75rem clamp(0.75rem, 2vw, 1.5rem) 0;
+  padding: 1.25rem clamp(0.75rem, 2vw, 1.5rem) 0;
   pointer-events: none;
 }
 
@@ -385,7 +385,7 @@ figure {
 
 @media (max-width: 820px) {
   :root {
-    --dock-h: 7.25rem;
+    --dock-h: 7.75rem;
   }
 
   .site-header {
@@ -3148,4 +3148,41 @@ p.band-lede {
     aspect-ratio: 4 / 3;
     object-position: 30% center;
   }
+}
+
+// Work list: one grid of cards, each tagged client or personal.
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.case-tile {
+  background: var(--surface);
+  color: var(--text);
+
+  @include when-dark {
+    background: var(--surface);
+  }
+}
+
+.case-tile-visual {
+  align-items: flex-end;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 0;
+}
+
+.case-tile-diagram {
+  width: 100%;
+  margin-bottom: -2rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: 0 24px 44px -28px rgb(0 0 0 / 45%);
+  rotate: -1.5deg;
+  transition: transform 0.6s var(--ease);
+}
+
+.case-tile:hover .case-tile-diagram {
+  transform: translateY(-10px) rotate(1.5deg);
 }
