@@ -166,13 +166,23 @@ export function HomePage({
         <h2 id="leadership-title" className="section-head">
           {leadership.title}
         </h2>
-        {leadership.paragraphs.map((paragraph) => (
+        {leadership.paragraphs.slice(0, 3).map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </section>
 
+      {leadership.paragraphs.length > 3 && (
+        <Statement id="guilds-title" title="Guilds" tone="soft">
+          <div className="outside-text">
+            {leadership.paragraphs.slice(3).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </Statement>
+      )}
+
       <section
-        className="wrap section tone tone-soft"
+        className="wrap section milestones-section"
         aria-labelledby="milestones-title"
       >
         <h2 id="milestones-title" className="section-head">
