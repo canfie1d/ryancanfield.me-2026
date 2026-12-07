@@ -123,8 +123,8 @@ export const leadership = {
     "I bring the same outlook to the engineers I lead. I try to lead by example: be good to work with, push when it's time to push, give room when it's needed, and own my mistakes along with my wins. I've led teams since 2020 and kept writing code the whole time.",
     "At ASMBL, I started by working out with the front-end team where we were struggling. We put shared guidelines in place for how we think about and write code, backed by a linting package and a React component library. I also built a kanban app that let job candidates work the way they would on the job, and helped the team grow while keeping its culture.",
     "Later I led team leads and architects. One of those leads had started as a junior engineer. Early on I saw their drive and the high bar they held for themselves and everyone around them. I hold that bar too, and what matters to me is lifting others up to it. Giving them the tools to do the same was one of the most rewarding parts of the job.",
-    "When powerful new AI tools arrived, people were hungry to learn, me included. I led ASMBL's AI guild and wrote its charter. Using these tools without knowing how can do more harm than good, so we focused on the how: prompts that name conventions, auth and validation, and small, focused tasks.",
-    "I like taking people into new territory. With a product owner, I started the RFx Guild to build a steady pipeline of clients, something the company hadn't done before. We built an LLM workflow that found opportunities matching our skills, picked the ones we could win and drafted the responses, work usually done by a whole team.",
+    "When powerful new AI tools arrived, people were hungry to learn, me included. I led ASMBL's AI working group and wrote its charter. Using these tools without knowing how can do more harm than good, so we focused on the how: prompts that name conventions, auth and validation, and small, focused tasks.",
+    "I like taking people into new territory. With a product owner, I started the RFx working group to build a steady pipeline of clients, something the company hadn't done before. We built an LLM workflow that found opportunities matching our skills, picked the ones we could win and drafted the responses, work usually done by a whole team.",
   ],
   credentials: [
     "Claude Certified Architect (CCA-F), Anthropic, 2026",
@@ -206,13 +206,13 @@ export const milestones: readonly { year: string; items: string[] }[] = [
     items: [
       "Claude Certified Architect (CCA-F), Anthropic",
       "Designed and built the Agentic SDLC",
-      "Led ASMBL's AI guild and wrote its charter",
+      "Led ASMBL's AI working group and wrote its charter",
     ],
   },
   {
     year: "2025",
     items: [
-      "Started the RFx Guild with a product owner",
+      "Started the RFx working group with a product owner",
       "Led the pharmaceutical data sync",
     ],
   },

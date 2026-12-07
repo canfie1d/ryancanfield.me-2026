@@ -172,7 +172,7 @@ export function HomePage({
       </section>
 
       {leadership.paragraphs.length > 3 && (
-        <Statement id="guilds-title" title="Guilds" tone="soft">
+        <Statement id="guilds-title" title="Working groups" tone="soft">
           <div className="outside-text">
             {leadership.paragraphs.slice(3).map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
