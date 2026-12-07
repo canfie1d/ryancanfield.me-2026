@@ -60,9 +60,9 @@ test("the Experience page links to the resume PDF", async ({ page }) => {
   await expect(link).toHaveAttribute("href", /cdn\.sanity\.io\/files\/.+\.pdf/);
 });
 
-test("About lives on the home page", async ({ page }) => {
+test("Background lives on the home page", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { level: 2, name: "About" }),
+    page.getByRole("heading", { level: 2, name: "Background" }),
   ).toBeVisible();
 });
