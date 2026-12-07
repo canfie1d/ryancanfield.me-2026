@@ -41,8 +41,9 @@ export function WorkPage({
       >
         <h1>Work</h1>
         <p className="band-lede">
-          {caseStudies.length} client case studies and {projects.length}{" "}
-          products of my own.
+          An agentic development lifecycle, a sync between two systems with no
+          API, and a platform rebuilt for about 20,000 daily users, plus four
+          products I built myself.
         </p>
         <div className="filters" role="group" aria-label="Show">
           {FILTERS.map((item) => (
