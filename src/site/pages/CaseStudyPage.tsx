@@ -19,12 +19,6 @@ export function CaseStudyPage({
   study: CaseStudy;
   next?: { slug: string; title: string; cardSummary?: string };
 }) {
-  const facts = [
-    ["Role", study.role],
-    ["When", study.when],
-    ["Team", study.team],
-  ].filter(([, value]) => value);
-
   const sections = [
     { key: "constraints", label: "Constraints", value: study.constraints },
     { key: "how", label: "How it worked", value: study.howItWorked },
@@ -54,16 +48,6 @@ export function CaseStudyPage({
           <div className="band-lede">
             <Prose value={study.summary} />
           </div>
-          {facts.length > 0 && (
-            <dl className="band-facts">
-              {facts.map(([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </div>
       </Band>
 
